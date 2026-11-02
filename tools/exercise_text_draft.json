@@ -1,0 +1,765 @@
+[
+  {
+    "id": "floor-press",
+    "muscles": "Chest, front delts, triceps",
+    "difficulty": "Beginner",
+    "summary": "A chest pressing movement performed lying on the ground. It builds upper body strength while limiting shoulder range of motion.",
+    "startPosition": "Lie on your back with knees bent and feet flat on the floor. Hold a dumbbell in each hand with your triceps resting on the floor at a 45-degree angle to your torso.",
+    "endPosition": "Your arms are fully extended directly above your chest with the dumbbells close together.",
+    "steps": [
+      "Brace your core and press the dumbbells straight up toward the ceiling.",
+      "Extend your arms fully without forcefully locking out your elbows.",
+      "Pause for a brief moment at the top of the movement.",
+      "Slowly lower the weights until your upper arms gently touch the floor.",
+      "Pause with your triceps on the floor before initiating the next repetition."
+    ],
+    "breathing": "Exhale as you press the dumbbells up, and inhale as you lower them.",
+    "mistakes": [
+      "Flaring elbows to 90 degrees - keep them about 45 degrees from the torso.",
+      "Bouncing elbows off the floor - control the descent and come to a gentle stop.",
+      "Arching the lower back excessively - keep your core braced and lower back close to the floor."
+    ]
+  },
+  {
+    "id": "push-up",
+    "muscles": "Chest, front delts, triceps, core",
+    "difficulty": "Beginner",
+    "summary": "A fundamental bodyweight exercise that builds upper body pressing strength. It also heavily engages the core to maintain a rigid posture.",
+    "startPosition": "Assume a high plank position with your hands slightly wider than shoulder-width apart. Your body should form a straight line from your head to your heels.",
+    "endPosition": "Your chest is just above the floor, with your elbows bent and angled slightly backward.",
+    "steps": [
+      "Keep your core tight and your body in a straight line.",
+      "Lower yourself by bending your elbows until your chest is just above the floor.",
+      "Ensure your elbows track at roughly a 45-degree angle to your body.",
+      "Push through your hands to extend your arms and return to the starting position.",
+      "Keep your neck neutral by looking slightly ahead of your hands."
+    ],
+    "breathing": "Inhale as you lower your body, and exhale as you push back up.",
+    "mistakes": [
+      "Sagging the hips - squeeze your glutes and brace your core to keep your body straight.",
+      "Flaring elbows out to the sides - tuck them in to about 45 degrees to protect your shoulders.",
+      "Dropping the head - keep your neck in a neutral alignment with your spine.",
+      "Doing half repetitions - lower your chest completely to the floor for full range of motion."
+    ]
+  },
+  {
+    "id": "floor-fly",
+    "muscles": "Chest, front delts",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise for the chest that reduces shoulder strain by using the floor to limit range of motion. It focuses on the pectoral muscles through a hugging motion.",
+    "startPosition": "Lie flat on your back with knees bent and feet flat on the floor. Hold two dumbbells straight above your chest with a neutral grip and a slight bend in your elbows.",
+    "endPosition": "Your arms are open wide with your upper arms resting gently on the floor.",
+    "steps": [
+      "Maintain a slight, fixed bend in your elbows throughout the entire movement.",
+      "Slowly open your arms out to the sides, lowering the dumbbells in a wide arc.",
+      "Stop when your upper arms make gentle contact with the floor.",
+      "Squeeze your chest to bring the dumbbells back up in the same wide arc.",
+      "Stop when the dumbbells are back over your chest, without letting them clash together."
+    ],
+    "breathing": "Inhale as you open your arms and lower the weights, and exhale as you bring them back together.",
+    "mistakes": [
+      "Pressing the weight instead of flying - keep the elbow angle locked to isolate the chest.",
+      "Bouncing arms off the floor - lower the weight with control and pause gently.",
+      "Fully straightening the arms - maintain a slight elbow bend to protect the elbow joint."
+    ]
+  },
+  {
+    "id": "overhead-triceps-extension",
+    "muscles": "Triceps",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise that targets the triceps by extending the arms overhead. The overhead position provides a deep stretch on the long head of the triceps.",
+    "startPosition": "Stand tall or sit upright, holding a single dumbbell vertically by one end with both hands. Extend your arms straight overhead so the weight is directly above your center of gravity.",
+    "endPosition": "Your elbows are bent deeply, lowering the dumbbell behind your head while keeping your upper arms stationary.",
+    "steps": [
+      "Brace your core and keep your chest up to maintain a neutral spine.",
+      "Keeping your upper arms pointed straight up, bend your elbows to lower the dumbbell behind your head.",
+      "Lower the weight slowly until you feel a deep stretch in your triceps.",
+      "Push the dumbbell back up to the starting position by extending your elbows.",
+      "Squeeze your triceps at the top without shifting your upper arms."
+    ],
+    "breathing": "Inhale as you lower the dumbbell behind your head, and exhale as you extend your arms overhead.",
+    "mistakes": [
+      "Letting the elbows flare out widely - try to keep them pointing relatively forward and close to your head.",
+      "Moving the upper arms - lock your upper arms in place so only the forearms move.",
+      "Arching the lower back - brace your core tightly to keep your spine neutral.",
+      "Using momentum - control the descent to maximize the stretch and avoid hitting your neck."
+    ]
+  },
+  {
+    "id": "plate-neck-flexion",
+    "muscles": "Neck flexors (sternocleidomastoid)",
+    "difficulty": "Intermediate",
+    "summary": "A targeted exercise to strengthen the front of the neck. It uses a very light weight plate and requires slow, careful execution to ensure safety.",
+    "startPosition": "Lie face up on a bench with your head extending just off the edge. Place a folded towel on your forehead and rest a very light weight plate carefully on top, holding it lightly with both hands.",
+    "endPosition": "Your chin is tucked toward your chest in a controlled flexion of the neck.",
+    "steps": [
+      "Ensure the towel is secure and the plate is very light to avoid strain.",
+      "Slowly lower your head backward in a small, controlled range of motion until you feel a mild stretch.",
+      "Carefully curl your head upward, bringing your chin toward your upper chest.",
+      "Hold the top contraction for a brief second.",
+      "Return to the starting position slowly, and stop the exercise immediately if you feel any pain or dizziness."
+    ],
+    "breathing": "Inhale as you lower your head backward, and exhale as you tuck your chin forward.",
+    "mistakes": [
+      "Using too much weight - always start with an extremely light plate to protect the cervical spine.",
+      "Moving too fast - emphasize slow, controlled, and small range of motion to prevent injury.",
+      "Pushing through pain - stop immediately if you experience pain, numbness, or dizziness.",
+      "Forgetting the towel - always use a towel for comfort and better pressure distribution."
+    ]
+  },
+  {
+    "id": "plate-neck-extension",
+    "muscles": "Neck extensors (splenius, trapezius)",
+    "difficulty": "Intermediate",
+    "summary": "A careful isolation exercise for the back of the neck and upper spine. It must be performed with light weight, strict control, and a conservative range of motion.",
+    "startPosition": "Lie face down on a bench with your head and neck extending off the edge. Place a folded towel on the back of your head and gently hold a very light weight plate against it.",
+    "endPosition": "Your head is lifted upward, extending the neck in a slow and controlled manner.",
+    "steps": [
+      "Hold the light plate securely against the towel on the back of your head.",
+      "Slowly lower your head downward toward the floor in a small, comfortable range of motion.",
+      "Carefully lift your head backward to look slightly up, squeezing the back of your neck.",
+      "Pause briefly at the top without forcing the neck into extreme extension.",
+      "Lower your head slowly back down, stopping immediately if any pain or dizziness occurs."
+    ],
+    "breathing": "Inhale as you lower your head, and exhale as you extend your neck upward.",
+    "mistakes": [
+      "Jerking the weight - emphasize slow, controlled, small range of motion at all times.",
+      "Overextending the neck - stop at a natural, comfortable endpoint without forcing the stretch.",
+      "Ignoring pain or dizziness - terminate the set immediately if these symptoms appear.",
+      "Using a heavy plate - stick to very light weights to safeguard the delicate neck structures."
+    ]
+  },
+  {
+    "id": "bent-over-row",
+    "muscles": "Lats, rhomboids, traps, biceps",
+    "difficulty": "Intermediate",
+    "summary": "A compound pulling exercise that builds mass and strength in the mid and upper back. It requires good hamstring flexibility and core strength to maintain the bent-over posture.",
+    "startPosition": "Stand with feet shoulder-width apart holding two dumbbells. Hinge at the hips with a flat back and slightly bent knees until your torso is nearly parallel to the floor, letting the arms hang straight down.",
+    "endPosition": "The dumbbells are pulled up to the sides of your torso, with your shoulder blades squeezed together.",
+    "steps": [
+      "Brace your core and keep your back perfectly flat throughout the movement.",
+      "Pull the dumbbells upward toward your hips, keeping your elbows close to your body.",
+      "Squeeze your shoulder blades together forcefully at the top of the movement.",
+      "Slowly lower the dumbbells back to the starting position with your arms fully extended.",
+      "Avoid using momentum or jerking your torso up to lift the weights."
+    ],
+    "breathing": "Exhale as you pull the dumbbells up, and inhale as you lower them.",
+    "mistakes": [
+      "Rounding the lower back - push your hips back and keep your chest up to maintain a neutral spine.",
+      "Standing up too upright - hinge deeper at the hips to effectively target the back muscles.",
+      "Pulling to the chest - pull the weights toward your hips/belly button to better engage the lats.",
+      "Using momentum - keep your torso completely still and isolate the back muscles."
+    ]
+  },
+  {
+    "id": "single-arm-row",
+    "muscles": "Lats, rhomboids, traps, biceps",
+    "difficulty": "Beginner",
+    "summary": "A unilateral back exercise that uses a bench for support. This support allows you to focus purely on the back muscles without fatiguing the lower back.",
+    "startPosition": "Place your left knee and left hand on a bench so your back is flat and parallel to the floor. Hold a dumbbell in your right hand with your arm hanging straight down.",
+    "endPosition": "The dumbbell is pulled to the side of your hip, with your elbow driving up toward the ceiling.",
+    "steps": [
+      "Maintain a flat, neutral spine and keep your core braced.",
+      "Initiate the pull by retracting your shoulder blade, then drive your elbow up and back toward your hip.",
+      "Keep your arm close to your body as you pull.",
+      "Squeeze your back muscles at the top of the movement.",
+      "Slowly lower the dumbbell back to full extension, getting a good stretch in the lat."
+    ],
+    "breathing": "Exhale as you pull the dumbbell up, and inhale as you lower it.",
+    "mistakes": [
+      "Twisting the torso - keep your shoulders square to the floor throughout the rep.",
+      "Pulling straight up to the chest - drag the dumbbell in an arc toward your hip to engage the lat.",
+      "Dropping the shoulder at the bottom - maintain tension in the upper back even at full stretch."
+    ]
+  },
+  {
+    "id": "reverse-fly",
+    "muscles": "Rear delts, rhomboids, traps",
+    "difficulty": "Intermediate",
+    "summary": "A bent-over isolation exercise targeting the rear shoulders and upper back. It promotes shoulder health and postural balance.",
+    "startPosition": "Hold two light dumbbells and hinge at the hips until your torso is nearly parallel to the floor. Let the weights hang straight down with your palms facing each other and a slight bend in your elbows.",
+    "endPosition": "Your arms are raised out to the sides in a wide arc, level with your shoulders.",
+    "steps": [
+      "Maintain a flat back and a slight, fixed bend in your elbows.",
+      "Raise the dumbbells out to the sides in a wide, sweeping arc.",
+      "Focus on leading with your elbows and squeezing your rear deltoids at the top.",
+      "Pause briefly when your arms are parallel to the floor.",
+      "Control the descent, lowering the weights slowly back to the starting position."
+    ],
+    "breathing": "Exhale as you raise the dumbbells, and inhale as you lower them.",
+    "mistakes": [
+      "Swinging the torso - keep your back still and strictly use your rear delts to move the weight.",
+      "Bending the elbows too much - it turns the fly into a row; maintain just a slight elbow bend.",
+      "Lifting the chest during the rep - stay bent over to keep tension on the rear delts rather than the traps."
+    ]
+  },
+  {
+    "id": "biceps-curl",
+    "muscles": "Biceps, brachialis",
+    "difficulty": "Beginner",
+    "summary": "A classic isolation movement for the upper arms. Using a supinated (palms up) grip maximizes the contraction of the biceps brachii.",
+    "startPosition": "Stand tall holding a dumbbell in each hand by your sides, with your palms facing forward (supinated grip). Keep your chest up and shoulders pulled back.",
+    "endPosition": "The dumbbells are curled up near your shoulders, with your biceps fully contracted.",
+    "steps": [
+      "Pin your elbows to your sides and keep them stationary throughout the exercise.",
+      "Curl the dumbbells upward by flexing your elbows.",
+      "Squeeze your biceps hard at the top of the movement.",
+      "Lower the weights slowly and under control back to the starting position.",
+      "Fully extend your arms at the bottom without locking the elbow joints violently."
+    ],
+    "breathing": "Exhale as you curl the weights up, and inhale as you lower them.",
+    "mistakes": [
+      "Swinging the body - keep your torso completely still; do not use momentum to lift.",
+      "Letting the elbows drift forward - keep your elbows pinned to your sides to isolate the biceps.",
+      "Shortening the range of motion - fully extend your arms at the bottom of every rep."
+    ]
+  },
+  {
+    "id": "farmers-hold",
+    "muscles": "Forearms, grip, core, traps",
+    "difficulty": "Beginner",
+    "summary": "A static hold using heavy dumbbells to build total-body tension and grip strength. It improves postural stability and forearm endurance.",
+    "startPosition": "Stand up straight holding a heavy dumbbell in each hand by your sides. Plant your feet firmly, push your chest out, and pull your shoulders down and back.",
+    "endPosition": "The position remains static; you hold this upright posture for the duration of the set.",
+    "steps": [
+      "Grip the dumbbells tightly right in the center of the handles.",
+      "Brace your core, squeeze your glutes, and stand as tall as possible.",
+      "Keep your shoulders packed down and back, away from your ears.",
+      "Hold the position strictly for the specified time.",
+      "When finished, lower the dumbbells to the floor safely by bending your knees, not your back."
+    ],
+    "breathing": "Breathe naturally and rhythmically; do not hold your breath while bracing.",
+    "mistakes": [
+      "Shrugging the shoulders - keep your shoulders pulled down to avoid unnecessary trap strain.",
+      "Leaning to one side or slouching - maintain a perfectly upright, rigid posture.",
+      "Allowing the wrists to relax - squeeze the handles as hard as possible throughout the hold."
+    ]
+  },
+  {
+    "id": "plate-pinch",
+    "muscles": "Grip, forearms (pinch strength)",
+    "difficulty": "Intermediate",
+    "summary": "A grip-building exercise where two smooth weight plates are pinched together. It specifically strengthens the fingers and thumb in an open-hand pinch position.",
+    "startPosition": "Stand upright with two smooth weight plates placed flat against each other. Pinch the top edges of the plates together using your fingers on one side and your thumb on the other.",
+    "endPosition": "The position is static; you hold the plates slightly away from your body for time.",
+    "steps": [
+      "Align two smooth plates together so their flat sides touch.",
+      "Pinch them securely with your fingertips and thumb of one hand.",
+      "Lift the plates off the floor or bench, keeping your arm straight down by your side.",
+      "Squeeze your fingers and thumb as hard as possible to prevent the plates from slipping.",
+      "Hold for the target time, then carefully place them down and switch hands."
+    ],
+    "breathing": "Breathe smoothly and continuously throughout the hold.",
+    "mistakes": [
+      "Using plates with lips or ridges - use smooth-sided plates to truly test pinch strength.",
+      "Bending the elbow - keep your arm straight to ensure the tension stays in the hand and forearm.",
+      "Dropping the plates on the toes - hold them slightly out to the side for safety if they slip."
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "muscles": "Quads, glutes, core",
+    "difficulty": "Beginner",
+    "summary": "A lower-body foundational movement where a single dumbbell is held at the chest. The front-loaded weight encourages an upright torso and deep squat mechanics.",
+    "startPosition": "Stand with your feet slightly wider than shoulder-width apart, toes pointed slightly out. Hold a single dumbbell vertically against your chest with both hands under the top of the weight.",
+    "endPosition": "Your hips are lowered below your knees, with your torso upright and elbows tracking inside your knees.",
+    "steps": [
+      "Keep the dumbbell close to your chest and brace your core.",
+      "Initiate the squat by pushing your hips back and bending your knees simultaneously.",
+      "Keep your chest proud and lower yourself until your thighs are at least parallel to the floor.",
+      "Ensure your knees track out over your toes.",
+      "Drive through your entire foot to stand back up, squeezing your glutes at the top."
+    ],
+    "breathing": "Inhale deeply as you lower into the squat, and exhale forcefully as you stand back up.",
+    "mistakes": [
+      "Letting the chest collapse forward - actively push the weight into your chest and keep your upper back tight.",
+      "Allowing the knees to cave in - push your knees out throughout the descent and ascent.",
+      "Raising the heels - keep your feet flat on the floor; if your heels rise, work on ankle mobility."
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "muscles": "Hamstrings, glutes, lower back",
+    "difficulty": "Intermediate",
+    "summary": "A hip-hinge movement that builds strength and flexibility in the posterior chain. It focuses on the hamstrings and glutes while requiring strict core stability.",
+    "startPosition": "Stand with feet hip-width apart, holding a dumbbell in each hand in front of your thighs. Keep a slight, fixed bend in your knees and your shoulders pulled back.",
+    "endPosition": "Your torso is nearly parallel to the floor, hips pushed far back, and the dumbbells are lowered to mid-shin level.",
+    "steps": [
+      "Brace your core and initiate the movement by pushing your hips straight back.",
+      "Keep the dumbbells very close to your legs as you lower them.",
+      "Continue hinging at the hips until you feel a deep stretch in your hamstrings.",
+      "Do not let your lower back round at the bottom of the movement.",
+      "Drive your hips forward and squeeze your glutes to return to the standing position."
+    ],
+    "breathing": "Inhale as you push your hips back and lower the weights, and exhale as you drive your hips forward to stand.",
+    "mistakes": [
+      "Rounding the lower back - keep your chest up and only lower the weight as far as your hamstring flexibility allows.",
+      "Bending the knees too much - this turns the movement into a squat; keep the knee bend slight and fixed.",
+      "Letting the weights drift away from the legs - keep the dumbbells dragging along your thighs and shins."
+    ]
+  },
+  {
+    "id": "calf-raise",
+    "muscles": "Calves (gastrocnemius, soleus)",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise for the lower legs. Performing this on a step increases the range of motion for a better stretch and contraction.",
+    "startPosition": "Stand holding a dumbbell in each hand. Place the balls of your feet on the edge of a sturdy step or plate, with your heels hanging off and dropped slightly below parallel.",
+    "endPosition": "You are up as high as possible on the balls of your feet, with the calf muscles fully flexed.",
+    "steps": [
+      "Keep your legs straight but do not lock out the knees entirely.",
+      "Lower your heels slowly toward the floor until you feel a deep stretch in your calves.",
+      "Pause for a second in the stretched position.",
+      "Push forcefully through the balls of your feet to raise your heels as high as possible.",
+      "Squeeze your calves at the top for a full second before lowering back down."
+    ],
+    "breathing": "Inhale as you lower your heels, and exhale as you press up onto your toes.",
+    "mistakes": [
+      "Bouncing at the bottom - use a strict pause at the bottom to eliminate the Achilles tendon's stretch reflex.",
+      "Shortening the range of motion - go all the way down for a full stretch and all the way up for a full contraction.",
+      "Rolling the ankles outward - press evenly through the big toe to keep the ankle aligned."
+    ]
+  },
+  {
+    "id": "weighted-plank",
+    "muscles": "Core (rectus abdominis, transverse abdominis)",
+    "difficulty": "Advanced",
+    "summary": "An advanced core stability exercise that adds resistance to a traditional forearm plank. It requires maximum core bracing to prevent the lower back from sagging.",
+    "startPosition": "Get into a forearm plank position with elbows under shoulders and body in a straight line. Have a partner carefully place a weight plate flat on your upper back.",
+    "endPosition": "This is a static hold; the position remains perfectly rigid for the duration.",
+    "steps": [
+      "Establish a perfectly flat plank position, bracing your abs and squeezing your glutes.",
+      "Ensure the weight plate is positioned safely on your upper back/shoulder blades, not your lower back.",
+      "Push the floor away with your forearms to prevent your chest from sinking.",
+      "Maintain strict total-body tension and a neutral spine for the target time.",
+      "Have your partner safely remove the plate before you drop your knees."
+    ],
+    "breathing": "Breathe smoothly and continuously while keeping the core forcefully braced.",
+    "mistakes": [
+      "Placing the weight on the lower back - position it on the upper back to avoid lumbar spine shear forces.",
+      "Letting the hips sag - actively squeeze the glutes and abs to keep the body flat.",
+      "Holding your breath - taking shallow, continuous breaths is essential for maintaining blood pressure."
+    ]
+  },
+  {
+    "id": "plate-russian-twist",
+    "muscles": "Core (obliques, rectus abdominis)",
+    "difficulty": "Intermediate",
+    "summary": "A rotational core exercise performed while seated. Holding a weight plate increases the challenge to the obliques and overall trunk stability.",
+    "startPosition": "Sit on the floor with your knees bent and feet either resting lightly on the ground or elevated. Lean back slightly, keeping your spine straight, and hold a weight plate with both hands in front of your chest.",
+    "endPosition": "Your torso is twisted to one side with the plate lowered toward the floor beside your hip.",
+    "steps": [
+      "Brace your core and lean your torso back to roughly a 45-degree angle.",
+      "Rotate your shoulders and torso to the right, bringing the plate down beside your right hip.",
+      "Follow the plate with your eyes to ensure full torso rotation.",
+      "Squeeze your obliques, then rotate smoothly across to the left side.",
+      "Continue alternating sides in a controlled, steady rhythm."
+    ],
+    "breathing": "Exhale as you twist to the side, and inhale as you rotate back through the center.",
+    "mistakes": [
+      "Only moving the arms - ensure your entire shoulder girdle and torso rotate with the weight.",
+      "Rounding the lower back - keep your chest proud and spine straight to protect your lower back.",
+      "Rushing the movement - twist slowly to maximize muscle tension and minimize momentum."
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "muscles": "Shoulders (front/lateral delts), triceps",
+    "difficulty": "Beginner",
+    "summary": "A primary upper body compound movement that builds overhead pressing strength. It heavily targets the anterior and lateral deltoids.",
+    "startPosition": "Stand with feet shoulder-width apart, holding a dumbbell in each hand at shoulder height. Your palms should face forward with your elbows pointing slightly forward and down.",
+    "endPosition": "The dumbbells are pressed directly overhead, with arms fully extended and biceps close to your ears.",
+    "steps": [
+      "Brace your core and squeeze your glutes to create a solid base.",
+      "Press the dumbbells straight up overhead until your arms are fully extended.",
+      "Do not lean back excessively as you press.",
+      "Pause briefly at the top of the movement.",
+      "Lower the dumbbells under control back to shoulder height."
+    ],
+    "breathing": "Exhale as you press the weights overhead, and inhale as you lower them.",
+    "mistakes": [
+      "Arching the lower back - squeeze your glutes and brace your abs to keep your spine neutral.",
+      "Pressing the weights forward - press them straight up so they align over your mid-foot.",
+      "Using leg drive - keep the knees locked to ensure it remains a strict shoulder press."
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "muscles": "Shoulders (front/lateral delts), triceps",
+    "difficulty": "Intermediate",
+    "summary": "A rotational shoulder press variation that increases time under tension and range of motion. The rotation engages all three heads of the deltoid.",
+    "startPosition": "Sit or stand holding two dumbbells in front of your upper chest with your palms facing you and elbows bent (like the top of a biceps curl).",
+    "endPosition": "The dumbbells are pressed overhead with arms extended and palms now facing forward.",
+    "steps": [
+      "Start with the dumbbells in front of your chest, palms facing your face.",
+      "Initiate the press by pushing the weights up while simultaneously rotating your wrists outwards.",
+      "Continue pressing and rotating until your arms are fully extended overhead and palms face forward.",
+      "Pause for a moment at the top.",
+      "Lower the weights while reversing the rotation, ending back in the starting position."
+    ],
+    "breathing": "Exhale as you press and rotate the weights upward, and inhale as you lower and rotate them back.",
+    "mistakes": [
+      "Rotating too early or too late - blend the rotation seamlessly with the vertical press.",
+      "Arching the back excessively - keep your core tight and sit against the bench if seated.",
+      "Using momentum - keep the movement smooth and strictly controlled to protect the shoulder joint."
+    ]
+  },
+  {
+    "id": "lateral-raise",
+    "muscles": "Lateral delts",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise that builds shoulder width by targeting the side deltoids. Proper form and a slight forward lean are key to maximizing muscle engagement.",
+    "startPosition": "Stand holding a dumbbell in each hand by your sides. Keep your chest up, lean slightly forward at the hips, and maintain a slight bend in your elbows.",
+    "endPosition": "Your arms are raised out to the sides until the dumbbells are level with your shoulders.",
+    "steps": [
+      "Maintain a slight, fixed bend in your elbows and a slight forward lean in your torso.",
+      "Raise the dumbbells directly out to your sides until your arms are parallel to the floor.",
+      "Lead the movement with your elbows slightly higher than your wrists.",
+      "Pause at the top to squeeze the shoulder muscles.",
+      "Slowly lower the weights back to your sides under full control."
+    ],
+    "breathing": "Exhale as you raise the dumbbells, and inhale as you lower them.",
+    "mistakes": [
+      "Using momentum to swing the weights up - perform the movement strictly and control the negative.",
+      "Raising the weights higher than shoulder level - this shifts the tension to the traps.",
+      "Locking out the elbows - keep a slight bend to protect the joint and keep tension on the muscle."
+    ]
+  },
+  {
+    "id": "plate-front-raise",
+    "muscles": "Front delts, chest",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise for the anterior deltoids using a single weight plate. The grip demands also provide minor chest and forearm activation.",
+    "startPosition": "Stand tall holding a single weight plate with both hands at the 3 o'clock and 9 o'clock positions. Let the plate hang down in front of your thighs with a slight bend in your elbows.",
+    "endPosition": "The plate is raised in front of you until your arms are parallel to the floor.",
+    "steps": [
+      "Brace your core and stand with your feet shoulder-width apart.",
+      "Keeping your arms nearly straight, raise the plate smoothly in front of you.",
+      "Stop when the center of the plate reaches eye level.",
+      "Hold for a brief second at the top to contract the front deltoids.",
+      "Lower the plate slowly and under control back to the starting position."
+    ],
+    "breathing": "Exhale as you raise the plate, and inhale as you lower it.",
+    "mistakes": [
+      "Leaning back to cheat the weight up - keep your torso perfectly upright and still.",
+      "Swinging the plate - control the movement, especially during the lowering phase.",
+      "Bending the elbows too much - maintain only a slight, locked bend in the arms."
+    ]
+  },
+  {
+    "id": "shrugs",
+    "muscles": "Upper traps",
+    "difficulty": "Beginner",
+    "summary": "A simple but effective isolation exercise for building thickness in the upper trapezius muscles. It involves a straightforward elevation of the shoulders.",
+    "startPosition": "Stand tall holding a dumbbell in each hand by your sides with a neutral grip. Let your arms hang fully extended.",
+    "endPosition": "Your shoulders are elevated as high as possible toward your ears in a straight vertical path.",
+    "steps": [
+      "Keep your arms straight and your chest proud.",
+      "Elevate your shoulders straight up toward your ears as high as possible.",
+      "Squeeze the trapezius muscles hard at the top of the movement for a full second.",
+      "Lower your shoulders slowly back to a full stretch.",
+      "Do not roll your shoulders backward or forward; move strictly straight up and down."
+    ],
+    "breathing": "Exhale as you shrug your shoulders up, and inhale as you lower them.",
+    "mistakes": [
+      "Rolling the shoulders - this provides no extra benefit and can irritate the shoulder capsule.",
+      "Using the biceps to pull the weight - keep your arms perfectly straight.",
+      "Jerking the weight - control the shrug and emphasize the pause at the top."
+    ]
+  },
+  {
+    "id": "plate-halo",
+    "muscles": "Shoulders, core, upper back",
+    "difficulty": "Intermediate",
+    "summary": "A dynamic mobility and stability exercise that takes the shoulder joints through a large range of motion. It effectively warms up the shoulders while challenging core stability.",
+    "startPosition": "Stand tall or kneel, holding a weight plate by its sides with both hands in front of your chest.",
+    "endPosition": "The plate is actively circled around your head, returning to the starting position in front of your chest.",
+    "steps": [
+      "Brace your core to keep your torso perfectly still.",
+      "Lift the plate and circle it closely around the right side of your head.",
+      "Let the plate pass closely behind your neck, keeping your elbows tucked in as much as possible.",
+      "Continue the circle around the left side of your head until the plate returns to your chest.",
+      "Perform the prescribed reps in one direction, then switch directions."
+    ],
+    "breathing": "Breathe smoothly and continuously throughout the circular motion.",
+    "mistakes": [
+      "Moving the head or torso - keep your head and spine completely still; move the plate around your head, not your head around the plate.",
+      "Making the circle too wide - keep the plate as close to your head/neck as safely possible.",
+      "Using too much weight - this is a mobility and stability drill, so prioritize form over load."
+    ]
+  },
+  {
+    "id": "plate-neck-side-flexion",
+    "muscles": "Neck lateral flexors (scalenes)",
+    "difficulty": "Intermediate",
+    "summary": "A lateral neck strengthening exercise using a light weight. It must be performed with great care, focusing on slow execution and a small range of motion.",
+    "startPosition": "Lie on your side on a bench with your head extending off the edge. Place a folded towel on the side of your head and gently hold a very light weight plate against it.",
+    "endPosition": "Your head is lifted sideways toward your upper shoulder in a slow, controlled contraction.",
+    "steps": [
+      "Ensure the plate is very light and the towel provides comfortable cushioning.",
+      "Slowly lower your head downward toward the floor in a very small, comfortable range of motion.",
+      "Carefully flex your neck to lift your head sideways toward the ceiling.",
+      "Pause for a brief second at the top of the movement.",
+      "Lower your head slowly, stopping the exercise immediately if you feel any pain or dizziness."
+    ],
+    "breathing": "Inhale as you lower your head sideways, and exhale as you lift it.",
+    "mistakes": [
+      "Using momentum - always move slowly and with complete control.",
+      "Exceeding a comfortable range of motion - keep the movement small to protect the cervical spine.",
+      "Ignoring pain or dizziness - stop immediately if these symptoms occur.",
+      "Using a heavy plate - start with the lightest possible weight to avoid strain."
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "muscles": "Brachioradialis, brachialis, biceps",
+    "difficulty": "Beginner",
+    "summary": "An arm curl variation using a neutral grip. It shifts emphasis onto the brachioradialis of the forearm and the brachialis muscle underneath the biceps.",
+    "startPosition": "Stand holding a dumbbell in each hand by your sides with your palms facing your thighs (neutral grip).",
+    "endPosition": "The dumbbells are curled up toward your shoulders while maintaining the neutral grip, fully contracting the arms.",
+    "steps": [
+      "Keep your elbows pinned firmly to your sides.",
+      "Curl the dumbbells upward, keeping your palms facing each other the entire time.",
+      "Squeeze your arm muscles at the top of the curl.",
+      "Lower the dumbbells under control until your arms are fully extended.",
+      "Ensure your torso remains still and upright throughout the movement."
+    ],
+    "breathing": "Exhale as you curl the dumbbells up, and inhale as you lower them.",
+    "mistakes": [
+      "Swinging the dumbbells - avoid using momentum from the hips or back.",
+      "Letting the elbows drift forward - lock your elbows in place by your ribs.",
+      "Twisting the wrist - keep the neutral, thumbs-up grip consistent throughout the rep."
+    ]
+  },
+  {
+    "id": "skull-crushers",
+    "muscles": "Triceps",
+    "difficulty": "Intermediate",
+    "summary": "An isolation exercise for the triceps performed lying down. It allows for a deep stretch and strong contraction of the triceps muscles.",
+    "startPosition": "Lie flat on the floor or a bench holding two dumbbells directly above your chest with a neutral grip and arms straight.",
+    "endPosition": "Your elbows are bent at a 90-degree angle, with the dumbbells lowered down near your ears/forehead.",
+    "steps": [
+      "Keep your upper arms locked in place, pointing straight toward the ceiling or slightly backward.",
+      "Bend your elbows to lower the dumbbells slowly toward the sides of your head.",
+      "Go as deep as comfortable to maximize the triceps stretch.",
+      "Use your triceps to extend your elbows and push the dumbbells back to the starting position.",
+      "Squeeze your triceps forcefully at full extension without locking the joints aggressively."
+    ],
+    "breathing": "Inhale as you lower the dumbbells, and exhale as you extend your arms.",
+    "mistakes": [
+      "Moving the upper arms - keep your shoulders and upper arms completely stationary.",
+      "Lowering the weight too fast - control the descent to protect your elbow joints and face.",
+      "Flaring the elbows - try to keep your elbows pointing relatively forward, parallel to each other."
+    ]
+  },
+  {
+    "id": "reverse-curl",
+    "muscles": "Brachioradialis, forearms, biceps",
+    "difficulty": "Intermediate",
+    "summary": "A curl variation performed with an overhand grip. It specifically targets the forearm extensors and the brachioradialis muscle.",
+    "startPosition": "Stand holding a dumbbell in each hand resting against your thighs, using a pronated (palms facing your body) grip.",
+    "endPosition": "The dumbbells are curled toward your shoulders while maintaining the overhand grip.",
+    "steps": [
+      "Stand tall and pin your elbows securely to your sides.",
+      "Curl the weights upward while keeping your knuckles pointing toward the ceiling.",
+      "Squeeze at the top, focusing on the contraction in your forearms and outer biceps.",
+      "Slowly lower the dumbbells back to the starting position.",
+      "Keep your wrists relatively straight and locked throughout the motion."
+    ],
+    "breathing": "Exhale as you curl the weights, and inhale as you lower them.",
+    "mistakes": [
+      "Letting the wrists sag - keep your wrists strong and straight to engage the forearm extensors.",
+      "Using momentum - keep your torso perfectly still.",
+      "Lifting too heavy - reverse curls require less weight than standard curls; focus on form."
+    ]
+  },
+  {
+    "id": "wrist-curl",
+    "muscles": "Forearm flexors",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise targeting the muscles on the inner forearms. It is performed with the forearms supported to isolate wrist movement.",
+    "startPosition": "Sit on a bench or chair. Rest your forearms flat on your thighs with your wrists hanging just off your knees. Hold a dumbbell in each hand with your palms facing up.",
+    "endPosition": "Your wrists are curled upward as far as possible, contracting the inner forearms.",
+    "steps": [
+      "Allow the dumbbells to lower as far as comfortably possible by extending your wrists downward.",
+      "Keep your forearms firmly planted on your thighs so only your wrists move.",
+      "Curl the dumbbells upward by flexing your wrists as high as you can.",
+      "Squeeze your forearm muscles hard at the top.",
+      "Slowly lower the weight back to the fully stretched position."
+    ],
+    "breathing": "Exhale as you curl your wrists up, and inhale as you lower them.",
+    "mistakes": [
+      "Lifting the forearms off the legs - keep them pinned to isolate the wrist flexors.",
+      "Rushing the movement - use a slow, controlled tempo to maximize tension.",
+      "Using too much weight - this can strain the delicate wrist joint; use a weight you can control."
+    ]
+  },
+  {
+    "id": "reverse-wrist-curl",
+    "muscles": "Forearm extensors",
+    "difficulty": "Beginner",
+    "summary": "An isolation exercise for the muscles on the outer forearms. Like the standard wrist curl, it requires the forearms to be supported for strict isolation.",
+    "startPosition": "Sit with your forearms resting on your thighs and your wrists hanging over your knees. Hold a dumbbell in each hand with your palms facing down.",
+    "endPosition": "Your knuckles are lifted upward, extending the wrists fully.",
+    "steps": [
+      "Let your wrists drop downward to stretch the top of your forearms.",
+      "Keep your forearms flat against your thighs throughout the exercise.",
+      "Extend your wrists to lift the dumbbells as high as possible.",
+      "Pause and squeeze the forearm extensors at the top.",
+      "Slowly lower the weights back down to the starting position."
+    ],
+    "breathing": "Exhale as you lift the dumbbells, and inhale as you lower them.",
+    "mistakes": [
+      "Moving the forearms - lock them to your thighs to ensure the movement comes entirely from the wrists.",
+      "Swinging the weight - use strict control, especially on the downward phase.",
+      "Overloading the weight - the extensors are smaller muscles; use a light weight to ensure full range of motion."
+    ]
+  },
+  {
+    "id": "finger-curls",
+    "muscles": "Finger flexors, forearms",
+    "difficulty": "Intermediate",
+    "summary": "An exercise that targets the deep finger flexors by rolling the weight down the fingers. It is excellent for building gripping stamina and forearm size.",
+    "startPosition": "Sit with your forearms resting on your thighs, palms facing up, holding a dumbbell in each hand. Your wrists should hang just off your knees.",
+    "endPosition": "The fingers are curled tightly into a fist, bringing the dumbbell securely into the palm.",
+    "steps": [
+      "Open your hands slightly and let the dumbbells slowly roll down from your palms toward your fingertips.",
+      "Stop just before the dumbbells slip out of your hands.",
+      "Curl your fingers to roll the dumbbells back up into your palms.",
+      "Once in the palms, flex your wrists slightly upward for a peak contraction.",
+      "Uncurl your wrists and slowly let the weight roll back down to your fingertips."
+    ],
+    "breathing": "Inhale as the weight rolls down your fingers, and exhale as you curl it back into your palm.",
+    "mistakes": [
+      "Dropping the weight - maintain focus and control as the weight rolls to the fingertips.",
+      "Lifting the forearms - keep them firmly supported on your thighs.",
+      "Skipping the wrist curl at the top - finish the finger curl with a slight wrist flexion for maximum engagement."
+    ]
+  },
+  {
+    "id": "plate-wrist-roll",
+    "muscles": "Forearm extensors, forearm flexors",
+    "difficulty": "Intermediate",
+    "summary": "A brutal endurance exercise for the forearms using a weight tied to a rope and handle. It demands continuous contraction to wind and unwind the weight.",
+    "startPosition": "Stand holding a wrist roller (a stick or handle with a rope attached to a weight plate) with both hands at shoulder height, arms fully extended.",
+    "endPosition": "The rope is completely wound around the handle, pulling the plate all the way up, before being carefully unwound.",
+    "steps": [
+      "Hold the roller at shoulder height with your arms extended straight in front of you.",
+      "Rotate one wrist upward while holding firmly with the other, winding the rope around the handle.",
+      "Alternate hands continuously to roll the plate all the way up to the handle.",
+      "Once at the top, carefully reverse the motion to unroll the rope, keeping constant tension.",
+      "Perform the rolling motion both forward (overhand focus) and backward (underhand focus) based on the set."
+    ],
+    "breathing": "Breathe steadily and continuously throughout the rolling process.",
+    "mistakes": [
+      "Letting the weight free-fall - you must actively unwind the rope to work the muscles eccentrically.",
+      "Dropping the arms - keep your arms parallel to the floor for added shoulder endurance, or rest them on a rack if shoulders fatigue first.",
+      "Using the whole arm to twist - isolate the movement to your wrists and forearms."
+    ]
+  },
+  {
+    "id": "plate-flips",
+    "muscles": "Grip, forearms (dynamic pinch)",
+    "difficulty": "Advanced",
+    "summary": "An explosive grip and coordination exercise where a plate is flipped and caught. It trains dynamic pinch grip strength and hand-eye coordination.",
+    "startPosition": "Stand holding a single weight plate by its outer rim with one hand using a pinch grip, letting it hang by your side.",
+    "endPosition": "The plate has been released, flipped 180 degrees in the air, and caught again by its rim.",
+    "steps": [
+      "Pinch the rim of the plate tightly with one hand.",
+      "Quickly pull your hand upward and release the plate to flip it 180 degrees.",
+      "Keep your eyes on the rim of the plate.",
+      "Catch the plate firmly by the rim with the same hand before it drops.",
+      "Perform the desired number of reps, then switch hands."
+    ],
+    "breathing": "Inhale before the flip, and exhale sharply as you catch the plate.",
+    "mistakes": [
+      "Flipping the plate too high - keep the flip small and controlled to ensure you can catch it safely.",
+      "Standing on a hard floor without clearance - perform this over a mat or soft surface in case the plate drops.",
+      "Using a plate that is too heavy - start with a very light plate until the coordination is mastered."
+    ]
+  },
+  {
+    "id": "plate-rim-hold",
+    "muscles": "Grip (wide pinch), forearms",
+    "difficulty": "Intermediate",
+    "summary": "A static grip exercise that requires holding a plate by its thick outer edge. This develops wide-pinch strength which is highly applicable to real-world grip tasks.",
+    "startPosition": "Stand holding a weight plate by its outer rim using only your fingertips and thumb. Let your arm hang straight down by your side.",
+    "endPosition": "This is a static hold; you maintain the pinch grip on the rim for the designated time.",
+    "steps": [
+      "Place your fingers on one side of the plate's rim and your thumb on the other.",
+      "Lift the plate off the ground, keeping your arm fully extended at your side.",
+      "Squeeze the rim as forcefully as possible to prevent slipping.",
+      "Maintain strict posture, with your shoulders pulled back and core braced.",
+      "Hold for the target time, then carefully lower the plate and switch hands."
+    ],
+    "breathing": "Breathe naturally and steadily throughout the hold.",
+    "mistakes": [
+      "Hooking the fingers through the center hole - you must pinch the outside rim to challenge the grip.",
+      "Bending the elbow - keep the arm straight to force the hand and forearm to do all the work.",
+      "Leaning away from the plate - keep your torso completely upright."
+    ]
+  },
+  {
+    "id": "finger-extensions",
+    "muscles": "Finger extensors",
+    "difficulty": "Beginner",
+    "summary": "A rehabilitative and balancing exercise for the hands and forearms. It strengthens the often-neglected muscles that open the hand.",
+    "startPosition": "Loop a thick rubber band or dedicated finger extension band around the outside of all five fingertips. Start with your fingers squeezed together.",
+    "endPosition": "Your fingers and thumb are spread as wide as possible against the resistance of the band.",
+    "steps": [
+      "Hold your hand in front of you with the band secured around your fingertips.",
+      "Slowly open your hand, spreading your fingers and thumb as far apart as possible.",
+      "Hold the fully open position for a one-second pause, feeling the tension on the back of your hand.",
+      "Slowly control the band as you close your fingers back to the starting position.",
+      "Repeat for the target number of reps, then switch hands."
+    ],
+    "breathing": "Exhale as you open your hand, and inhale as you close it.",
+    "mistakes": [
+      "Snapping the hand shut - control the closing phase to work the muscles eccentrically.",
+      "Not opening the hand fully - use a band with appropriate resistance so you can achieve full extension.",
+      "Moving the wrist - keep the wrist perfectly straight and stationary."
+    ]
+  },
+  {
+    "id": "stretching",
+    "muscles": "Full body (chest, back, shoulders, hips, hamstrings, quads, calves, forearms, neck)",
+    "difficulty": "Beginner",
+    "summary": "A gentle static stretching routine for post-workout recovery. It relieves muscle tension and improves flexibility across the major muscle groups trained.",
+    "startPosition": "Begin in a comfortable standing or seated position, ready to transition through a series of full-body static stretches.",
+    "endPosition": "You will have completed a sequence of static holds, feeling a mild, relieving tension in each target muscle.",
+    "steps": [
+      "Start with the upper body: gently stretch the neck, then use a doorway to stretch the chest and shoulders.",
+      "Move to the arms: extend your arms and gently pull the fingers back, then down, to stretch the forearms.",
+      "Transition to the torso: perform gentle seated forward folds to stretch the back.",
+      "Target the lower body: execute a kneeling hip flexor stretch, followed by a standing quad stretch.",
+      "Finish with the posterior chain: perform a seated toe touch for hamstrings and a wall stretch for the calves.",
+      "Hold each stretch statically for 30 to 60 seconds without bouncing."
+    ],
+    "breathing": "Breathe deeply and slowly, using the exhales to relax further into the stretch.",
+    "mistakes": [
+      "Bouncing (ballistic stretching) - keep the holds static and smooth to prevent muscle tears.",
+      "Stretching into sharp pain - you should only feel a mild, manageable tension.",
+      "Holding your breath - continuous deep breathing is required to signal your nervous system to relax."
+    ]
+  },
+  {
+    "id": "walk",
+    "muscles": "Cardiovascular system, calves, quads, hamstrings",
+    "difficulty": "Beginner",
+    "summary": "A low-intensity steady-state cardiovascular activity. It promotes active recovery, joint health, and overall aerobic conditioning.",
+    "startPosition": "Stand fully upright in comfortable, supportive walking shoes, ready to move at a steady pace.",
+    "endPosition": "You will have completed a 20 to 30-minute continuous walk at a conversational pace.",
+    "steps": [
+      "Maintain an upright posture with your chest proud and shoulders relaxed.",
+      "Begin walking at an easy, comfortable pace that elevates your heart rate slightly.",
+      "Allow your arms to swing naturally at your sides in opposition to your legs.",
+      "Ensure your breathing remains controlled; you should be able to hold a conversation.",
+      "Continue the steady pace for 20 to 30 minutes to facilitate active recovery."
+    ],
+    "breathing": "Breathe naturally and rhythmically, ideally in through the nose and out through the mouth.",
+    "mistakes": [
+      "Slouching or looking down - keep your head up and spine neutral to avoid neck and back pain.",
+      "Walking too fast - keep the pace conversational so it remains an active recovery exercise.",
+      "Overstriding - take natural, comfortable steps to reduce impact on the knees and hips."
+    ]
+  }
+]
