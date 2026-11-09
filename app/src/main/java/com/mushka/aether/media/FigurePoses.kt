@@ -164,6 +164,77 @@ private fun curl(grip: Pair<Float, Float>, glow: List<Glow>) = run {
 private val bicepsCurl = curl(-85f to 0.5f, Biceps) // palms forward: handle across
 private val hammerCurl = curl(-18f to 0.36f, ArmFlexors) // neutral grip: handle toward the viewer
 
+val Calves = glow2(SHIN_R, 0.8f, 0f, 0.5f)
+val Forearms = glow2(FOREARM_R, 0.5f, 0f, 0.55f)
+val ObliqueL = listOf(Glow(SPINE, 1.0f, 0.55f, 0.6f))
+
+private val sideBend = run {
+    // Lean right (the figure's right = screen left): +15 on spine, head and clavicles; the right arm hangs, the left hand rests on the hip.
+    fun lean(a: Float) = pose(SPINE to 180f + a, HEAD to 180f + a, CLAVICLE_R to -84f + a, UPPER_ARM_R to -4f, FOREARM_R to -2f, HAND_R to -2f) +
+        mapOf(CLAVICLE_L to 84f + a, UPPER_ARM_L to 40f, FOREARM_L to -50f, HAND_L to -50f)
+    val up = lean(0f); val bent = lean(20f); val past = lean(-4f)
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, up), Key(0.3f, up),
+            Key(2.3f, bent, EaseInOut, effort = 1f), Key(2.8f, bent, effort = 1f), // 2 s down the thigh, brief pause
+            Key(4.8f, past, EaseInOut, effort = 0.5f), Key(5.8f, up, EaseOut), // back up, slightly past centre
+        ),
+        dumbbells = listOf(Dumbbell(HAND_R, -8f, 0.36f)), trail = listOf(HAND_R), glow = ObliqueL,
+    )
+}
+
+private val wideUprightRow = run {
+    val bottom = pose(UPPER_ARM_R to -10f, FOREARM_R to -4f, HAND_R to -4f)
+    val mid = pose(UPPER_ARM_R to -50f, FOREARM_R to 15f, HAND_R to 15f)
+    val top = pose(UPPER_ARM_R to -82f, FOREARM_R to 40f, HAND_R to 40f) // elbows lead to shoulder height, hands at lower chest
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, bottom), Key(0.3f, bottom),
+            Key(1.2f, mid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f),
+            Key(2.6f, top, effort = 1f),
+            Key(4.0f, mid, EaseIn, effort = 0.4f), Key(5.4f, bottom, EaseOut),
+        ),
+        dumbbells = bells(-90f, 0.5f), trail = both, glow = SideDelts + UpperTraps,
+    )
+}
+
+private val calfRaise = run {
+    // The pelvis is fixed in this engine, so the heel lift is the foot rolling onto the toes.
+    val down = Standing
+    val up = pose(FOOT_R to -4f)
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, down), Key(0.3f, down),
+            Key(1.5f, up, EaseOut, effort = 1f), Key(2.5f, up, effort = 1f), // 1 s hold
+            Key(5.5f, down, EaseInOut), // slow 3 s lower
+        ),
+        dumbbells = bells(-18f, 0.36f), glow = Calves,
+    )
+}
+
+private fun hold(p: Pose, glow: List<Glow>, bells: List<Dumbbell>) = ExerciseAnimation(
+    View.FRONT, listOf(Key(0f, p, effort = 0.8f), Key(4f, p, effort = 0.8f)), dumbbells = bells, glow = glow, // equal keys: breathing only
+)
+private val farmersHold = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f, CLAVICLE_R to -86f), Forearms + UpperTraps, bells(-18f, 0.36f))
+private val suitcaseCarry = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f), Forearms.take(1) + ObliqueL, listOf(Dumbbell(HAND_R, -18f, 0.36f)))
+
+private val armCircles = run {
+    // Arms out at shoulder height; each hand traces a small circle (front view: up/down swing plus a little reach in and out).
+    fun at(i: Int): Pose {
+        val f = Math.toRadians((i % 8) * 45.0)
+        val ua = -90f + 10f * kotlin.math.sin(f).toFloat()
+        val fa = ua + 8f * kotlin.math.cos(f).toFloat()
+        return pose(UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to fa)
+    }
+    ExerciseAnimation(
+        View.FRONT, List(9) { Key(it * 0.3f, at(it), { x -> x }, effort = 0.6f) },
+        trail = both, glow = SideDelts,
+    )
+}
+
 /** Exercise id -> demo. Exercises not listed here fall back to their media file. */
 val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "lateral-raise" to lateralRaise,
@@ -173,4 +244,10 @@ val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "shrugs" to shrugs,
     "biceps-curl" to bicepsCurl,
     "hammer-curl" to hammerCurl,
+    "dumbbell-side-bend" to sideBend,
+    "wide-upright-row" to wideUprightRow,
+    "calf-raise" to calfRaise,
+    "farmers-walk" to farmersHold,
+    "suitcase-carry" to suitcaseCarry,
+    "arm-circles" to armCircles,
 )
