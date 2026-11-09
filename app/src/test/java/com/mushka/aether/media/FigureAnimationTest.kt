@@ -1,6 +1,7 @@
 package com.mushka.aether.media
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FigureAnimationTest {
@@ -24,5 +25,14 @@ class FigureAnimationTest {
         val top = solve(anim.poseAt(2.8f))
         assertEquals(top.getValue(Joint.SHOULDER_R).y, top.getValue(Joint.ELBOW_R).y, 1e-4f)
         assertEquals(top.getValue(Joint.SHOULDER_L).y, top.getValue(Joint.ELBOW_L).y, 1e-4f)
+    }
+
+    @Test fun lateralRaiseGlowPeaksInTheHold() {
+        val anim = ExerciseAnimations.getValue("lateral-raise")
+        val samples = (0..630).map { it / 100f }
+        val hold = samples.filter { it in 2.3f..3.3f }.map(anim::effortAt)
+        val rest = samples.filter { it < 2.0f || it > 3.6f }.map(anim::effortAt)
+        assertEquals(1f, hold.min(), 1e-4f)
+        assertTrue("glow outside the hold must stay below its peak", rest.max() < 0.99f)
     }
 }

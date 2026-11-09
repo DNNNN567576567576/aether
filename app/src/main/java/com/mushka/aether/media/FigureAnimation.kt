@@ -10,15 +10,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import com.mushka.aether.ui.Palette
 import kotlin.math.PI
@@ -28,8 +31,8 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /*
- * Code-drawn exercise demos: a skeleton of fixed-length bones posed by angles, keyframed over a loop and painted in
- * the app's gold-on-violet style. Exercises are pure data (FigurePoses.kt); this file is the engine and the painter.
+ * Code-drawn exercise demos: a skeleton of fixed-length bones posed by angles, keyframed over a loop, and painted as a
+ * gilded statue with engraved line work. Exercises are pure data (FigurePoses.kt); this file is the engine and painter.
  *
  * Units: one head height = 1, the figure is ~7.5 tall, y grows downward, origin at the pelvis.
  * Angles: degrees, absolute (not relative to the parent bone): 0 = straight down, 90 = toward screen right, 180 = up.
@@ -37,7 +40,14 @@ import kotlin.math.sqrt
  * positions are always rebuilt from the fixed lengths, whatever the angles are.
  */
 
-enum class View { FRONT, SIDE }
+enum class View {
+    FRONT, SIDE,
+    /** Camera on the grip of the first dumbbell, ~5x closer: a big hand + dumbbell in the same finish. */
+    HAND_CLOSEUP;
+
+    /** Limbs on the far side of the body in this view: drawn first, behind, in darker gold. */
+    val far: Set<Bone> get() = if (this == SIDE) Bone.entries.filter { it.name.endsWith("_L") }.toSet() else emptySet()
+}
 
 enum class Joint {
     PELVIS, NECK, HEAD,
@@ -45,26 +55,26 @@ enum class Joint {
     HIP_R, KNEE_R, ANKLE_R, TOE_R, HIP_L, KNEE_L, ANKLE_L, TOE_L,
 }
 
-/** Bones in parent-first order. R = the figure's right (screen left in FRONT view). r0/r1: half-width at each end. */
-enum class Bone(val from: Joint, val to: Joint, val length: Float, val r0: Float = 0f, val r1: Float = 0f) {
+/** Bones in parent-first order. R = the figure's right (screen left in FRONT view). */
+enum class Bone(val from: Joint, val to: Joint, val length: Float) {
     SPINE(Joint.PELVIS, Joint.NECK, 2.55f), // drawn as the torso shape
-    HEAD(Joint.NECK, Joint.HEAD, 0.85f, 0.15f, 0.13f),
-    CLAVICLE_R(Joint.NECK, Joint.SHOULDER_R, 0.82f),
-    UPPER_ARM_R(Joint.SHOULDER_R, Joint.ELBOW_R, 1.55f, 0.19f, 0.125f),
-    FOREARM_R(Joint.ELBOW_R, Joint.WRIST_R, 1.3f, 0.125f, 0.08f),
-    HAND_R(Joint.WRIST_R, Joint.HAND_R, 0.3f, 0.1f, 0.1f),
-    CLAVICLE_L(Joint.NECK, Joint.SHOULDER_L, 0.82f),
-    UPPER_ARM_L(Joint.SHOULDER_L, Joint.ELBOW_L, 1.55f, 0.19f, 0.125f),
-    FOREARM_L(Joint.ELBOW_L, Joint.WRIST_L, 1.3f, 0.125f, 0.08f),
-    HAND_L(Joint.WRIST_L, Joint.HAND_L, 0.3f, 0.1f, 0.1f),
+    HEAD(Joint.NECK, Joint.HEAD, 0.85f),
+    CLAVICLE_R(Joint.NECK, Joint.SHOULDER_R, 0.92f),
+    UPPER_ARM_R(Joint.SHOULDER_R, Joint.ELBOW_R, 1.55f),
+    FOREARM_R(Joint.ELBOW_R, Joint.WRIST_R, 1.3f),
+    HAND_R(Joint.WRIST_R, Joint.HAND_R, 0.3f),
+    CLAVICLE_L(Joint.NECK, Joint.SHOULDER_L, 0.92f),
+    UPPER_ARM_L(Joint.SHOULDER_L, Joint.ELBOW_L, 1.55f),
+    FOREARM_L(Joint.ELBOW_L, Joint.WRIST_L, 1.3f),
+    HAND_L(Joint.WRIST_L, Joint.HAND_L, 0.3f),
     PELVIS_R(Joint.PELVIS, Joint.HIP_R, 0.45f),
-    THIGH_R(Joint.HIP_R, Joint.KNEE_R, 1.75f, 0.3f, 0.19f),
-    SHIN_R(Joint.KNEE_R, Joint.ANKLE_R, 1.55f, 0.19f, 0.1f),
-    FOOT_R(Joint.ANKLE_R, Joint.TOE_R, 0.34f, 0.1f, 0.075f),
+    THIGH_R(Joint.HIP_R, Joint.KNEE_R, 1.75f),
+    SHIN_R(Joint.KNEE_R, Joint.ANKLE_R, 1.55f),
+    FOOT_R(Joint.ANKLE_R, Joint.TOE_R, 0.34f),
     PELVIS_L(Joint.PELVIS, Joint.HIP_L, 0.45f),
-    THIGH_L(Joint.HIP_L, Joint.KNEE_L, 1.75f, 0.3f, 0.19f),
-    SHIN_L(Joint.KNEE_L, Joint.ANKLE_L, 1.55f, 0.19f, 0.1f),
-    FOOT_L(Joint.ANKLE_L, Joint.TOE_L, 0.34f, 0.1f, 0.075f);
+    THIGH_L(Joint.HIP_L, Joint.KNEE_L, 1.75f),
+    SHIN_L(Joint.KNEE_L, Joint.ANKLE_L, 1.55f),
+    FOOT_L(Joint.ANKLE_L, Joint.TOE_L, 0.34f);
 
     val mirror: Bone get() = when (name.last()) { 'R' -> valueOf(name.dropLast(1) + "L"); 'L' -> valueOf(name.dropLast(1) + "R"); else -> this }
 }
@@ -76,8 +86,11 @@ val EaseInOut: (Float) -> Float = { 0.5f - 0.5f * cos(PI.toFloat() * it) }
 val EaseIn: (Float) -> Float = { 1f - cos(PI.toFloat() / 2 * it) }
 val EaseOut: (Float) -> Float = { sin(PI.toFloat() / 2 * it) }
 
-/** The figure reaches [pose] at [at] seconds, easing in from the previous key with [ease]. */
-class Key(val at: Float, val pose: Pose, val ease: (Float) -> Float = EaseInOut)
+/**
+ * The figure reaches [pose] at [at] seconds, easing in from the previous key with [ease]. [effort] (0..1) drives the
+ * working-muscle glow; two keys with the same pose and effort > 0.5 make a hold, during which the chest breathes.
+ */
+class Key(val at: Float, val pose: Pose, val ease: (Float) -> Float = EaseInOut, val effort: Float = 0f)
 
 /**
  * A dumbbell gripped at the middle of [bone]. [angle]: on-screen direction of the handle toward its near plate.
@@ -85,26 +98,49 @@ class Key(val at: Float, val pose: Pose, val ease: (Float) -> Float = EaseInOut)
  */
 class Dumbbell(val bone: Bone, val angle: Float, val reach: Float = HANDLE)
 
+/** A working muscle: glows [along] head units down [bone], [across] toward the limb's outer (lateral) side. */
+class Glow(val bone: Bone, val along: Float, val across: Float = 0f, val radius: Float = 0.5f)
+
+/** Scenery and equipment that is not a dumbbell. Positions in figure units (pelvis = origin). */
+sealed interface Prop
+/** A padded pad on a wall: the wall line runs vertically at [x]; the pad is centred at ([x], [y]). TODO: stub look. */
+class WallPad(val x: Float, val y: Float, val w: Float = 0.28f, val h: Float = 1.1f) : Prop
+/** A Pilates ring squeezed between the grips of [a] and [b] (its handles sit in the hands). TODO: stub look. */
+class PilatesRing(val a: Bone, val b: Bone) : Prop
+
 class ExerciseAnimation(
     val view: View,
     val keys: List<Key>,
     val dumbbells: List<Dumbbell> = emptyList(),
     /** Bones whose grip point leaves a faint path, to show where the hands travel. */
     val trail: List<Bone> = emptyList(),
+    /** Target muscles, lit in proportion to the keys' effort. */
+    val glow: List<Glow> = emptyList(),
+    val props: List<Prop> = emptyList(),
+    /** Limbs drawn as far (behind, darker); defaults to what [view] implies. */
+    val far: Set<Bone> = view.far,
 ) {
     val duration = keys.last().at
 
-    fun poseAt(time: Float): Pose {
+    private inline fun <T> segment(time: Float, f: (Key, Key, Float) -> T): T {
         val t = ((time % duration) + duration) % duration
         val i = keys.indexOfLast { it.at <= t }.coerceIn(0, keys.size - 2)
-        val a = keys[i]; val b = keys[i + 1]
-        val f = b.ease(((t - a.at) / (b.at - a.at)).coerceIn(0f, 1f))
-        return a.pose.mapValues { (bone, v) -> v + ((b.pose[bone] ?: v) - v) * f }
+        return f(keys[i], keys[i + 1], ((t - keys[i].at) / (keys[i + 1].at - keys[i].at)).coerceIn(0f, 1f))
     }
+
+    fun poseAt(time: Float): Pose = segment(time) { a, b, r ->
+        val f = b.ease(r)
+        a.pose.mapValues { (bone, v) -> v + ((b.pose[bone] ?: v) - v) * f }
+    }
+
+    fun effortAt(time: Float): Float = segment(time) { a, b, r -> a.effort + (b.effort - a.effort) * b.ease(r) }
+
+    /** 0..1..0 over each hold: a slow breath that starts and ends at rest, so the loop stays seamless. */
+    fun breathAt(time: Float): Float = segment(time) { a, b, r -> if (a.pose == b.pose && a.effort > 0.5f) sin(PI.toFloat() * r) else 0f }
 }
 
 private const val HANDLE = 0.62f // full dumbbell handle length, plate to plate
-private const val FLOOR = 3.62f // below the pelvis, standing
+private const val FLOOR = 3.65f // below the pelvis, standing
 
 fun dir(deg: Float): Offset = (deg * PI / 180).let { Offset(sin(it).toFloat(), cos(it).toFloat()) }
 
@@ -119,110 +155,52 @@ fun solve(pose: Pose): Map<Joint, Offset> {
 private fun Offset.unit() = this / getDistance().coerceAtLeast(1e-6f)
 private fun Offset.normal() = Offset(-y, x)
 
-// --- Painter ---------------------------------------------------------------------------------------------------------
+// --- Body shape: per-bone muscle profiles, unioned into one silhouette ---------------------------------------------
 
-private val limbRoots = setOf(Joint.SHOULDER_R, Joint.SHOULDER_L, Joint.HIP_R, Joint.HIP_L)
-private val GoldLight = Color(0xFFEBD08F)
-private val GoldDeep = Color(0xFF8F6A2B)
-private val LilacDeep = Color(0xFF6E5699)
-private val LilacMid = Color(0xFF9A82C4)
+/** Half-widths (head units) at 0, ¼, ½, ¾ and the full length of a bone, on its outer and inner side; round end caps. */
+private class Prof(val lat: FloatArray, val med: FloatArray, val cap0: Float, val cap1: Float)
+private fun f(vararg v: Float) = v
 
-/** The looping demo, drawn to fill [modifier]'s bounds on a transparent background. */
-@Composable
-fun FigureDemo(anim: ExerciseAnimation, modifier: Modifier = Modifier) {
-    val t by rememberInfiniteTransition(label = "figure").animateFloat(
-        0f, anim.duration, infiniteRepeatable(tween((anim.duration * 1000).toInt(), easing = LinearEasing)), label = "t",
-    )
-    val trails = remember(anim) {
-        anim.trail.map { bone -> List(121) { i -> solve(anim.poseAt(anim.duration * i / 120)).let { (it.getValue(bone.from) + it.getValue(bone.to)) / 2f } } }
-    }
-    Canvas(modifier) { drawFigure(anim, anim.poseAt(t), trails) } // t is read while drawing: frames redraw, no recomposition
+private val profiles: Map<Bone, Prof> = mapOf(
+    Bone.UPPER_ARM_R to Prof(f(0.33f, 0.28f, 0.21f, 0.18f, 0.15f), f(0.16f, 0.2f, 0.21f, 0.17f, 0.14f), 0.24f, 0.12f), // deltoid, biceps
+    Bone.FOREARM_R to Prof(f(0.15f, 0.185f, 0.15f, 0.11f, 0.09f), f(0.14f, 0.165f, 0.13f, 0.1f, 0.08f), 0.1f, 0.06f),
+    Bone.HAND_R to Prof(f(0.1f, 0.13f, 0.135f, 0.125f, 0.1f), f(0.1f, 0.125f, 0.13f, 0.12f, 0.095f), 0.05f, 0.08f), // a fist round the handle
+    Bone.THIGH_R to Prof(f(0.29f, 0.37f, 0.34f, 0.27f, 0.19f), f(0.24f, 0.3f, 0.27f, 0.22f, 0.17f), 0.1f, 0.15f), // quad sweep
+    Bone.SHIN_R to Prof(f(0.18f, 0.25f, 0.19f, 0.12f, 0.095f), f(0.18f, 0.27f, 0.2f, 0.12f, 0.09f), 0.12f, 0.07f), // calves
+    Bone.FOOT_R to Prof(f(0.1f, 0.13f, 0.14f, 0.14f, 0.12f), f(0.1f, 0.13f, 0.14f, 0.14f, 0.12f), 0.04f, 0.07f),
+)
+private val neckProf = Prof(f(0.26f, 0.22f, 0.2f, 0.19f, 0.19f), f(0.26f, 0.22f, 0.2f, 0.19f, 0.19f), 0.05f, 0.05f)
+
+/** Unit vector toward a bone's outer side on screen. Mirrored (_L) bones flip, so profiles and contours stay lateral. */
+private fun lateral(b: Bone, u: Offset) = u.normal() * (if (b.name.endsWith("_L")) -1f else 1f)
+
+private fun limbPath(a: Offset, b: Offset, p: Prof, lat: Offset, s: Float): Path {
+    val d = b - a; val u = d.unit()
+    val pts = ArrayList<Offset>(12)
+    pts += a - u * (p.cap0 * s)
+    for (i in 0..4) pts += a + d * (i / 4f) - lat * (p.med[i] * s)
+    pts += b + u * (p.cap1 * s)
+    for (i in 4 downTo 0) pts += a + d * (i / 4f) + lat * (p.lat[i] * s)
+    return smoothClosed(pts)
 }
 
-private fun DrawScope.drawFigure(anim: ExerciseAnimation, pose: Pose, trails: List<List<Offset>>) {
-    val s = size.height * 0.8f / 7.5f // px per head: the figure is 80% of the frame height
-    val origin = Offset(size.width / 2, size.height / 2 + 0.17f * s) // pelvis, so head top..floor is centred
-    fun px(p: Offset) = origin + p * s
-    val j = solve(pose).mapValues { px(it.value) }
-    val floorY = origin.y + FLOOR * s
-
-    // Glow, floor and its shadow.
-    drawCircle(Brush.radialGradient(listOf(Palette.Violet.copy(alpha = 0.55f), Color.Transparent), px(Offset(0f, -1f)), 4.6f * s), 4.6f * s, px(Offset(0f, -1f)))
-    drawOval(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent), Offset(origin.x, floorY), 1.6f * s),
-        Offset(origin.x - 1.6f * s, floorY - 0.28f * s), Size(3.2f * s, 0.56f * s))
-    drawLine(Brush.horizontalGradient(listOf(Color.Transparent, Palette.Border, Palette.Border, Color.Transparent), origin.x - 3.4f * s, origin.x + 3.4f * s),
-        Offset(origin.x - 3.4f * s, floorY), Offset(origin.x + 3.4f * s, floorY), 0.035f * s)
-
-    for (path in trails) drawPath(
-        Path().apply { path.forEachIndexed { i, p -> px(p).let { if (i == 0) moveTo(it.x, it.y) else lineTo(it.x, it.y) } } },
-        Palette.Gold.copy(alpha = 0.16f), style = Stroke(0.05f * s, cap = StrokeCap.Round),
-    )
-
-    val body = Brush.verticalGradient(listOf(GoldLight, Palette.Gold, GoldDeep), origin.y - 3.9f * s, floorY)
-    // shortcut: SIDE view reuses the FRONT torso outline and only dims the far (left) limbs; give it a profile torso
-    // when the first side-view exercise is added.
-    val side = anim.view == View.SIDE
-    val order = if (side) listOf(Bone.THIGH_L, Bone.SHIN_L, Bone.FOOT_L, Bone.UPPER_ARM_L, Bone.FOREARM_L, Bone.HAND_L,
-        Bone.THIGH_R, Bone.SHIN_R, Bone.FOOT_R, Bone.SPINE, Bone.HEAD, Bone.UPPER_ARM_R, Bone.FOREARM_R, Bone.HAND_R)
-    else listOf(Bone.THIGH_R, Bone.SHIN_R, Bone.FOOT_R, Bone.THIGH_L, Bone.SHIN_L, Bone.FOOT_L, Bone.SPINE, Bone.HEAD,
-        Bone.UPPER_ARM_R, Bone.FOREARM_R, Bone.HAND_R, Bone.UPPER_ARM_L, Bone.FOREARM_L, Bone.HAND_L)
-    for (b in order) {
-        val a = j.getValue(b.from); val e = j.getValue(b.to)
-        val alpha = if (side && b.name.endsWith("_L")) 0.55f else 1f
-        val bell = anim.dumbbells.firstOrNull { it.bone == b }
-        val grip = (a + e) / 2f
-        val axis = bell?.let { dir(it.angle) * (it.reach / 2 * s) }
-        val plateK = bell?.let { sqrt(1f - (it.reach / HANDLE).coerceAtMost(0.95f).let { r -> r * r }) } ?: 0f
-        if (bell != null) { plate(grip - axis!!, axis, plateK, s, LilacDeep); drawLine(LilacMid, grip - axis, grip + axis, 0.1f * s, StrokeCap.Round) }
-        when (b) {
-            Bone.SPINE -> torso(j, s, body)
-            Bone.HEAD -> {
-                limb(a, a + (e - a) * 0.55f, b.r0, b.r1, s, body, alpha) // neck
-                head(e, pose.getValue(Bone.HEAD), s)
-            }
-            else -> limb(a, e, b.r0, b.r1, s, body, alpha, cut = b.from in limbRoots)
-        }
-        if (bell != null) plate(grip + axis!!, axis, plateK, s, Palette.Accent)
-    }
-}
-
-/**
- * A tapered stroke with round ends: a thin dark cut line where a limb meets the body (so overlapping parts stay
- * readable), gold, then a soft highlight. Segments further down a limb join seamlessly ([cut] = false).
- */
-private fun DrawScope.limb(a: Offset, b: Offset, r0: Float, r1: Float, s: Float, body: Brush, alpha: Float, cut: Boolean = true) {
-    if (cut) capsule(a, b, (r0 + 0.04f) * s, (r1 + 0.04f) * s, SolidColor(Palette.Bg), alpha)
-    capsule(a, b, r0 * s, r1 * s, body, alpha)
-    val n = (b - a).unit().normal() * (minOf(r0, r1) * 0.3f * s)
-    drawLine(Palette.Text.copy(alpha = 0.32f * alpha), a - n, b - n, minOf(r0, r1) * 0.45f * s, StrokeCap.Round)
-}
-
-private fun DrawScope.capsule(a: Offset, b: Offset, r0: Float, r1: Float, brush: Brush, alpha: Float) {
-    val u = (b - a).unit(); val n = u.normal()
-    val d = (b - a).getDistance()
-    val sn = ((r0 - r1) / d).coerceIn(-0.99f, 0.99f); val cs = sqrt(1 - sn * sn)
-    val v1 = n * cs + u * sn; val v2 = -n * cs + u * sn // outer tangent directions
-    drawPath(Path().apply {
-        (a + v1 * r0).let { moveTo(it.x, it.y) }; (b + v1 * r1).let { lineTo(it.x, it.y) }
-        (b + v2 * r1).let { lineTo(it.x, it.y) }; (a + v2 * r0).let { lineTo(it.x, it.y) }; close()
-    }, brush, alpha)
-    drawCircle(brush, r0, a, alpha); drawCircle(brush, r1, b, alpha)
-}
-
-/** Torso: a smooth tapered outline (trapezius, shoulders, waist, hips) laid out along the spine. */
-private fun DrawScope.torso(j: Map<Joint, Offset>, s: Float, body: Brush) {
+/** Torso: trapezius, shoulders, a V-taper to the waist, hips; [breath] widens the chest ~1%. */
+private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float): Path {
     val pel = j.getValue(Joint.PELVIS); val up = (j.getValue(Joint.NECK) - pel).unit(); val n = up.normal()
-    fun p(along: Float, across: Float) = pel + up * (along * s) + n * (across * s)
-    val shR = j.getValue(Joint.SHOULDER_R) + up * (0.13f * s); val shL = j.getValue(Joint.SHOULDER_L) + up * (0.13f * s)
-    val pts = listOf(
-        p(2.45f, -0.2f), shR, p(1.8f, -0.7f), p(0.9f, -0.5f), p(0.1f, -0.64f), p(-0.2f, -0.46f), p(-0.3f, 0f),
-        p(-0.2f, 0.46f), p(0.1f, 0.64f), p(0.9f, 0.5f), p(1.8f, 0.7f), shL, p(2.45f, 0.2f),
-    )
-    val outline = smoothClosed(pts)
-    drawPath(outline, Palette.Bg, style = Stroke(0.08f * s))
-    drawPath(outline, body)
-    // A faint sternum line gives the torso form without detail.
-    drawLine(Palette.Text.copy(alpha = 0.2f), p(2.25f, 0f), p(1.15f, 0f), 0.035f * s, StrokeCap.Round)
+    fun p(along: Float, across: Float) = pel + up * (along * s) + n * (across * s * if (along > 1.3f) 1f + 0.012f * breath else 1f)
+    // One side, neck down to the groin, as (along, across); the other side mirrors it.
+    val half = listOf(2.74f to 0.22f, 2.66f to 0.55f, 0f to 0f, 2.05f to 0.9f, 1.55f to 0.74f, 0.95f to 0.52f, 0.5f to 0.54f, 0.1f to 0.56f, -0.35f to 0.3f)
+    fun side(sign: Float, sh: Offset) = half.map { (al, ac) -> if (al == 0f && ac == 0f) sh + up * (0.1f * s) else p(al, ac * sign) }
+    val r = side(-1f, j.getValue(Joint.SHOULDER_R)); val l = side(1f, j.getValue(Joint.SHOULDER_L))
+    return smoothClosed(l + listOf(p(-0.5f, 0f)) + r.reversed())
+}
+
+/** Head with cranium, cheekbones, jaw angle and chin, tilted with the neck. */
+private fun headPath(c: Offset, up: Offset, s: Float): Path {
+    val n = up.normal()
+    val half = listOf(0.45f to 0.25f, 0.22f to 0.36f, -0.02f to 0.36f, -0.24f to 0.33f, -0.4f to 0.22f, -0.52f to 0.1f)
+    fun p(a: Float, b: Float) = c + up * (a * s) + n * (b * s)
+    return smoothClosed(listOf(p(0.53f, 0f)) + half.map { p(it.first, it.second) } + listOf(p(-0.55f, 0f)) + half.reversed().map { p(it.first, -it.second) })
 }
 
 /** Closed Catmull-Rom spline through [pts], as cubic Beziers. */
@@ -237,26 +215,226 @@ private fun smoothClosed(pts: List<Offset>) = Path().apply {
     close()
 }
 
-/** Ivory oval head, tilted with the neck, behind it a faint gold halo. */
-private fun DrawScope.head(c: Offset, angle: Float, s: Float) {
-    val tilt = angle - 180f
-    rotate(-tilt, c) {
-        drawOval(Palette.Gold.copy(alpha = 0.3f), Offset(c.x - 0.62f * s, c.y - 0.68f * s - 0.62f * s * 0.3f), Size(1.24f * s, 1.24f * s * 0.3f), style = Stroke(0.03f * s))
-        val tl = Offset(c.x - 0.36f * s, c.y - 0.5f * s); val sz = Size(0.72f * s, 1f * s)
-        drawOval(Palette.Bg, tl - Offset(0.04f * s, 0.04f * s), Size(sz.width + 0.08f * s, sz.height + 0.08f * s))
-        drawOval(Brush.radialGradient(listOf(Palette.Text, Palette.Text.copy(alpha = 0.7f), Color(0xFFB9A98A)), c - Offset(0.1f * s, 0.15f * s), 0.6f * s), tl, sz)
-        drawOval(Palette.Gold, tl, sz, style = Stroke(0.04f * s))
+private fun union(paths: List<Path>): Path = paths.fold(Path()) { acc, p -> Path().apply { op(acc, p, PathOperation.Union) } }
+private fun minus(a: Path, b: Path) = Path().apply { op(a, b, PathOperation.Difference) }
+private fun Path.shifted(o: Offset) = Path().apply { addPath(this@shifted, o) }
+
+// --- Engraving: contour lines carried by their bones ----------------------------------------------------------------
+
+/** A carved line from [p0] through control [c] to [p1], each (head units along [bone], across toward its outer side). */
+private class Contour(val bone: Bone, val p0: Pair<Float, Float>, val c: Pair<Float, Float>, val p1: Pair<Float, Float>)
+
+private val contours: List<Contour> = run {
+    fun both(b: Bone, p0: Pair<Float, Float>, c: Pair<Float, Float>, p1: Pair<Float, Float>) = listOf(Contour(b, p0, c, p1), Contour(b.mirror, p0, c, p1))
+    // Torso lines are drawn once per side: across is mirrored instead of the bone.
+    fun torso(p0: Pair<Float, Float>, c: Pair<Float, Float>, p1: Pair<Float, Float>) = listOf(1f, -1f).map { k ->
+        Contour(Bone.SPINE, p0.first to p0.second * k, c.first to c.second * k, p1.first to p1.second * k)
+    }
+    listOf(Contour(Bone.SPINE, 2.36f to 0f, 2.1f to 0f, 1.82f to 0f), Contour(Bone.SPINE, 1.62f to 0f, 1.1f to 0f, 0.5f to 0f)) + // sternum, linea alba
+        torso(2.42f to 0.08f, 2.5f to 0.4f, 2.4f to 0.64f) + // clavicle
+        torso(1.8f to 0.04f, 1.58f to 0.46f, 2.1f to 0.68f) + // pec
+        torso(1.38f to 0.03f, 1.32f to 0.15f, 1.4f to 0.27f) + torso(1.08f to 0.03f, 1.02f to 0.16f, 1.1f to 0.29f) +
+        torso(0.8f to 0.03f, 0.75f to 0.16f, 0.82f to 0.29f) + // abs rows
+        torso(1.55f to 0.3f, 1.05f to 0.4f, 0.58f to 0.3f) + // abs outer edge
+        torso(0.62f to 0.43f, 0.36f to 0.4f, 0.18f to 0.21f) + // oblique / iliac line
+        both(Bone.UPPER_ARM_R, 0.12f to -0.12f, 0.5f to -0.06f, 0.66f to 0.16f) + // deltoid cap
+        both(Bone.UPPER_ARM_R, 0.75f to 0.02f, 1.05f to -0.01f, 1.35f to 0.01f) + // biceps / triceps split
+        both(Bone.FOREARM_R, 0.08f to 0.08f, 0.4f to 0.1f, 0.85f to -0.02f) +
+        both(Bone.HAND_R, 0.17f to -0.1f, 0.25f to 0f, 0.17f to 0.1f) + both(Bone.HAND_R, 0.06f to -0.1f, 0.12f to -0.06f, 0.22f to -0.05f) + // knuckles, thumb
+        both(Bone.THIGH_R, 0.4f to 0.2f, 1.0f to 0.2f, 1.55f to 0.05f) + // quad sweep
+        both(Bone.THIGH_R, 0.15f to 0.15f, 0.8f to 0f, 1.4f to -0.18f) + // sartorius
+        both(Bone.THIGH_R, 1.22f to -0.2f, 1.6f to -0.16f, 1.62f to 0f) + // teardrop
+        both(Bone.THIGH_R, 1.7f to -0.1f, 1.8f to 0f, 1.7f to 0.1f) + // kneecap
+        both(Bone.SHIN_R, 0.25f to 0.03f, 0.8f to 0.06f, 1.3f to 0f) + // shin
+        both(Bone.SHIN_R, 0.1f to -0.16f, 0.45f to -0.12f, 0.85f to -0.08f) // calf
+}
+
+// --- Painter ---------------------------------------------------------------------------------------------------------
+
+private val GoldHi = Color(0xFFEBCD85)
+private val GoldMid = Color(0xFFC9A24A)
+private val GoldLo = Color(0xFF8A6524)
+private val Bronze = Color(0xFF3E2A0C)
+private val BronzeLine = Color(0xFF5A3F12)
+private val Ivory = Color(0xFFFFF4D6)
+private val GlowGold = Color(0xFFFFE7A8)
+private val Lilac = Color(0xFFB79BE0)
+private val LilacDark = Color(0xFF4E3878)
+private val LilacLight = Color(0xFFDCCCF3)
+private fun Color.dim(k: Float) = Color(red * k, green * k, blue * k, alpha)
+
+/** The looping demo, drawn to fill [modifier]'s bounds on a transparent background. */
+@Composable
+fun FigureDemo(anim: ExerciseAnimation, modifier: Modifier = Modifier) {
+    val t by rememberInfiniteTransition(label = "figure").animateFloat(
+        0f, anim.duration, infiniteRepeatable(tween((anim.duration * 1000).toInt(), easing = LinearEasing)), label = "t",
+    )
+    val trails = remember(anim) {
+        anim.trail.map { bone -> List(121) { i -> solve(anim.poseAt(anim.duration * i / 120)).let { (it.getValue(bone.from) + it.getValue(bone.to)) / 2f } } }
+    }
+    Canvas(modifier) { drawFigure(anim, t, trails) } // t is read while drawing: frames redraw, no recomposition
+}
+
+private fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: List<List<Offset>>) {
+    val pose = anim.poseAt(time)
+    val solved = solve(pose)
+    val closeup = anim.view == View.HAND_CLOSEUP
+    val s = size.height * 0.8f / (if (closeup) 1.5f else 7.5f) // px per head: the figure is 80% of the frame height
+    val origin = if (closeup) {
+        val b = anim.dumbbells.firstOrNull()?.bone ?: Bone.HAND_R
+        center - (solved.getValue(b.from) + solved.getValue(b.to)) / 2f * s
+    } else Offset(size.width / 2, size.height / 2 + 0.17f * s) // pelvis, so head top..floor is centred
+    fun px(p: Offset) = origin + p * s
+    val breath = anim.breathAt(time)
+    val effort = anim.effortAt(time)
+    // Breathing: shoulders (and the arms they carry) rise and widen ~1% at the top of each breath.
+    val j = solved.mapValues { (joint, p) ->
+        val k = when { joint.name.endsWith("_R") && joint.ordinal <= Joint.HAND_R.ordinal -> -1f; joint.name.endsWith("_L") && joint.ordinal <= Joint.HAND_L.ordinal -> 1f; else -> 0f }
+        px(p + Offset(0.012f * k, -0.025f * kotlin.math.abs(k)) * breath)
+    }
+    val floorY = origin.y + FLOOR * s
+
+    // Glow, floor and its shadow.
+    drawCircle(Brush.radialGradient(listOf(Palette.Violet.copy(alpha = 0.55f), Color.Transparent), px(Offset(0f, -1f)), 4.6f * s), 4.6f * s, px(Offset(0f, -1f)))
+    if (!closeup) {
+        drawOval(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent), Offset(origin.x, floorY), 1.6f * s),
+            Offset(origin.x - 1.6f * s, floorY - 0.28f * s), Size(3.2f * s, 0.56f * s))
+        drawLine(Brush.horizontalGradient(listOf(Color.Transparent, Palette.Border, Palette.Border, Color.Transparent), origin.x - 3.4f * s, origin.x + 3.4f * s),
+            Offset(origin.x - 3.4f * s, floorY), Offset(origin.x + 3.4f * s, floorY), 0.035f * s)
+    }
+    for (prop in anim.props) if (prop is WallPad) wallPad(prop, ::px, s)
+
+    for (path in trails) drawPath(
+        Path().apply { path.forEachIndexed { i, p -> px(p).let { if (i == 0) moveTo(it.x, it.y) else lineTo(it.x, it.y) } } },
+        Palette.Gold.copy(alpha = 0.14f), style = Stroke(0.045f * s, cap = StrokeCap.Round),
+    )
+
+    // Body parts as paths, grouped into chains that read as one piece (an arm, the core) and layered near / far.
+    fun bonePath(b: Bone) = j.getValue(b.from).let { a -> val e = j.getValue(b.to); limbPath(a, e, profiles[b] ?: profiles.getValue(b.mirror), lateral(b, (e - a).unit()), s) }
+    val headUp = (j.getValue(Joint.HEAD) - j.getValue(Joint.NECK)).unit()
+    val core = mutableListOf(torsoPath(j, s, breath), headPath(j.getValue(Joint.HEAD), headUp, s),
+        limbPath(j.getValue(Joint.NECK) - headUp * (0.15f * s), j.getValue(Joint.NECK) + headUp * (0.42f * s), neckProf, headUp.normal(), s))
+    val chains = mutableListOf<Pair<Boolean, MutableList<Path>>>() // (far, paths); the core is chains[0]
+    chains += false to core
+    for (side in listOf("R", "L")) {
+        val legs = listOf("THIGH_", "SHIN_", "FOOT_").map { Bone.valueOf(it + side) }
+        val arms = listOf("UPPER_ARM_", "FOREARM_", "HAND_").map { Bone.valueOf(it + side) }
+        if (legs.first() in anim.far) chains += true to legs.map(::bonePath).toMutableList() else core += legs.map(::bonePath)
+        chains += (arms.first() in anim.far) to arms.map(::bonePath).toMutableList()
+    }
+    val grad = Brush.linearGradient(listOf(GoldHi, GoldMid, GoldLo), px(Offset(-2.6f, -4.4f)), px(Offset(2.6f, 3.8f)))
+    val gradFar = Brush.linearGradient(listOf(GoldHi.dim(0.7f), GoldMid.dim(0.7f), GoldLo.dim(0.7f)), px(Offset(-2.6f, -4.4f)), px(Offset(2.6f, 3.8f)))
+    val shoulders = Path().apply {
+        for (sh in listOf(Joint.SHOULDER_R, Joint.SHOULDER_L)) j.getValue(sh).let { addOval(androidx.compose.ui.geometry.Rect(it, 0.5f * s)) }
+    }
+
+    for (far in listOf(true, false)) {
+        val layer = chains.filter { it.first == far }.map { union(it.second) }
+        if (layer.isEmpty()) continue
+        val sil = union(layer)
+        val bells = anim.dumbbells.filter { (it.bone in anim.far) == far }
+        for (d in bells) dumbbellBack(d, j, s)
+        drawPath(sil, if (far) gradFar else grad)
+        clipPath(sil) {
+            // Working-muscle glow, rising and falling with effort.
+            if (!far && effort > 0f) for (g in anim.glow) glow(g, j, s, effort)
+            // Shadow side: each chain minus itself shifted up-left leaves a band on its lower-right edge; cross-hatch it.
+            val shade = union(layer.map { minus(it, it.shifted(Offset(-0.16f * s, -0.11f * s))) })
+            clipPath(shade) { hatch(sil, s, if (far) 0.5f else 1f) }
+            // Rim light on the lit upper-left edges, strongest at the shoulders.
+            val rim = union(layer.map { minus(it, it.shifted(Offset(0.035f * s, 0.045f * s))) })
+            drawPath(rim, Brush.verticalGradient(listOf(Ivory.copy(alpha = 0.75f), Ivory.copy(alpha = 0.3f), Ivory.copy(alpha = 0.12f)), j.getValue(Joint.NECK).y, floorY))
+            for (c in contours) if ((c.bone in anim.far) == far) contour(c, j, s)
+            // Where a limb lies over another chain, carve its edge so the two stay readable (not at the shoulder seam).
+            if (layer.size > 1) for ((i, p) in layer.withIndex()) if (i > 0 || far) {
+                val under = minus(union(layer.filterIndexed { k, _ -> k != i }), shoulders)
+                clipPath(under) { drawPath(p, Bronze.copy(alpha = 0.9f), style = Stroke(0.02f * s)) }
+            }
+        }
+        drawPath(sil, Bronze, style = Stroke(0.02f * s))
+        if (!far && effort > 0f) for (g in anim.glow) glow(g, j, s, effort * 0.22f, bloom = 1.5f) // soft spill past the edge
+        for (d in bells) dumbbellFront(d, j, s)
+        if (!far) for (prop in anim.props) if (prop is PilatesRing) pilatesRing(prop, j, s)
+    }
+    halo(j.getValue(Joint.HEAD), headUp, s)
+}
+
+private fun DrawScope.glow(g: Glow, j: Map<Joint, Offset>, s: Float, effort: Float, bloom: Float = 1f) {
+    val a = j.getValue(g.bone.from); val u = (j.getValue(g.bone.to) - a).unit()
+    val c = a + u * (g.along * s) + lateral(g.bone, u) * (g.across * s)
+    val r = g.radius * s * bloom
+    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.9f * effort), GlowGold.copy(alpha = 0.6f * effort), Color.Transparent), c, r), r, c)
+}
+
+private fun DrawScope.hatch(sil: Path, s: Float, k: Float) {
+    val b = sil.getBounds(); val step = 0.07f * s; val w = 0.009f * s
+    var x = b.left - b.height
+    while (x < b.right) {
+        drawLine(BronzeLine.copy(alpha = 0.55f * k), Offset(x, b.bottom), Offset(x + b.height, b.top), w) // "/"
+        drawLine(BronzeLine.copy(alpha = 0.35f * k), Offset(x, b.top), Offset(x + b.height, b.bottom), w) // "\"
+        x += step
     }
 }
 
-/** One dumbbell plate seen at an angle: an ellipse across the handle axis, with a rim and hub. */
-private fun DrawScope.plate(c: Offset, axis: Offset, k: Float, s: Float, color: Color) {
+private fun DrawScope.contour(c: Contour, j: Map<Joint, Offset>, s: Float) {
+    val a = j.getValue(c.bone.from); val u = (j.getValue(c.bone.to) - a).unit(); val n = lateral(c.bone, u)
+    fun p(q: Pair<Float, Float>) = a + u * (q.first * s) + n * (q.second * s)
+    val p0 = p(c.p0); val k = p(c.c); val p1 = p(c.p1)
+    drawPath(Path().apply { moveTo(p0.x, p0.y); quadraticBezierTo(k.x, k.y, p1.x, p1.y) }, BronzeLine.copy(alpha = 0.8f),
+        style = Stroke(0.014f * s, cap = StrokeCap.Round))
+}
+
+/** The small halo: a thin gold ring floating above the head, tilted with it. */
+private fun DrawScope.halo(c: Offset, up: Offset, s: Float) {
+    val deg = Math.toDegrees(atan2(up.x, -up.y).toDouble()).toFloat()
+    rotate(deg, c) {
+        val w = 0.62f * s; val h = 0.16f * s; val y = c.y - 0.82f * s
+        drawOval(Palette.Gold.copy(alpha = 0.25f), Offset(c.x - w, y - h), Size(2 * w, 2 * h), style = Stroke(0.07f * s))
+        drawOval(GoldHi.copy(alpha = 0.85f), Offset(c.x - w, y - h), Size(2 * w, 2 * h), style = Stroke(0.025f * s))
+    }
+}
+
+private class Bell(val grip: Offset, val axis: Offset, val k: Float)
+private fun bell(d: Dumbbell, j: Map<Joint, Offset>, s: Float) = Bell(
+    (j.getValue(d.bone.from) + j.getValue(d.bone.to)) / 2f, dir(d.angle) * (d.reach / 2 * s),
+    sqrt(1f - (d.reach / HANDLE).coerceAtMost(0.95f).let { r -> r * r }),
+)
+
+/** Far plate and handle: drawn before the body, so the hand closes over the handle. */
+private fun DrawScope.dumbbellBack(d: Dumbbell, j: Map<Joint, Offset>, s: Float) = bell(d, j, s).run {
+    plate(grip - axis, axis, k, s)
+    drawLine(LilacDark, grip - axis, grip + axis, 0.12f * s, StrokeCap.Round)
+    drawLine(Lilac, grip - axis, grip + axis, 0.075f * s, StrokeCap.Round)
+}
+
+private fun DrawScope.dumbbellFront(d: Dumbbell, j: Map<Joint, Offset>, s: Float) = bell(d, j, s).run { plate(grip + axis, axis, k, s) }
+
+/** One dumbbell plate seen at an angle: an ellipse across the handle axis, with a rim, a lit edge and a hub. */
+private fun DrawScope.plate(c: Offset, axis: Offset, k: Float, s: Float) {
     val r = 0.27f * s
     val deg = Math.toDegrees(atan2(axis.y, axis.x).toDouble()).toFloat() + 90f
     rotate(deg, c) {
         val tl = Offset(c.x - r, c.y - r * k); val sz = Size(2 * r, 2 * r * k)
-        drawOval(Palette.Bg, tl - Offset(0.03f * s, 0.03f * s), Size(sz.width + 0.06f * s, sz.height + 0.06f * s))
-        drawOval(color, tl, sz)
-        drawOval(Palette.Text.copy(alpha = 0.35f), Offset(c.x - r * 0.62f, c.y - r * k * 0.62f), Size(r * 1.24f, r * k * 1.24f), style = Stroke(0.025f * s))
+        drawOval(Brush.linearGradient(listOf(LilacLight, Lilac, LilacDark), tl, tl + Offset(sz.width, sz.height)), tl, sz)
+        drawOval(LilacDark, Offset(c.x - r * 0.62f, c.y - r * k * 0.62f), Size(r * 1.24f, r * k * 1.24f), style = Stroke(0.018f * s))
+        drawOval(LilacDark, Offset(c.x - r * 0.2f, c.y - r * k * 0.2f), Size(r * 0.4f, r * k * 0.4f))
+        drawOval(LilacDark, tl, sz, style = Stroke(0.03f * s))
     }
+}
+
+// shortcut: props are minimal placeholders (flat shapes in the house colours); give them engraving when a batch uses them.
+private fun DrawScope.wallPad(w: WallPad, px: (Offset) -> Offset, s: Float) {
+    val top = px(Offset(w.x, -4.4f)); val bottom = px(Offset(w.x, FLOOR))
+    drawLine(Palette.Border, top, bottom, 0.035f * s)
+    val c = px(Offset(w.x, w.y)); val half = Size(w.w * s, w.h * s)
+    drawRoundRect(Lilac, Offset(c.x - half.width, c.y - half.height / 2), Size(half.width, half.height), CornerRadius(0.1f * s))
+    drawRoundRect(LilacDark, Offset(c.x - half.width, c.y - half.height / 2), Size(half.width, half.height), CornerRadius(0.1f * s), style = Stroke(0.025f * s))
+}
+
+private fun DrawScope.pilatesRing(r: PilatesRing, j: Map<Joint, Offset>, s: Float) {
+    val a = (j.getValue(r.a.from) + j.getValue(r.a.to)) / 2f; val b = (j.getValue(r.b.from) + j.getValue(r.b.to)) / 2f
+    val c = (a + b) / 2f; val rad = (b - a).getDistance() / 2f
+    drawCircle(Bronze, rad, c, style = Stroke(0.08f * s))
+    drawCircle(GoldMid, rad, c, style = Stroke(0.05f * s))
+    for (h in listOf(a, b)) drawCircle(Lilac, 0.12f * s, h)
 }

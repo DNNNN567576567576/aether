@@ -16,7 +16,7 @@ object Sfx {
     fun init(ctx: Context) {
         if (pool != null) return
         val p = SoundPool.Builder().setMaxStreams(3)
-            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
             .build()
         listOf(R.raw.sfx_done, R.raw.sfx_rest_end, R.raw.sfx_clear, R.raw.sfx_skip).forEach { ids[it] = p.load(ctx, it, 1) }
         pool = p
