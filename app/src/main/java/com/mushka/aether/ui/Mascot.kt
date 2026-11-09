@@ -8,15 +8,12 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -24,12 +21,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -37,40 +37,29 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import com.mushka.aether.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlin.math.PI
 import kotlin.math.roundToInt
-import kotlin.math.sin
-import kotlin.random.Random
 
 enum class Mood { Idle, Happy, Sleep, Tired }
-enum class Gaze { Center, Left, Right, Up, Down }
-enum class ReactionKind { FistBump, Shake, Cheer }
+enum class ReactionKind { FistBump, Shake }
 
 /** Give a new [id] each time so the same reaction can fire again. */
 data class MascotReaction(val kind: ReactionKind, val id: Int)
 
-private enum class Face { Open, LookL, LookR, LookU, LookD, Blink, Happy, Yawn, Tired }
-private enum class Pose { Rest, Flex, Wave, Stretch, FistBump, Knees }
-
-/** Top-left of the left and right hand sprites in art pixels (the imp canvas is 46 x 66). */
-private fun handTargets(p: Pose, waveUp: Boolean): FloatArray = when (p) {
-    // only the second value is used: the top row of the BARBELL (plates + bar, held with both hands, so it moves as one piece)
-    Pose.Rest -> floatArrayOf(0f, 52f, 0f, 52f)
-    Pose.Flex -> floatArrayOf(0f, 47f, 0f, 47f)                         // curl: the bar in front of the chest
-    Pose.Wave -> floatArrayOf(0f, if (waveUp) 47f else 52f, 0f, 52f)    // quick repeated curls
-    Pose.Stretch -> floatArrayOf(0f, 2f, 0f, 2f)                        // press overhead
-    Pose.FistBump -> floatArrayOf(0f, 47f, 0f, 47f)
-    Pose.Knees -> floatArrayOf(0f, 57f, 0f, 57f)                        // tired: the bar hangs low
-}
+// Head position in angel.webp, as fractions of the image (measured on the processed 353x640 art).
+private const val HEAD_X = 0.508f
+private const val HEAD_Y = 0.155f
+private const val HEAD_W = 0.21f           // hair width / image width
+private val NimbusGold = Color(0xFFCDA349)
 
 /**
- * The app's pet: the pixel imp, free-standing, with a violet aura and a floor shadow. Its two hands float beside it.
- * Idle: breathes and fidgets at random (blinks, looks around, yawns and stretches, flexes, waves); [gaze] makes the eyes
- * follow something. Happy: bounces and cheers. Sleep: slow breathing with floating Zs, a tap wakes it. Tired: heavy
- * breathing with sweat. [reaction] triggers a one-off reaction. [scale] is device pixels per art pixel.
+ * The app's pet: a six-winged angel with a flat gold nimbus behind its head, an optional violet aura
+ * and a floor shadow. Idle breathes; Happy flares the nimbus and rises; Sleep is dim and slow (a tap brightens it briefly);
+ * Tired is dim, lowered and heavy. [reaction] and taps flare the nimbus.
+ * The footprint is 46 x 73 units of [scale] device pixels, with the angel fitted bottom-centered.
  */
 @Composable
 fun Mascot(
@@ -78,199 +67,93 @@ fun Mascot(
     modifier: Modifier = Modifier,
     aura: Boolean = true,
     mood: Mood = Mood.Idle,
-    gaze: Gaze = Gaze.Center,
     reaction: MascotReaction? = null,
     tappable: Boolean = true,
 ) {
-    val body = ImageBitmap.imageResource(R.drawable.imp_body)
-    val faces = mapOf(
-        Face.Open to body,
-        Face.LookL to ImageBitmap.imageResource(R.drawable.imp_look_l), Face.LookR to ImageBitmap.imageResource(R.drawable.imp_look_r),
-        Face.LookU to ImageBitmap.imageResource(R.drawable.imp_look_u), Face.LookD to ImageBitmap.imageResource(R.drawable.imp_look_d),
-        Face.Blink to ImageBitmap.imageResource(R.drawable.imp_blink), Face.Happy to ImageBitmap.imageResource(R.drawable.imp_happy),
-        Face.Yawn to ImageBitmap.imageResource(R.drawable.imp_yawn), Face.Tired to ImageBitmap.imageResource(R.drawable.imp_tired),
-    )
-    val handL = ImageBitmap.imageResource(R.drawable.hand_l)   // his ORIGINAL hands, cut from the art
-    val handR = ImageBitmap.imageResource(R.drawable.hand_r)
-    val plateL = ImageBitmap.imageResource(R.drawable.plate_left)
-    val plateR = ImageBitmap.imageResource(R.drawable.plate_right)
-
-    var face by remember { mutableStateOf(Face.Open) }
-    var pose by remember { mutableStateOf(Pose.Rest) }
-    var waveUp by remember { mutableStateOf(false) }
-    var busy by remember { mutableStateOf(false) }
-    var awake by remember { mutableStateOf(false) } // a tap wakes the sleeping imp for a moment
-    val hop = remember { Animatable(0f) }
-    val shake = remember { Animatable(0f) }
+    val angel = ImageBitmap.imageResource(R.drawable.angel)
+    val flare = remember { Animatable(0f) }   // nimbus flare burst 0..1..0
+    val rise = remember { Animatable(0f) }    // small lift during a burst
+    val sway = remember { Animatable(0f) }    // -1..1 horizontal sway
+    var awake by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
 
-    suspend fun doHop(power: Float = 1f) {
-        hop.animateTo(power, tween(110, easing = FastOutSlowInEasing))
-        hop.animateTo(0f, spring(dampingRatio = 0.35f, stiffness = 400f))
+    fun burst() {
+        scope.launch { flare.animateTo(1f, tween(120)); flare.animateTo(0f, tween(480, easing = FastOutSlowInEasing)) }
+        scope.launch { rise.animateTo(1f, tween(150)); rise.animateTo(0f, tween(450, easing = FastOutSlowInEasing)) }
     }
-
-    // Idle fidgets: every few seconds it does something different.
-    LaunchedEffect(mood) {
-        if (mood != Mood.Idle) return@LaunchedEffect
-        while (true) {
-            delay(2200L + Random.nextLong(2400))
-            if (busy) continue
-            busy = true
-            when (Random.nextInt(8)) {
-                0, 1, 2 -> { face = Face.Blink; delay(140); face = Face.Open; if (Random.nextBoolean()) { delay(130); face = Face.Blink; delay(130); face = Face.Open } }
-                3 -> { face = Face.LookL; delay(650); face = Face.LookR; delay(650); face = Face.Open }
-                4 -> { face = Face.Yawn; pose = Pose.Stretch; delay(1200); pose = Pose.Rest; face = Face.Blink; delay(220); face = Face.Open }
-                5 -> { pose = Pose.Flex; face = Face.Happy; delay(900); pose = Pose.Rest; face = Face.Open }
-                6 -> { pose = Pose.Wave; repeat(6) { waveUp = !waveUp; delay(170) }; pose = Pose.Rest }
-                else -> { face = Face.LookU; delay(600); face = Face.LookD; delay(500); face = Face.Open }
-            }
-            busy = false
-        }
-    }
-    // Happy: cheers with its arms up and down.
-    LaunchedEffect(mood) {
-        if (mood != Mood.Happy) return@LaunchedEffect
-        while (true) { pose = Pose.Flex; delay(420); pose = Pose.Stretch; delay(420) }
-    }
-    // One-off reactions to what the user just did.
     LaunchedEffect(reaction?.id) {
         val r = reaction ?: return@LaunchedEffect
         if (mood != Mood.Idle) return@LaunchedEffect
-        busy = true
         when (r.kind) {
-            ReactionKind.FistBump -> { face = Face.Happy; pose = Pose.FistBump; launch { doHop(0.7f) }; delay(560); pose = Pose.Rest; face = Face.Open }
+            ReactionKind.FistBump -> burst()
             ReactionKind.Shake -> {
-                repeat(3) { face = Face.LookL; shake.animateTo(-1f, tween(70)); face = Face.LookR; shake.animateTo(1f, tween(70)) }
-                shake.animateTo(0f, tween(70)); face = Face.Open
+                repeat(2) { sway.animateTo(-1f, tween(110)); sway.animateTo(1f, tween(110)) }
+                sway.animateTo(0f, tween(110))
             }
-            ReactionKind.Cheer -> { face = Face.Happy; pose = Pose.Flex; launch { doHop() }; delay(700); pose = Pose.Stretch; delay(500); pose = Pose.Rest; face = Face.Open }
         }
-        busy = false
     }
 
-    val bob by rememberInfiniteTransition(label = "bob").animateFloat(
+    val m = if (mood == Mood.Sleep && awake) Mood.Idle else mood   // a tap brightens the sleeper for a moment
+    val glow by animateFloatAsState(when (m) { Mood.Happy -> 1f; Mood.Idle -> 0.75f; Mood.Tired -> 0.5f; Mood.Sleep -> 0.3f }, tween(500), label = "glow")
+    val dim by animateFloatAsState(when (m) { Mood.Sleep -> 0.6f; Mood.Tired -> 0.85f; else -> 1f }, tween(500), label = "dim")
+    val nimbusSize by animateFloatAsState(if (m == Mood.Happy) 1.15f else 1f, tween(500), label = "nimbusSize")
+    val lift by animateFloatAsState(when (m) { Mood.Happy -> 4f; Mood.Tired -> -3f; else -> 0f }, tween(600, easing = FastOutSlowInEasing), label = "lift")
+
+    val breathe by rememberInfiniteTransition(label = "breathe").animateFloat(
         0f, 1f,
-        infiniteRepeatable(
-            tween(when (mood) { Mood.Happy -> 360; Mood.Sleep -> 2600; Mood.Tired -> 650; else -> 1500 }, easing = FastOutSlowInEasing), RepeatMode.Reverse,
-        ),
-        label = "bob",
+        infiniteRepeatable(tween(when (m) { Mood.Sleep -> 6500; Mood.Tired -> 5200; else -> 4000 }, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "breathe",
     )
-    val phase by rememberInfiniteTransition(label = "fx").animateFloat(
-        0f, 1f, infiniteRepeatable(tween(4200, easing = LinearEasing)), label = "fx",
+    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
+        0f, 1f, infiniteRepeatable(tween(2400, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "pulse",
     )
-
-    val lookFace = when (gaze) { Gaze.Left -> Face.LookL; Gaze.Right -> Face.LookR; Gaze.Up -> Face.LookU; Gaze.Down -> Face.LookD; else -> Face.Open }
-    val effFace = when {
-        mood == Mood.Sleep -> if (awake) Face.Open else Face.Blink
-        mood == Mood.Tired -> Face.Tired
-        mood == Mood.Happy -> Face.Happy
-        !busy && gaze != Gaze.Center -> lookFace
-        else -> face
-    }
-    val effPose = when (mood) { Mood.Sleep -> Pose.Rest; Mood.Tired -> Pose.Knees; else -> pose }
-    val target = handTargets(effPose, waveUp)
-    val lx by animateFloatAsState(target[0], tween(170, easing = FastOutSlowInEasing), label = "lx")
-    val ly by animateFloatAsState(target[1], tween(170, easing = FastOutSlowInEasing), label = "ly")
-    val rx by animateFloatAsState(target[2], tween(170, easing = FastOutSlowInEasing), label = "rx")
-    val ry by animateFloatAsState(target[3], tween(if (effPose == Pose.Wave) 110 else 170, easing = FastOutSlowInEasing), label = "ry")
 
     val density = LocalDensity.current
-    val w = with(density) { (body.width * scale).toDp() }
-    val h = with(density) { (body.height * scale).toDp() }
-    val amplitude = when (mood) { Mood.Happy -> 5; Mood.Sleep -> 1; Mood.Tired -> 1; else -> 2 }
-    val lift = with(density) { (scale * (amplitude * bob + 6 * hop.value)).toDp() }
-    val sway = with(density) { (shake.value * 2 * scale).toDp() }
-    val room = with(density) { (scale * 7).toDp() }
-    val asleep = mood == Mood.Sleep && !awake
+    val w = with(density) { (46 * scale).toDp() }
+    val h = with(density) { (73 * scale).toDp() }
+    val angelH = with(density) { (71 * scale).toDp() }
+    val angelW = angelH * (angel.width.toFloat() / angel.height)
+    val dimFilter = remember(dim) { ColorFilter.colorMatrix(ColorMatrix().apply { setToScale(dim, dim, dim, 1f) }) }
 
     Box(
-        modifier.size(w, h + room).drawBehind {
+        modifier.size(w, h).drawBehind {
             if (aura) drawCircle(
-                Brush.radialGradient(
-                    listOf(Px.Glow.copy(alpha = (if (mood == Mood.Sleep) 0.14f else 0.30f) + 0.18f * bob), Color.Transparent), center, size.width * 1.25f,
-                ),
+                Brush.radialGradient(listOf(Palette.Glow.copy(alpha = (if (mood == Mood.Sleep) 0.14f else 0.30f) + 0.18f * breathe), Color.Transparent), center, size.width * 1.25f),
                 radius = size.width * 1.25f,
             )
         }.then(
             if (!tappable) Modifier else Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                scope.launch { doHop() }
+                burst()
                 if (mood == Mood.Sleep) scope.launch { awake = true; delay(1500); awake = false }
-                else if (mood == Mood.Idle && !busy) scope.launch { busy = true; face = Face.Happy; pose = Pose.Flex; delay(700); pose = Pose.Rest; face = Face.Open; busy = false }
             },
         ),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Canvas(Modifier.size(w * 0.78f, with(density) { (scale * 2).toDp() })) {
-            val air = (amplitude * bob + 6 * hop.value) / 12f
-            drawOval(Color.Black.copy(alpha = (0.40f - 0.2f * air).coerceAtLeast(0.1f)), size = Size(size.width * (1f - 0.18f * air), size.height))
+        Canvas(Modifier.size(w * 0.5f, with(density) { (scale * 2).toDp() })) {
+            drawOval(Color.Black.copy(alpha = 0.4f), size = Size(size.width * (1f - 0.1f * rise.value), size.height))
         }
         Box(
-            Modifier.size(w, h).offset(x = sway, y = -lift).graphicsLayer {
-                // sleeping: the whole body swells and settles with each breath
-                if (asleep) { scaleY = 1f + 0.045f * bob; scaleX = 1f - 0.012f * bob; transformOrigin = TransformOrigin(0.5f, 1f) }
+            Modifier.size(angelW, angelH).graphicsLayer {
+                scaleY = 1f + (if (m == Mood.Tired) 0.02f else 0.015f) * breathe
+                transformOrigin = TransformOrigin(0.5f, 1f)
+                translationY = -(lift + 3f * rise.value).dp.toPx()
+                translationX = sway.value * 2.dp.toPx()
             },
         ) {
-            fun DrawScope.art(img: ImageBitmap, x: Float, y: Float) = drawImage(
-                img, dstOffset = IntOffset(x.roundToInt() * scale, y.roundToInt() * scale),
-                dstSize = IntSize(img.width * scale, img.height * scale), filterQuality = FilterQuality.None,
-            )
-            // One barbell held with both hands. At rest the bar hides behind the body (plates show at his sides, as in the
-            // original art). Raised, the barbell comes in front of him, a whole hand grips the bar on each side, and an arm
-            // reaches from each shoulder up to its hand (the arms are drawn behind the body, so they never cover his face).
-            fun DrawScope.arm(sx: Float, sy: Float, hx: Float, hy: Float) {
-                val steps = (kotlin.math.abs(hy - sy) + kotlin.math.abs(hx - sx)).toInt().coerceAtLeast(1) * 2
-                fun blocks(r: Int, c: Color) {
-                    for (i in 0..steps) {
-                        val k = i / steps.toFloat()
-                        val x = (sx + (hx - sx) * k).roundToInt(); val y = (sy + (hy - sy) * k).roundToInt()
-                        drawRect(c, Offset((x - r) * scale.toFloat(), (y - r) * scale.toFloat()), Size((2 * r + 1) * scale.toFloat(), (2 * r + 1) * scale.toFloat()))
-                    }
-                }
-                blocks(2, Color(0xFF05020A)); blocks(1, Color(0xFF6E3874))
+            Canvas(Modifier.matchParentSize()) {   // nimbus: flat gold disc and two rings, behind the head
+                val d = size.width * HEAD_W * 2.4f * nimbusSize * (1f + 0.12f * flare.value)
+                val c = Offset(size.width * HEAD_X, size.height * HEAD_Y)
+                val k = glow / 0.75f * (0.92f + 0.16f * pulse) + 0.8f * flare.value   // 1 = idle
+                val sw = (1.6.dp.toPx() * size.width / 123.dp.toPx()).coerceAtLeast(1.3f)
+                val r = d / 2
+                drawCircle(Brush.radialGradient(listOf(NimbusGold.copy(alpha = (0.12f * k).coerceAtMost(0.4f)), Color.Transparent), c, r * 1.2f), r * 1.2f, c)
+                drawCircle(Brush.radialGradient(listOf(NimbusGold.copy(alpha = (0.40f * k).coerceAtMost(0.7f)), NimbusGold.copy(alpha = (0.22f * k).coerceAtMost(0.5f))), c, r), r, c)
+                drawCircle(NimbusGold.copy(alpha = k.coerceIn(0f, 1f)), r - sw / 2, c, style = Stroke(sw))
+                drawCircle(NimbusGold.copy(alpha = (0.6f * k).coerceIn(0f, 1f)), d * 0.43f, c, style = Stroke(sw * 0.6f))
             }
-            fun DrawScope.barbell() {
-                val y = ly.roundToInt()
-                drawRect(Color(0xFF9654E8), Offset(9f * scale, (y + 4f) * scale), Size(28f * scale, scale.toFloat()))
-                drawRect(Color(0xFF763EC8), Offset(9f * scale, (y + 5f) * scale), Size(28f * scale, scale.toFloat()))
-                art(plateL, 4f, y.toFloat()); art(plateR, 37f, y.toFloat())
-            }
-            // He always has both hands on the bar (at his sides while it hangs low), so nothing ever pops in: arms and bar
-            // are drawn behind the body, the hands in front, and all of it rises and falls as one piece.
-            Canvas(Modifier.fillMaxSize()) {
-                if (ly < 51f) { arm(16f, 49f, 16f, ly + 3f); arm(30f, 49f, 30f, ly + 3f) }
-                if (ly >= 50f) barbell()    // hanging low: the bar passes behind his body, as in the original art
-            }
-            Image(bitmap = faces.getValue(effFace), contentDescription = null, filterQuality = FilterQuality.None, modifier = Modifier.fillMaxSize())
-            Canvas(Modifier.fillMaxSize()) {
-                if (ly < 50f) barbell()     // raised: the whole barbell comes in front of him
-                val y = ly.roundToInt().toFloat() - 1f; art(handL, 14f, y); art(handR, 29f, y)   // his own hands, always on the bar
-            }
-        }
-        if (asleep) Canvas(Modifier.matchParentSize()) {
-            val cell = scale.toFloat()
-            val z = listOf(0 to 0, 1 to 0, 2 to 0, 2 to 1, 1 to 2, 0 to 3, 0 to 4, 1 to 4, 2 to 4) // a pixel "Z", 3 x 5 cells
-            for (i in 0..2) {
-                val p = (phase + i / 3f) % 1f
-                val a = sin(p * PI).toFloat().coerceIn(0f, 1f)
-                val px = cell * (0.55f + 0.5f * p + 0.25f * i)
-                val ox = size.width * 0.70f + p * cell * 7 + i * cell * 1.5f + sin(p * 2 * PI).toFloat() * cell * 1.5f
-                val oy = size.height * 0.20f - p * cell * 16
-                z.forEach { (cx, cy) -> drawRect(Color(0xFFD6AAFF).copy(alpha = 0.9f * a), Offset(ox + cx * px, oy + cy * px), Size(px, px)) }
-            }
-        }
-        if (mood == Mood.Tired) Canvas(Modifier.matchParentSize()) {
-            val cell = scale.toFloat()
-            val drop = listOf(1 to 0, 0 to 1, 1 to 1, 2 to 1, 0 to 2, 1 to 2, 2 to 2, 1 to 3) // a pixel sweat drop
-            for (i in 0..1) {
-                val p = (phase * 2 + i * 0.5f) % 1f
-                val a = (1f - p).coerceIn(0f, 1f)
-                val ox = cell * (36f + i * 4)
-                val oy = cell * (26f + i * 4) + p * cell * 16
-                drop.forEach { (cx, cy) -> drawRect(Color(0xFFBFD4FF).copy(alpha = a), Offset(ox + cx * cell, oy + cy * cell), Size(cell, cell)) }
-            }
+            Image(angel, null, Modifier.matchParentSize(), colorFilter = dimFilter, filterQuality = FilterQuality.High)
         }
     }
 }
-

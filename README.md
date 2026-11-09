@@ -22,6 +22,12 @@ app/src/main/assets/
 tools/                   scripts that generate plan.json and exercisedb/ (see "Updating")
 ```
 
+## Look
+
+Calm and reverent: a deep royal violet palette with gold highlights, a drifting-light backdrop behind the angel, rounded
+cards and buttons, Material icons, and [Cinzel](https://github.com/NDISCOVER/Cinzel) (SIL OFL, `assets/licenses/cinzel-OFL.txt`)
+for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGaramond12) (SIL OFL, `assets/licenses/ebgaramond-OFL.txt`) for body text.
+
 ## Data safety
 
 - Your routines, exercises and history live in Room. The exercise database is read-only data in assets and is never
@@ -29,27 +35,20 @@ tools/                   scripts that generate plan.json and exercisedb/ (see "U
   linked by `refId`.
 - Schema changes: bump `@Database(version)` and add an `AutoMigration` (or a manual `Migration`). Schemas are exported to
   `app/schemas/`; v1 → v2 only added nullable/defaulted columns.
-- `plan.json` is imported once per `version`. A new version only inserts missing exercises/routines and fills a
-  demonstration link where none is set.
+- `plan.json` (7-day dumbbell programme, 60 s rests) is re-imported when its `version` rises: exercises are upserted by id, routines
+  matched by name and rebuilt, and exercises/routines no longer in the plan are deleted. `build_plan.py` is stale; edit plan.json directly.
 - Every set, the current exercise, the rest end time, the stopwatch start and pause state are written immediately, so
   closing the app or restarting the phone resumes on the same exercise and set.
 
 ## Exercise data, images and attribution
 
-- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (commit `f00c92c`, 876 exercises, 1,746 photos),
-  derived from [wrkout/exercises.json](https://github.com/wrkout/exercises.json). Both are released into the public
-  domain under the **Unlicense** (`assets/exercisedb/LICENSE.md`). Photos were resized to 720 px and converted to WebP.
-- The database has **only still photos** (usually 2 per exercise), no GIFs or videos. The app shows them as labelled
-  stills, never as an animation.
-- 30 of the 36 plan exercises are linked to a database entry by matching the movement (instructions read, not just
-  names); `tools/build_plan.py` lists each match and notes where the photos differ (e.g. bench vs floor fly).
-  No suitable media: Plate Halo, Plate Neck Side Flexion, Plate Flips, Finger Extensions, Stretching, Walk. These are
-  flagged in the app (Exercises → "No demonstration", and Settings).
-- Technique text for the plan's exercises (overview, positions, breathing, mistakes) was drafted with Gemini and
-  reviewed; database instructions are shown separately and labelled.
-- Own media: "Attach your own video/GIF" on an exercise (system Photo Picker, no permission), or bundle
-  `assets/media/<exerciseId>.mp4|webp|gif` with a `credits.json` entry
-  (`{ "<id>": { "source": "…", "author": "…", "license": "…" } }`).
+- Demo clips are `assets/media/<exerciseId>.webp`, matched by file name. Newer ones are 2-photo loops built with
+  `tools/make_gifs.py` + `tools/gif_to_webp.py` from [free-exercise-db](https://github.com/yuhonas/free-exercise-db)
+  (Unlicense / public domain, derived from [wrkout/exercises.json](https://github.com/wrkout/exercises.json)).
+- **Some legacy clips carry third-party watermarks; replace them before publishing.**
+- Exercises without a clip (wall-pad neck presses, Pilates ring moves, finger work and others) show a "No GIF" card with a
+  "Find a demo" button.
+- Own media: bundle `assets/media/<exerciseId>.webp|gif|png|jpg`.
 
 ## Build
 
@@ -65,8 +64,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Updating
 
-- **Plan changes**: edit `tools/build_plan.py` (exercises, routines, `REF` links), bump the version at the bottom, run
-  `python tools/build_plan.py tools/exercise_text_draft.json app/src/main/assets/plan.json`, rebuild, `adb install -r`.
+- **Plan changes**: edit `app/src/main/assets/plan.json` directly (reps are fixed numbers; timed holds use `"45 s"` or `"30 s/hand"`),
+  bump `version`, rebuild, `adb install -r`. Unit test `PlanFileTest` checks the plan.
 - **Database refresh**: `git clone --depth 1 https://github.com/yuhonas/free-exercise-db`, then
   `python tools/convert.py <clone> app/src/main/assets/exercisedb` (needs ffmpeg). Unit tests fail if a plan link
   points at a missing entry or image.

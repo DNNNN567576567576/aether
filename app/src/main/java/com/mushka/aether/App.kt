@@ -53,6 +53,8 @@ class App : Application() {
                 }
             }
             dao.exercisesNow().filter { it.id !in byId }.forEach { dao.delete(it) }
+            val names = plan.routines.map { it.name }.toSet()
+            dao.routinesNow().filter { it.name !in names }.forEach { dao.delete(it) } // items cascade; sessions keep their own name
         }
         prefs.edit().putInt("planVersion", plan.version).apply()
     }
@@ -66,10 +68,6 @@ class App : Application() {
         /** App-wide scope for writes, so rotating or leaving a screen never cancels a save. */
         val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         fun write(block: suspend WorkoutDao.() -> Unit) { io.launch { dao.block() } }
-
-        var autoAdvance: Boolean
-            get() = prefs.getBoolean("autoAdvance", false)
-            set(v) = prefs.edit().putBoolean("autoAdvance", v).apply()
 
         /** Creates the session and all its planned sets up front; prefills target weight or last time's weight. */
         suspend fun startSession(routine: Routine): Long = db.withTransaction {

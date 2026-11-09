@@ -1,36 +1,26 @@
 package com.mushka.aether.ui
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.foundation.Canvas
-import androidx.compose.ui.graphics.graphicsLayer
-import com.mushka.aether.Sfx
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import kotlin.math.abs
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
@@ -38,147 +28,116 @@ import com.mushka.aether.App
 import com.mushka.aether.data.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
+import kotlin.math.roundToInt
 
-/** Today's quest and one big button. Another routine can be picked in case a day was missed. */
+/** Mascot scale (device px per art unit) that makes the angel [heightDp] tall. */
+@Composable
+fun artScale(heightDp: Float): Int = (heightDp * LocalDensity.current.density / 73f).roundToInt().coerceAtLeast(2)
+
+@Composable
+fun GoldLine(width: Dp) = Box(Modifier.width(width).height(1.dp).background(Palette.Gold))
+
+// KJV, Monday to Sunday.
+private val Verses = listOf(
+    "They shall mount up with wings as eagles; they shall run, and not be weary." to "Isaiah 40:31",
+    "I can do all things through Christ which strengtheneth me." to "Philippians 4:13",
+    "It is God that girdeth me with strength, and maketh my way perfect." to "Psalm 18:32",
+    "He giveth power to the faint; and to them that have no might he increaseth strength." to "Isaiah 40:29",
+    "Be strong and of a good courage." to "Joshua 1:9",
+    "The joy of the LORD is your strength." to "Nehemiah 8:10",
+    "I have fought a good fight, I have finished my course, I have kept the faith." to "2 Timothy 4:7",
+)
+
+/** Pointed church-arch path (equilateral ogive) with straight sides; [topOnly] gives just the curve, left to right over the apex. */
+private fun archPath(x0: Float, top: Float, w: Float, bottom: Float, topOnly: Boolean = false) = Path().apply {
+    val sy = top + w * 0.866f   // spring line: where the straight sides end
+    if (topOnly) moveTo(x0, sy) else { moveTo(x0, bottom); lineTo(x0, sy) }
+    arcTo(Rect(x0, sy - w, x0 + 2 * w, sy + w), 180f, 60f, false)
+    arcTo(Rect(x0 - w, sy - w, x0 + w, sy + w), 300f, 60f, false)
+    if (!topOnly) { lineTo(x0 + w, bottom); close() }
+}
+
+/** The framed icon panel: gold-edged arch, the angel standing inside. */
+@Composable
+private fun ArchPanel(height: Dp) {
+    val s = height.value / 370f
+    Box(Modifier.size(220.dp * s, height), contentAlignment = Alignment.BottomCenter) {
+        Canvas(Modifier.fillMaxSize()) {
+            val sw = 1.4.dp.toPx(); val w = size.width; val h = size.height
+            val outer = archPath(sw / 2, sw / 2, w - sw, h - sw / 2)
+            drawPath(outer, Brush.radialGradient(listOf(Palette.Violet.copy(alpha = 0.9f), Palette.Surface), Offset(w / 2, h * 0.34f), h * 0.7f))
+            drawPath(outer, Palette.Gold, style = Stroke(sw))
+            val i = 9.dp.toPx() * s
+            drawPath(archPath(i, i, w - 2 * i, h - i), Palette.Gold.copy(alpha = 0.6f), style = Stroke(0.6.dp.toPx()))
+        }
+        Mascot(scale = artScale(230f * s), modifier = Modifier.padding(bottom = 38.dp * s))
+    }
+}
+
+/** Today's workout, a blessing for the day and one big button. */
 @Composable
 fun HomeScreen(nav: NavHostController) {
     val dao = App.dao
     val routines = rememberFlow(Unit, emptyList()) { dao.routines() }
     val items = rememberFlow(Unit, emptyList()) { dao.allItems() }
-    val exercises = rememberFlow(Unit, emptyList()) { dao.exercises() }.associateBy { it.id }
     val active = rememberFlow(Unit, null) { dao.activeSession() }
     val scope = rememberCoroutineScope()
     val today = LocalDate.now()
-    var picked by rememberSaveable { mutableStateOf<Long?>(null) }
-    var menu by remember { mutableStateOf(false) }
-    val selected = routines.firstOrNull { it.id == picked } ?: routines.firstOrNull { it.on(today.dayOfWeek) } ?: routines.firstOrNull()
-    val list = items.filter { it.routineId == selected?.id }
-    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
-        0f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label = "pulse",
-    )
-    // Everything below the pet slides in one piece after another when the screen opens.
+    val selected = routines.firstOrNull { it.on(today.dayOfWeek) } ?: routines.firstOrNull()
+    val hasItems = items.any { it.routineId == selected?.id }
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
-    val tilt = rememberTilt()
-    val intro = rememberIntroProgress()
-    var muted by remember { mutableStateOf(Sfx.muted) }
-    // The pet's eyes follow a finger that is pressed or dragging anywhere on the screen (watched without consuming it).
-    var touch by remember { mutableStateOf<Offset?>(null) }
-    var petCenter by remember { mutableStateOf(Offset.Zero) }
-    val gaze = touch?.let { p ->
-        val dx = p.x - petCenter.x; val dy = p.y - petCenter.y
-        when {
-            abs(dx) < 90f && abs(dy) < 90f -> Gaze.Center
-            abs(dx) > abs(dy) -> if (dx < 0) Gaze.Left else Gaze.Right
-            else -> if (dy < 0) Gaze.Up else Gaze.Down
-        }
-    } ?: Gaze.Center
+    val fade by animateFloatAsState(if (shown) 1f else 0f, tween(1200), label = "fade")
+    val (verse, ref) = Verses[today.dayOfWeek.ordinal]
 
-    Box(
-        Modifier.fillMaxSize()
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull()
-                        touch = if (change != null && change.pressed) change.position else null
-                    }
-                }
-            }
-            .background(Brush.verticalGradient(0f to Color(0xFF44196F), 0.45f to Color(0xFF28114D), 1f to Color(0xFF180B2E)))
-            // spotlight behind the pet
-            .drawBehind {
-                drawRect(Brush.radialGradient(listOf(Px.Violet.copy(alpha = 0.55f), Color.Transparent), Offset(size.width / 2, size.height * 0.17f), size.width * 1.0f))
-                drawRect(Brush.verticalGradient(listOf(Color.Transparent, Px.Violet.copy(alpha = 0.28f)), startY = size.height * 0.62f, endY = size.height))
-            },
-    ) {
-        DungeonBackdrop(tilt)
-        Sparkles(Modifier.fillMaxSize())
-        Canvas(Modifier.fillMaxSize()) { portal(petCenter, intro.value) }
-        PixelIconButton(
-            if (muted) PixelGlyph.Muted else PixelGlyph.Sound, if (muted) "Sound off" else "Sound on",
-            { muted = !muted; Sfx.muted = muted; if (!muted) Sfx.pop() },
-            Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(end = 6.dp, top = 4.dp), size = 26.dp,
-        )
-        Column(
-            Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Mascot(
-                scale = 8, gaze = gaze,
-                modifier = Modifier.onGloballyPositioned { petCenter = it.boundsInRoot().center }
-                    .graphicsLayer { val s = introScale(intro.value); scaleX = s; scaleY = s },
-            )
-            Appear(shown, 0) {
-                Text(
-                    "Aether",
-                    style = MaterialTheme.typography.displaySmall.copy(shadow = Shadow(Px.Glow, Offset.Zero, 20f + 24f * pulse)),
-                    fontSize = 40.sp, fontWeight = FontWeight.Bold, color = Px.White, maxLines = 1,
-                )
-            }
-            Appear(shown, 1) {
-                Text(
-                    "${today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())} · ${today.format(DateTimeFormatter.ofPattern("d MMMM"))}",
-                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-
-            if (selected == null) {
-                Spacer(Modifier.height(24.dp))
-                EmptyCard("No quests yet.")
-                return@Column
-            }
-
-            Spacer(Modifier.height(16.dp))
-            Appear(shown, 2) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("TODAY'S QUEST", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
-                    Text(
-                        selected.name, style = MaterialTheme.typography.headlineLarge.copy(shadow = Shadow(Px.Glow.copy(alpha = 0.7f), Offset.Zero, 12f + 10f * pulse)),
-                        fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = Px.White,
-                    )
-                    Text(
-                        "${list.size} exercises · ${list.sumOf { it.sets }} sets",
-                        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            Card(
-                Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xC83C1C6C)),
-            ) {
-                Column(Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    list.forEachIndexed { i, item ->
-                        Appear(shown, 3 + i) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(exercises[item.exerciseId]?.name ?: item.exerciseId, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                                Text("${item.sets} × ${item.reps}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary)
-                            }
+    Box(Modifier.fillMaxSize()) {
+        HeavenBackdrop()
+        BoxWithConstraints(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 32.dp)) {
+            // A tall panel normally; it shrinks on short screens so it never overlaps the verse or the button.
+            val mh = maxHeight
+            val panel = minOf(370.dp, mh * 0.45f)
+            Column(Modifier.fillMaxSize().padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.height(minOf(60.dp, mh * 0.06f)))
+                Text("AETHER", fontFamily = Cinzel, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 10.sp, color = Palette.Text, maxLines = 1)
+                Spacer(Modifier.height(28.dp))
+                Box(Modifier.graphicsLayer { alpha = fade; compositingStrategy = CompositingStrategy.ModulateAlpha }) { ArchPanel(panel) }
+                if (selected == null) {
+                    Spacer(Modifier.height(24.dp))
+                    EmptyCard("No workouts yet.")
+                } else {
+                    Spacer(Modifier.height(30.dp))
+                    Appear(shown, 2) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
+                                fontFamily = Garamond, fontStyle = FontStyle.Italic, fontSize = 22.sp, color = Palette.Accent,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                selected.name, fontFamily = Cinzel, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center, color = Palette.Text,
+                            )
                         }
                     }
                 }
-            }
-            Spacer(Modifier.weight(1f))
-            if (active != null) Text("Quest in progress: ${active.name}", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 8.dp))
-            Button(
-                onClick = { if (active != null) nav.navigate("workout") else scope.launch { App.startSession(selected); nav.navigate("workout") } },
-                enabled = active != null || list.isNotEmpty(),
-                modifier = Modifier.fillMaxWidth().height(104.dp).glow(radius = (10 + 14 * pulse).dp),
-            ) {
-                PixelIcon(PixelGlyph.Play, 40.dp, modifier = Modifier.offset(x = (pulse * 8).dp))
-                Spacer(Modifier.width(10.dp))
-                Text(if (active != null) "RESUME" else "START", fontSize = 40.sp, fontWeight = FontWeight.Bold)
-            }
-            if (active == null && routines.size > 1) Box {
-                TextButton(onClick = { menu = true }) { Text("Different quest today?") }
-                DropdownMenu(menu, { menu = false }) {
-                    routines.forEach { r -> DropdownMenuItem(text = { Text(r.name) }, onClick = { picked = r.id; menu = false }) }
+                Spacer(Modifier.weight(1f))
+                if (selected != null) {
+                    Text(
+                        "“$verse”", Modifier.widthIn(max = 290.dp), fontFamily = Garamond, fontStyle = FontStyle.Italic,
+                        fontSize = 17.sp, color = Palette.Secondary, textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(ref.uppercase(), fontFamily = Cinzel, fontSize = 11.sp, letterSpacing = 3.sp, color = Palette.Gold)
+                    Spacer(Modifier.height(22.dp))
+                    PrimaryButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { if (active != null) nav.navigate("workout") else scope.launch { App.startSession(selected); nav.navigate("workout") } },
+                        enabled = active != null || hasItems,
+                    ) { BtnText(if (active != null) "Resume" else "Begin") }
                 }
             }
         }
     }
 }
-

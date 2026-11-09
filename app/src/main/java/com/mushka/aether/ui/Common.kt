@@ -8,77 +8,88 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.mushka.aether.R
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.Flow
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-import com.mushka.aether.data.toDate
 
-/** Pixel-dungeon palette from the design board: deep purples, one glowing violet, white highlights, near-black outlines. */
-object Px {
-    val Outline = Color(0xFF050208)
-    val Violet = Color(0xFF8A3FFC)
-    val Glow = Color(0xFFB378FF)
-    val DoneBorder = Color(0xFF7B3FE4)
+/** Purple, gold, black and ivory; gold is for lines, borders and small caps labels. */
+object Palette {
+    val Bg = Color(0xFF08050E)
+    val Violet = Color(0xFF4B1C86)
+    val Glow = Violet
+    val Accent = Color(0xFFB79BE0)
+    val Border = Color(0xFF3A2A5E)
+    val Gold = Color(0xFFCDA349)
     val White = Color(0xFFFFFFFF)
+    val Text = Color(0xFFF1E8D4)
+    val Secondary = Color(0xFFD9CCEB)
+    val Surface = Color(0xFF12081F)
+    val Surface2 = Color(0xFF1A0B2E)
+    val Track = Color(0xFF241638)
+    val End = Color(0xFFE7A1B8)
 }
 
 val Colors = darkColorScheme(
-    primary = Px.Violet,
-    onPrimary = Px.White,
-    primaryContainer = Color(0xFF4F2490),
-    onPrimaryContainer = Color(0xFFF8F4FF),
-    secondary = Px.Glow,
-    onSecondary = Px.Outline,
-    secondaryContainer = Color(0xFF1A0B30),
-    onSecondaryContainer = Color(0xFFF8F4FF),
-    tertiary = Color(0xFFE5D4FF),
-    background = Color(0xFF1C0C33),
-    onBackground = Color(0xFFF8F4FF),
-    surface = Color(0xFF1C0C33),
-    onSurface = Color(0xFFF8F4FF),
-    surfaceVariant = Color(0xFF3A1D60),
-    onSurfaceVariant = Color(0xFFC1A8E6),
-    surfaceContainerLowest = Color(0xFF140826),
-    surfaceContainerLow = Color(0xFF241044),
-    surfaceContainer = Color(0xFF2E1654),
-    surfaceContainerHigh = Color(0xFF3A1D66),
-    surfaceContainerHighest = Color(0xFF4C2680),
-    outline = Px.DoneBorder,
-    outlineVariant = Color(0xFF4C2680),
+    primary = Palette.Accent,
+    onPrimary = Palette.Text,
+    primaryContainer = Palette.Surface2,
+    onPrimaryContainer = Palette.Text,
+    secondary = Palette.Accent,
+    onSecondary = Palette.Bg,
+    secondaryContainer = Palette.Surface,
+    onSecondaryContainer = Palette.Text,
+    tertiary = Palette.Gold,
+    background = Palette.Bg,
+    onBackground = Palette.Text,
+    surface = Palette.Surface,
+    onSurface = Palette.Text,
+    surfaceVariant = Palette.Track,
+    onSurfaceVariant = Palette.Secondary,
+    surfaceContainerLowest = Palette.Bg,
+    surfaceContainerLow = Palette.Surface,
+    surfaceContainer = Palette.Surface,
+    surfaceContainerHigh = Palette.Surface2,
+    surfaceContainerHighest = Palette.Surface2,
+    outline = Palette.Border,
+    outlineVariant = Palette.Border,
     error = Color(0xFFFF5470),
 )
 
-// One bold-looking pixel face for every weight, so Compose never fakes a bold on top of it.
-private val Jersey = FontFamily(
-    Font(R.font.jersey_10, FontWeight.Normal), Font(R.font.jersey_10, FontWeight.Medium),
-    Font(R.font.jersey_10, FontWeight.SemiBold), Font(R.font.jersey_10, FontWeight.Bold),
+// Variable font files, instanced per weight.
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+private fun vf(res: Int, w: FontWeight, style: FontStyle = FontStyle.Normal) = Font(res, w, style, variationSettings = FontVariation.Settings(FontVariation.weight(w.weight)))
+val Cinzel = FontFamily(vf(R.font.cinzel, FontWeight.Normal), vf(R.font.cinzel, FontWeight.SemiBold), vf(R.font.cinzel, FontWeight.Bold))
+val Garamond = FontFamily(
+    vf(R.font.eb_garamond, FontWeight.Normal), vf(R.font.eb_garamond, FontWeight.Medium), vf(R.font.eb_garamond, FontWeight.SemiBold), vf(R.font.eb_garamond, FontWeight.Bold),
+    vf(R.font.eb_garamond_italic, FontWeight.Normal, FontStyle.Italic), vf(R.font.eb_garamond_italic, FontWeight.Medium, FontStyle.Italic),
 )
 
-/** Jersey 10 renders small for its point size, so scale it up; its digits are unambiguous (Pixelify's 5 read as an S). */
-private fun TextStyle.pixel() = copy(fontFamily = Jersey, fontSize = fontSize * 1.28f, lineHeight = lineHeight * 1.2f)
-
-/** Pixel font for headings, buttons and numbers; the system font stays for body text and inputs so small text remains readable. */
+/** Cinzel for display/headline styles and big numbers; EB Garamond (runs small, so sizes are bumped) for everything else. */
 private val Type = Typography().let { t ->
+    fun TextStyle.cz() = copy(fontFamily = Cinzel)
+    fun TextStyle.gm(sp: Int) = copy(fontFamily = Garamond, fontSize = sp.sp)
     t.copy(
-        displayLarge = t.displayLarge.pixel(), displayMedium = t.displayMedium.pixel(), displaySmall = t.displaySmall.pixel(),
-        headlineLarge = t.headlineLarge.pixel(), headlineMedium = t.headlineMedium.pixel(), headlineSmall = t.headlineSmall.pixel(),
-        titleLarge = t.titleLarge.pixel(), titleMedium = t.titleMedium.pixel(), titleSmall = t.titleSmall.pixel(),
-        labelLarge = t.labelLarge.pixel(), labelMedium = t.labelMedium.pixel(), labelSmall = t.labelSmall.pixel(),
+        displayLarge = t.displayLarge.cz(), displayMedium = t.displayMedium.cz(), displaySmall = t.displaySmall.cz(),
+        headlineLarge = t.headlineLarge.cz(), headlineMedium = t.headlineMedium.cz(), headlineSmall = t.headlineSmall.cz(),
+        titleLarge = t.titleLarge.gm(24), titleMedium = t.titleMedium.gm(18), titleSmall = t.titleSmall.gm(16),
+        bodyLarge = t.bodyLarge.gm(18), bodyMedium = t.bodyMedium.gm(17), bodySmall = t.bodySmall.gm(16),
+        labelLarge = t.labelLarge.gm(17), labelMedium = t.labelMedium.gm(15), labelSmall = t.labelSmall.gm(13),
     )
 }
 
-private val PixelShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp), small = RoundedCornerShape(6.dp), medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(10.dp), extraLarge = RoundedCornerShape(12.dp),
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp), small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(16.dp), extraLarge = RoundedCornerShape(24.dp),
 )
 
 @Composable
-fun WorkoutTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = Colors, typography = Type, shapes = PixelShapes) {
+fun WorkoutTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = Colors, typography = Type, shapes = AppShapes) {
     // A surface sets the default text colour; without it, text outside a Card/Scaffold would be black on the dark background.
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground, content = content)
 }
@@ -101,14 +112,8 @@ fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () ->
     dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
 )
 
-private val dateFmt = DateTimeFormatter.ofPattern("EEE d MMM yyyy", Locale.getDefault())
-private val shortDateFmt = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
-fun Long.formatDate(): String = toDate().format(dateFmt)
-fun Long.formatShortDate(): String = toDate().format(shortDateFmt)
-fun Double.kg(): String = if (this % 1.0 == 0.0) "%.0f".format(this) else "%.1f".format(this)
 fun formatDuration(ms: Long): String {
     val s = ms / 1000
     return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
 }
 
-const val UNIT = "kg"

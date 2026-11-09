@@ -1,4 +1,4 @@
-﻿"""Builds a looping 2-frame GIF per plan exercise from the free-exercise-db photos (Unlicense / public domain).
+﻿"""Builds a looping 2-frame GIF (run tools/gif_to_webp.py afterwards) per plan exercise from the free-exercise-db photos (Unlicense / public domain).
 
 usage: python tools/make_gifs.py <exercisedb images dir> <plan.json> <assets/media dir>
 Writes <media>/<exerciseId>.gif and merges credits into <media>/credits.json.

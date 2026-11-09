@@ -1,10 +1,16 @@
 Aether - third-party notices
 
-Jersey 10 font (res/font/jersey_10.ttf)
-Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
-Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Cinzel font (res/font/cinzel.ttf)
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). Full text: assets/licenses/cinzel-OFL.txt
 
-Exercise GIFs (assets/media/*.gif)
+EB Garamond font (res/font/eb_garamond.ttf, eb_garamond_italic.ttf)
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). Full text: assets/licenses/ebgaramond-OFL.txt
+
+Exercise GIFs (assets/media/*.webp)
+Some legacy clips carry third-party watermarks and must be replaced before publishing.
+The free-exercise-db clips:
 Each is a two-photo loop made from photos in free-exercise-db (https://github.com/yuhonas/free-exercise-db),
 derived from https://github.com/wrkout/exercises.json. Both are released into the public domain under the Unlicense.
-Photos were resized and converted to GIF for this app.
+Photos were resized and converted to animated WebP for this app.
