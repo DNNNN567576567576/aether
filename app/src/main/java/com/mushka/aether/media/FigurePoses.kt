@@ -52,7 +52,125 @@ private val lateralRaise = run {
     )
 }
 
+private fun glow2(b: Bone, along: Float, across: Float, r: Float) = listOf(Glow(b, along, across, r), Glow(b.mirror, along, across, r))
+/** Front (anterior) deltoids, triceps, upper traps, biceps, and brachialis + brachioradialis (upper outer arm and forearm). */
+val FrontDelts = glow2(UPPER_ARM_R, 0.25f, 0f, 0.5f)
+val Triceps = glow2(UPPER_ARM_R, 0.95f, 0.12f, 0.45f)
+val UpperTraps = glow2(CLAVICLE_R, 0.45f, 0f, 0.55f)
+val Biceps = glow2(UPPER_ARM_R, 0.8f, 0f, 0.5f)
+val ArmFlexors = glow2(UPPER_ARM_R, 1.0f, 0.12f, 0.4f) + glow2(FOREARM_R, 0.35f, 0.1f, 0.5f)
+
+private fun bells(angle: Float, reach: Float) = listOf(Dumbbell(HAND_R, angle, reach), Dumbbell(HAND_L, -angle, reach))
+private val both = listOf(HAND_R, HAND_L)
+
+private val overheadPress = run {
+    // Forearms vertical (-180 = straight up; unwrapped so the blend never sweeps through 0), elbows under wrists.
+    val bottom = pose(UPPER_ARM_R to -50f, FOREARM_R to -180f, HAND_R to -180f)
+    val mid = pose(UPPER_ARM_R to -105f, FOREARM_R to -178f, HAND_R to -178f)
+    val top = pose(UPPER_ARM_R to -166f, FOREARM_R to -174f, HAND_R to -174f) // near lock-out, bells apart
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, bottom), Key(0.3f, bottom),
+            Key(1.2f, mid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f), // ~1.7 s press
+            Key(2.7f, top, effort = 1f),
+            Key(4.2f, mid, EaseIn, effort = 0.4f), Key(5.6f, bottom, EaseOut), // ~2.9 s lower
+        ),
+        dumbbells = bells(-90f, 0.5f), trail = both, glow = FrontDelts + SideDelts + Triceps, zoom = 0.8f, lift = 0.9f,
+    )
+}
+
+private val arnoldPress = run {
+    // Start: elbows in front (arms close to the body), forearms up and slightly in, palms to me (handle across).
+    val bottom = pose(UPPER_ARM_R to -10f, FOREARM_R to -200f, HAND_R to -200f)
+    // Mid: elbows swept out wide, palms facing each other (handle toward the viewer).
+    val mid = pose(UPPER_ARM_R to -75f, FOREARM_R to -182f, HAND_R to -182f)
+    val top = pose(UPPER_ARM_R to -166f, FOREARM_R to -174f, HAND_R to -174f)
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, bottom), Key(0.4f, bottom),
+            Key(1.3f, mid, EaseIn, effort = 0.6f), Key(2.2f, top, EaseOut, effort = 1f),
+            Key(2.8f, top, effort = 1f),
+            Key(4.3f, mid, EaseIn, effort = 0.4f), Key(5.8f, bottom, EaseOut),
+        ),
+        // Static handle (the engine cannot animate the grip); the elbow sweep carries the rotation cue.
+        dumbbells = listOf(
+            Dumbbell(HAND_R, -90f, 0.5f), Dumbbell(HAND_L, 90f, 0.5f),
+        ),
+        trail = both, glow = FrontDelts + SideDelts, zoom = 0.8f, lift = 0.9f,
+    )
+}
+
+private val frontRaise = run {
+    // No depth in this engine: the raised arm is shown foreshortened by bending the elbow, hand up at shoulder height.
+    val down = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
+    val up = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f).toMutableMap().apply {
+        putAll(sym(UPPER_ARM_R to -35f, FOREARM_R to -165f, HAND_R to -165f).filterKeys { it.name.endsWith("_R") })
+    }
+    val upL = down.toMutableMap().apply {
+        putAll(sym(UPPER_ARM_R to -35f, FOREARM_R to -165f, HAND_R to -165f).filterKeys { it.name.endsWith("_L") })
+    }
+    val midR = down + sym(UPPER_ARM_R to -20f, FOREARM_R to -80f, HAND_R to -80f).filterKeys { it.name.endsWith("_R") }
+    val midL = down + sym(UPPER_ARM_R to -20f, FOREARM_R to -80f, HAND_R to -80f).filterKeys { it.name.endsWith("_L") }
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, down), Key(0.3f, down),
+            Key(1.2f, midR, EaseIn, effort = 0.5f), Key(2.0f, up, EaseOut, effort = 1f),
+            Key(2.6f, up, effort = 1f),
+            Key(3.9f, midR, EaseIn, effort = 0.35f), Key(5.0f, down, EaseOut),
+            Key(5.2f, down),
+            Key(6.1f, midL, EaseIn, effort = 0.5f), Key(6.9f, upL, EaseOut, effort = 1f),
+            Key(7.5f, upL, effort = 1f),
+            Key(8.8f, midL, EaseIn, effort = 0.35f), Key(9.9f, down, EaseOut),
+            Key(10.1f, down),
+        ),
+        dumbbells = bells(-18f, 0.36f), trail = both, glow = FrontDelts,
+    )
+}
+
+private val shrugs = run {
+    // Arms stay straight and hang from the shoulders; only the clavicles lift (-84 -> -112 is toward the ears).
+    val down = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
+    val up = pose(CLAVICLE_R to -112f, UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, down), Key(0.5f, down),
+            Key(2.0f, up, EaseOut, effort = 1f), // ~1.5 s up
+            Key(3.0f, up, effort = 1f), // 1 s squeeze
+            Key(5.5f, down, EaseInOut), // ~2.5 s down
+        ),
+        dumbbells = bells(-18f, 0.36f), trail = both, glow = UpperTraps,
+    )
+}
+
+private fun curl(grip: Pair<Float, Float>, glow: List<Glow>) = run {
+    val bottom = pose(UPPER_ARM_R to -6f, FOREARM_R to -4f, HAND_R to -4f)
+    val mid = pose(UPPER_ARM_R to -6f, FOREARM_R to -75f, HAND_R to -75f)
+    val top = pose(UPPER_ARM_R to -6f, FOREARM_R to -150f, HAND_R to -150f) // elbows pinned; hands to the shoulders
+    ExerciseAnimation(
+        View.FRONT,
+        listOf(
+            Key(0f, bottom), Key(0.3f, bottom),
+            Key(1.0f, mid, EaseIn, effort = 0.6f), Key(1.8f, top, EaseOut, effort = 1f),
+            Key(2.5f, top, effort = 1f),
+            Key(3.8f, mid, EaseIn, effort = 0.4f), Key(5.2f, bottom, EaseOut),
+        ),
+        dumbbells = bells(grip.first, grip.second), trail = both, glow = glow,
+    )
+}
+private val bicepsCurl = curl(-85f to 0.5f, Biceps) // palms forward: handle across
+private val hammerCurl = curl(-18f to 0.36f, ArmFlexors) // neutral grip: handle toward the viewer
+
 /** Exercise id -> demo. Exercises not listed here fall back to their media file. */
 val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "lateral-raise" to lateralRaise,
+    "overhead-press" to overheadPress,
+    "arnold-press" to arnoldPress,
+    "front-raise" to frontRaise,
+    "shrugs" to shrugs,
+    "biceps-curl" to bicepsCurl,
+    "hammer-curl" to hammerCurl,
 )

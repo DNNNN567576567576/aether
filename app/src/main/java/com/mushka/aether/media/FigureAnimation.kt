@@ -119,6 +119,9 @@ class ExerciseAnimation(
     val props: List<Prop> = emptyList(),
     /** Limbs drawn as far (behind, darker); defaults to what [view] implies. */
     val far: Set<Bone> = view.far,
+    /** Framing for poses that leave the usual 7.5-head box (overhead work): [zoom] < 1 shrinks, [lift] shifts the figure down. */
+    val zoom: Float = 1f,
+    val lift: Float = 0.17f,
 ) {
     val duration = keys.last().at
 
@@ -279,11 +282,11 @@ private fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: L
     val pose = anim.poseAt(time)
     val solved = solve(pose)
     val closeup = anim.view == View.HAND_CLOSEUP
-    val s = size.height * 0.8f / (if (closeup) 1.5f else 7.5f) // px per head: the figure is 80% of the frame height
+    val s = size.height * 0.8f * anim.zoom / (if (closeup) 1.5f else 7.5f) // px per head: the figure is 80% of the frame height
     val origin = if (closeup) {
         val b = anim.dumbbells.firstOrNull()?.bone ?: Bone.HAND_R
         center - (solved.getValue(b.from) + solved.getValue(b.to)) / 2f * s
-    } else Offset(size.width / 2, size.height / 2 + 0.17f * s) // pelvis, so head top..floor is centred
+    } else Offset(size.width / 2, size.height / 2 + anim.lift * s) // pelvis, so head top..floor is centred
     fun px(p: Offset) = origin + p * s
     val breath = anim.breathAt(time)
     val effort = anim.effortAt(time)
