@@ -8,9 +8,6 @@ EB Garamond font (res/font/eb_garamond.ttf, eb_garamond_italic.ttf)
 Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org). Full text: assets/licenses/ebgaramond-OFL.txt
 
-Exercise GIFs (assets/media/*.webp)
-Some legacy clips carry third-party watermarks and must be replaced before publishing.
-The free-exercise-db clips:
-Each is a two-photo loop made from photos in free-exercise-db (https://github.com/yuhonas/free-exercise-db),
-derived from https://github.com/wrkout/exercises.json. Both are released into the public domain under the Unlicense.
-Photos were resized and converted to animated WebP for this app.
+Exercise data (instructions, refId in Data.kt)
+Derived from free-exercise-db (https://github.com/yuhonas/free-exercise-db),
+itself derived from https://github.com/wrkout/exercises.json. Released into the public domain under the Unlicense.

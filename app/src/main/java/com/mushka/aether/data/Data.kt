@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 /** Text list fields (steps, mistakes) are stored one item per line. */
 @Entity
 data class Exercise(
-    @PrimaryKey val id: String, // also the media file name: assets/media/<id>.mp4 etc.
+    @PrimaryKey val id: String, // also the ExerciseAnimations key
     val name: String,
     val muscles: String = "",
     val equipment: String = "",

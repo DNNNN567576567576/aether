@@ -286,8 +286,8 @@ private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
         Spacer(Modifier.height(14.dp))
         if (ex != null) ToneDownedMedia {
             ExerciseMediaView(ex) {
-                // No bundled GIF: offer a web search instead of copying someone else's media.
-                MissingCard("No GIF for this exercise. Follow the written technique below.", "Find a demo") {
+                // No figure for this exercise: offer a web search instead.
+                MissingCard("No demo for this exercise. Follow the written technique below.", "Find a demo") {
                     uriHandler.openUri("https://www.youtube.com/results?search_query=" + Uri.encode("${ex.name} exercise"))
                 }
             }
