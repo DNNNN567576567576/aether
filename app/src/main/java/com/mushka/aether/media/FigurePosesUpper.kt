@@ -51,9 +51,9 @@ private val zottmanCurl = run {
         listOf(
             Key(0f, up0), Key(0.3f, up0),
             Key(1.2f, upMid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f),
-            Key(2.9f, topDown, effort = 1f),
-            Key(4.2f, downMid, EaseIn, effort = 0.5f), Key(5.6f, down0, EaseOut, effort = 0.3f),
-            Key(6.4f, up0),
+            Key(3.0f, topDown, { it }, effort = 1f),
+            Key(4.4f, downMid, EaseIn, effort = 0.5f), Key(5.8f, down0, EaseOut, effort = 0.3f),
+            Key(6.8f, up0, { it }),
         ),
         dumbbells = acrossBell, trail = listOf(HAND_R), glow = Biceps + Forearms,
     )

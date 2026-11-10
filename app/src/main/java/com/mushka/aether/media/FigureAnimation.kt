@@ -472,10 +472,12 @@ private fun bell(d: Dumbbell, j: Map<Joint, Offset>, s: Float, pose: Pose): Bell
     val boneDeg = Math.toDegrees(atan2(bd.x, bd.y).toDouble()).toFloat()
     var axis = dir(d.angle + if (d.relative) boneDeg else 0f) * (d.reach / 2 * s)
     // Turning the grip swings the handle from its declared direction through "across the fist, in our plane".
-    pose[Twist(d.bone)]?.let { t -> val r = t * PI.toFloat() / 180; axis = axis * cos(r) + dir(boneDeg + 90f) * (HANDLE / 2 * s * sin(r)) }
+    var behind = false; var twisted = false // past edge-on the declared near plate is the far one: keep drawing whichever plate faces us in front
+    pose[Twist(d.bone)]?.let { t -> val r = t * PI.toFloat() / 180; axis = axis * cos(r) + dir(boneDeg + 90f) * (HANDLE / 2 * s * sin(r)); behind = cos(r) < 0f; twisted = true }
+    val grip0 = to - bd.unit() * (d.bone.length / 2 * s) - axis * d.hold
     val reach = axis.getDistance() / (HANDLE / 2 * s)
     // Gripped half a fist short of the bone's end: the middle of a closed hand, the fingertips of an opened one (Fore < 0).
-    return Bell(to - bd.unit() * (d.bone.length / 2 * s) - axis * d.hold, axis, sqrt(1f - reach.coerceAtMost(0.95f).let { r -> r * r }))
+    return Bell(grip0, if (behind) -axis else axis, sqrt(1f - reach.coerceAtMost(if (twisted) 0.937f else 0.95f) /* twisted plates keep >= 35% width */.let { r -> r * r }))
 }
 
 /** Far plate and handle: drawn before the body, so the hand closes over the handle. */
