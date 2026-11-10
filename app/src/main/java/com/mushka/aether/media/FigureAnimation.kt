@@ -194,11 +194,17 @@ private fun Offset.unit() = this / getDistance().coerceAtLeast(1e-6f)
 private fun foreK(j: Map<Joint, Offset>, b: Bone, s: Float) = (j.getValue(b.to) - j.getValue(b.from)).getDistance() / (b.length * s)
 private fun Offset.normal() = Offset(-y, x)
 
-/** Screen offset of a torso point [along] head units up the spine under [bend] degrees: a parabola through pelvis and neck, toward the back. */
-private fun bow(j: Map<Joint, Offset>, s: Float, bend: Float, along: Float): Offset {
-    if (bend == 0f) return Offset.Zero
-    val pel = j.getValue(Joint.PELVIS); val c = j.getValue(Joint.NECK) - pel; val t = along / Bone.SPINE.length
-    return c.unit().normal() * (-c.getDistance() * kotlin.math.tan(bend * PI.toFloat() / 180) * t * (1 - t))
+/**
+ * Where torso point [q] (px) moves under [bend] degrees: between pelvis and neck it shifts toward the back along a parabola
+ * through both; below the pelvis (glutes) it turns rigidly about the pelvis by half the bend (max 12°), keeping its shape.
+ */
+private fun bow(j: Map<Joint, Offset>, bend: Float, q: Offset): Offset {
+    if (bend == 0f) return q
+    val pel = j.getValue(Joint.PELVIS); val c = j.getValue(Joint.NECK) - pel; val len = c.getDistance(); val u = c.unit(); val n = u.normal()
+    val v = q - pel; val a = v.x * u.x + v.y * u.y; val t = a / len
+    if (t >= 0f) return q - n * (len * kotlin.math.tan(bend * PI.toFloat() / 180) * t * (1 - t))
+    val r = (bend / 2).coerceIn(-12f, 12f) * PI.toFloat() / 180; val b = v.x * n.x + v.y * n.y
+    return pel + (u * cos(r) - n * sin(r)) * a + (n * cos(r) + u * sin(r)) * b // the up axis tips toward the back, as the curve leaves the pelvis
 }
 
 // --- Body shape: per-bone muscle profiles, unioned into one silhouette ---------------------------------------------
@@ -238,7 +244,7 @@ private fun limbPath(a: Offset, b: Offset, p: Prof, lat: Offset, s: Float): Path
 private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Float): Path {
     val pel = j.getValue(Joint.PELVIS); val up = (j.getValue(Joint.NECK) - pel).unit(); val n = up.normal()
     val k = foreK(j, Bone.SPINE, s) // a torso hinged toward the camera shortens, it does not narrow
-    fun p(along: Float, across: Float) = pel + up * (along * s * k) + n * (across * s * if (along > 1.3f) 1f + 0.012f * breath else 1f) + bow(j, s, bend, along)
+    fun p(along: Float, across: Float) = (pel + up * (along * s * k) + n * (across * s * if (along > 1.3f) 1f + 0.012f * breath else 1f)).let { bow(j, bend, it) }
     // One side, neck down to the groin, as (along, across); the other side mirrors it.
     val half = listOf(2.74f to 0.22f, 2.66f to 0.55f, 0f to 0f, 2.05f to 0.9f, 1.55f to 0.74f, 0.95f to 0.52f, 0.5f to 0.54f, 0.1f to 0.56f, -0.35f to 0.3f)
     fun side(sign: Float, sh: Offset) = half.map { (al, ac) -> if (al == 0f && ac == 0f) sh + up * (0.1f * s) else p(al, ac * sign) }
@@ -249,7 +255,7 @@ private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Floa
 /** Torso in profile, chest toward +normal of the spine (screen right when upright): (along, front, back) half-depths. */
 private fun sideTorsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Float): Path {
     val pel = j.getValue(Joint.PELVIS); val up = (j.getValue(Joint.NECK) - pel).unit(); val n = up.normal(); val k = foreK(j, Bone.SPINE, s)
-    fun p(along: Float, across: Float) = pel + up * (along * s * k) + n * (across * s * if (along > 1.3f && across > 0f) 1f + 0.03f * breath else 1f) + bow(j, s, bend, along)
+    fun p(along: Float, across: Float) = (pel + up * (along * s * k) + n * (across * s * if (along > 1.3f && across > 0f) 1f + 0.03f * breath else 1f)).let { bow(j, bend, it) }
     val prof = listOf( // neck, traps, upper chest / shoulder blades, pec / lats, ribs, abs / lumbar curve, belly, glutes
         f(2.74f, 0.18f, 0.2f), f(2.5f, 0.3f, 0.4f), f(2.15f, 0.5f, 0.48f), f(1.7f, 0.58f, 0.44f), f(1.25f, 0.5f, 0.38f),
         f(0.8f, 0.43f, 0.32f), f(0.35f, 0.44f, 0.42f), f(0f, 0.42f, 0.56f), f(-0.35f, 0.3f, 0.52f),
@@ -446,7 +452,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
 
 private fun DrawScope.glow(g: Glow, j: Map<Joint, Offset>, s: Float, effort: Float, side: Boolean, bloom: Float = 1f, bend: Float = 0f) {
     val a = j.getValue(g.bone.from); val u = (j.getValue(g.bone.to) - a).unit()
-    val c = a + u * (g.along * s * foreK(j, g.bone, s)) + lateral(g.bone, u, side) * (g.across * s) + if (g.bone == Bone.SPINE) bow(j, s, bend, g.along) else Offset.Zero
+    val c = (a + u * (g.along * s * foreK(j, g.bone, s)) + lateral(g.bone, u, side) * (g.across * s)).let { if (g.bone == Bone.SPINE) bow(j, bend, it) else it }
     val r = g.radius * s * bloom
     drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.9f * effort), GlowGold.copy(alpha = 0.6f * effort), Color.Transparent), c, r), r, c)
 }
@@ -463,7 +469,7 @@ private fun DrawScope.hatch(sil: Path, s: Float, k: Float) {
 
 private fun DrawScope.contour(c: Contour, j: Map<Joint, Offset>, s: Float, side: Boolean, bend: Float) {
     val a = j.getValue(c.bone.from); val u = (j.getValue(c.bone.to) - a).unit(); val n = lateral(c.bone, u, side); val fk = foreK(j, c.bone, s)
-    fun p(q: Pair<Float, Float>) = a + u * (q.first * s * fk) + n * (q.second * s) + if (c.bone == Bone.SPINE) bow(j, s, bend, q.first) else Offset.Zero
+    fun p(q: Pair<Float, Float>) = (a + u * (q.first * s * fk) + n * (q.second * s)).let { if (c.bone == Bone.SPINE) bow(j, bend, it) else it }
     val p0 = p(c.p0); val k = p(c.c); val p1 = p(c.p1)
     drawPath(Path().apply { moveTo(p0.x, p0.y); quadraticBezierTo(k.x, k.y, p1.x, p1.y) }, BronzeLine.copy(alpha = 0.8f),
         style = Stroke(0.014f * s, cap = StrokeCap.Round))

@@ -95,7 +95,7 @@ private val warmCatCow = run {
     // Hands and knees (bird-dog start), hands and knees planted; the spine bows (Bend) between pelvis and shoulders.
     // Cat: back rounds up, head tucks, tailbone tucks under; cow: belly drops, head and tailbone lift.
     val flat = table(0f, 0f, 0f, 0f)
-    fun p(k: Float) = flat + mapOf(Bend(SPINE) to (if (k > 0f) 24f else 30f) * k, HEAD to tableSpine + 12f - (if (k > 0f) 70f else 45f) * k)
+    fun p(k: Float) = flat + mapOf(Bend(SPINE) to 24f * k, HEAD to tableSpine + 12f - (if (k > 0f) 70f else 45f) * k)
     val cat = p(1f); val cow = p(-1f)
     ExerciseAnimation(
         View.SIDE,
