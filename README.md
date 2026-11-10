@@ -32,8 +32,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 
 ## Data safety
 
-- Your routines, exercises and history live in Room. `plan.json` seeds it; `refId`/`refNote` on an exercise are optional
-  notes linking it to an outside reference.
+- Your routines, exercises and history live in Room. `plan.json` seeds it; exercises show animated figure demos only (no written instructions).
 - Schema changes: bump `@Database(version)` and add an `AutoMigration` (or a manual `Migration`). Schemas are exported to
   `app/schemas/`; v1 → v2 only added nullable/defaulted columns.
 - `plan.json` (7-day dumbbell programme, 60 s rests) is re-imported when its `version` rises: exercises are upserted by id, routines

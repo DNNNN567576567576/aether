@@ -5,7 +5,6 @@ package com.mushka.aether.ui
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -22,11 +21,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
@@ -131,7 +127,6 @@ private fun WorkoutPlayer(nav: NavHostController, session: Session) {
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
     }
     /** Undo: reopens the set that was done last, on its own exercise. */
-    fun undo(l: SetLog) = App.write { setDone(l.id, false); setIndex(session.id, l.exerciseIndex); setRestEnd(session.id, null); setHoldStart(session.id, null) }
 
     // The exercise's last set is done: go straight to the next exercise that still has sets.
     LaunchedEffect(index, current == null) { if (current == null && nextIndex != null) go(nextIndex) }
@@ -197,10 +192,7 @@ private fun WorkoutPlayer(nav: NavHostController, session: Session) {
                     }
                     else -> {
                         if (holdMs != null && current != null) HoldBar(holdMs, reached) { App.write { setHoldStart(session.id, null) } }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            IconButton({ lastDone?.let(::undo) }, Modifier.size(52.dp), enabled = lastDone != null) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Undo last set", Modifier.size(26.dp), tint = if (lastDone != null) Palette.Secondary else Palette.Track)
-                            }
+                        Row {
                             val label: String
                             val action: () -> Unit
                             when {
@@ -281,13 +273,12 @@ private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
     val side = perSide(set.targetReps)
     val word = Regex("""^\s*\d+\s+([A-Za-z]+)\s*$""").find(set.targetReps)?.groupValues?.get(1) // "20 steps": big 20, label steps
     val uriHandler = LocalUriHandler.current
-    var how by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(14.dp))
         if (ex != null) ToneDownedMedia {
             ExerciseMediaView(ex) {
                 // No figure for this exercise: offer a web search instead.
-                MissingCard("No demo for this exercise. Follow the written technique below.", "Find a demo") {
+                MissingCard("No demo for this exercise.", "Find a demo") {
                     uriHandler.openUri("https://www.youtube.com/results?search_query=" + Uri.encode("${ex.name} exercise"))
                 }
             }
@@ -312,13 +303,6 @@ private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
             fontSize = 16.sp, color = Palette.Secondary,
         )
         if (side != null) Text("Both ${side}s, then tap Done", fontSize = 14.sp, color = Palette.Accent, modifier = Modifier.padding(top = 6.dp))
-        if (ex != null) {
-            TextButton({ how = !how }, Modifier.padding(top = 8.dp).heightIn(min = 48.dp)) {
-                Text("How to do it", color = Palette.Accent)
-                Icon(if (how) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, null, Modifier.size(20.dp), tint = Palette.Accent)
-            }
-            AnimatedVisibility(how) { Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) { Technique(ex) } }
-        }
     }
 }
 

@@ -19,7 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.mushka.aether.back
-import com.mushka.aether.data.Exercise
 
 @Composable
 fun BackButton(nav: NavHostController) = IconButton({ nav.back() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
@@ -56,32 +55,3 @@ fun MissingCard(text: String, buttonLabel: String? = null, onButton: () -> Unit 
         }
     }
 }
-
-/** Written technique for an exercise; sections the plan left empty are skipped. */
-@Composable
-fun Technique(e: Exercise) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Section("Overview", e.summary)
-        Section("Starting position", e.startPosition)
-        Section("Ending position", e.endPosition)
-        Section("Step-by-step technique", e.steps, numbered = true)
-        Section("Breathing", e.breathing)
-        Section("Common mistakes", e.mistakes, bullets = true)
-    }
-}
-
-@Composable
-private fun Section(title: String, body: String, numbered: Boolean = false, bullets: Boolean = false) {
-    if (body.isBlank()) return
-    Column {
-        SectionTitle(title)
-        if (!numbered && !bullets) Text(body, style = MaterialTheme.typography.bodyLarge)
-        else body.lines().filter { it.isNotBlank() }.forEachIndexed { i, line ->
-            Row(Modifier.padding(vertical = 3.dp)) {
-                Text(if (numbered) "${i + 1}." else "\u2022", color = Palette.Accent, modifier = Modifier.width(28.dp))
-                Text(line, style = MaterialTheme.typography.bodyLarge)
-            }
-        }
-    }
-}
-
