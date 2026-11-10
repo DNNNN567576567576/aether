@@ -113,7 +113,7 @@ private val lateralRaise = run {
     )
 }
 
-private fun glow2(b: Bone, along: Float, across: Float, r: Float) = listOf(Glow(b, along, across, r), Glow(b.mirror, along, across, r))
+internal fun glow2(b: Bone, along: Float, across: Float, r: Float) = listOf(Glow(b, along, across, r), Glow(b.mirror, along, across, r))
 /** Front (anterior) deltoids, triceps, upper traps, biceps, and brachialis + brachioradialis (upper outer arm and forearm). */
 val FrontDelts = glow2(UPPER_ARM_R, 0.25f, 0f, 0.5f)
 val Triceps = glow2(UPPER_ARM_R, 0.95f, 0.12f, 0.45f)
@@ -310,4 +310,4 @@ val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "farmers-walk" to farmersHold,
     "suitcase-carry" to suitcaseCarry,
     "arm-circles" to armCircles,
-)
+) + UpperAnimations
