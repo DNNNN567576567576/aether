@@ -1,27 +1,16 @@
 package com.mushka.aether.data
 
 import androidx.room.*
+import androidx.room.migration.AutoMigrationSpec
 import kotlinx.coroutines.flow.Flow
 
-/** Text list fields (steps, mistakes) are stored one item per line. */
 @Entity
 data class Exercise(
     @PrimaryKey val id: String, // also the ExerciseAnimations key
     val name: String,
-    val muscles: String = "",
-    val equipment: String = "",
-    val difficulty: String = "",
     val sets: Int = 3,
     val reps: String = "10",
     val restSec: Int = 90,
-    val summary: String = "",
-    val startPosition: String = "",
-    val endPosition: String = "",
-    val steps: String = "",
-    val breathing: String = "",
-    val mistakes: String = "",
-    val refId: String? = null, // free-exercise-db id: demonstration photos + source instructions
-    val refNote: String? = null, // how the database demo differs from this exercise, if it does
 )
 
 /** [days] is a bitmask, Monday = bit 0 … Sunday = bit 6. */
@@ -105,8 +94,6 @@ interface WorkoutDao {
     @Query("SELECT * FROM Session WHERE finishedAt IS NOT NULL ORDER BY startedAt DESC") fun history(): Flow<List<Session>>
     @Insert suspend fun insert(s: Session): Long
     @Delete suspend fun delete(s: Session)
-    /** The app keeps no history: finished workouts (and, by cascade, their sets) are removed. */
-    @Query("DELETE FROM Session WHERE finishedAt IS NOT NULL") suspend fun deleteFinished()
     @Query("UPDATE Session SET currentIndex = :index WHERE id = :id") suspend fun setIndex(id: Long, index: Int)
     @Query("UPDATE Session SET restEndsAt = :at WHERE id = :id") suspend fun setRestEnd(id: Long, at: Long?)
     @Query(
@@ -140,9 +127,15 @@ interface WorkoutDao {
 // Schema changes: bump version and add an AutoMigration (or a manual Migration) so existing data is kept.
 @Database(
     entities = [Exercise::class, Routine::class, RoutineItem::class, Session::class, SetLog::class],
-    version = 2,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    version = 3,
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3, spec = AppDb.DropInstructions::class)],
 )
 abstract class AppDb : RoomDatabase() {
     abstract fun dao(): WorkoutDao
+
+    @DeleteColumn("Exercise", "muscles") @DeleteColumn("Exercise", "equipment") @DeleteColumn("Exercise", "difficulty")
+    @DeleteColumn("Exercise", "summary") @DeleteColumn("Exercise", "startPosition") @DeleteColumn("Exercise", "endPosition")
+    @DeleteColumn("Exercise", "steps") @DeleteColumn("Exercise", "breathing") @DeleteColumn("Exercise", "mistakes")
+    @DeleteColumn("Exercise", "refId") @DeleteColumn("Exercise", "refNote")
+    class DropInstructions : AutoMigrationSpec
 }

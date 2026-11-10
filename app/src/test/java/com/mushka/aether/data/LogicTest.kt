@@ -22,11 +22,11 @@ class LogicTest {
 
     @Test fun parsesPlan() {
         val plan = parsePlan(
-            """{"version":2,"exercises":[{"id":"squat","name":"Back Squat","sets":5,"reps":"5","restSec":180,"steps":["a","b"],"mistakes":["x"]}],
+            """{"version":2,"exercises":[{"id":"squat","name":"Back Squat","sets":5,"reps":"5","restSec":180,"summary":"ignored"}],
                "routines":[{"name":"Legs","days":["Mon","THURSDAY"],"exercises":[{"id":"squat","reps":"3"}]}]}"""
         )
         assertEquals(2, plan.version)
-        assertEquals("a\nb", plan.exercises[0].steps)
+        assertEquals(Exercise("squat", "Back Squat", 5, "5", 180), plan.exercises[0])
         val r = plan.routines[0]
         assertEquals(dayBit(DayOfWeek.MONDAY) or dayBit(DayOfWeek.THURSDAY), r.days)
         assertEquals(PlanItem("squat", null, "3", null), r.items[0])
@@ -37,9 +37,6 @@ class LogicTest {
         assertEquals(7, plan.routines.size)
         val covered: Int = plan.routines.fold(0) { acc, r -> acc or r.days }
         assertEquals("every day of the week has a routine", 0b1111111, covered)
-        plan.exercises.forEach { e ->
-            listOf(e.summary, e.startPosition, e.endPosition, e.steps, e.breathing, e.mistakes).forEach { assertTrue(e.id, it.isNotBlank()) }
-        }
     }
 
     @Test fun perSideTargets() {

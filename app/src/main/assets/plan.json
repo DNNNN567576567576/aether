@@ -1,1507 +1,411 @@
 {
-  "version": 8,
+  "version": 9,
   "exercises": [
     {
       "id": "overhead-triceps-extension",
       "name": "Overhead Triceps Extension",
-      "muscles": "Triceps",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A standing triceps exercise: hold one dumbbell with both hands overhead, lower it behind your head and press it back up. It stretches and works the long head of the triceps.",
-      "startPosition": "Stand tall or sit upright, holding a single dumbbell vertically by one end with both hands. Extend your arms straight overhead so the weight is directly above your center of gravity.",
-      "endPosition": "Your elbows are bent deeply, lowering the dumbbell behind your head while keeping your upper arms stationary.",
-      "steps": [
-        "Brace your core and keep your chest up to maintain a neutral spine.",
-        "Keeping your upper arms pointed straight up, bend your elbows to lower the dumbbell behind your head.",
-        "Lower the weight slowly until you feel a deep stretch in your triceps.",
-        "Push the dumbbell back up to the starting position by extending your elbows.",
-        "Squeeze your triceps at the top without shifting your upper arms."
-      ],
-      "breathing": "Inhale as you lower the dumbbell behind your head, and exhale as you extend your arms overhead.",
-      "mistakes": [
-        "Letting the elbows flare out widely - try to keep them pointing relatively forward and close to your head.",
-        "Moving the upper arms - lock your upper arms in place so only the forearms move.",
-        "Arching the lower back - brace your core tightly to keep your spine neutral.",
-        "Using momentum - control the descent to maximize the stretch and avoid hitting your neck."
-      ],
-      "refId": "Standing_Dumbbell_Triceps_Extension"
+      "restSec": 60
     },
     {
       "id": "diamond-push-up",
       "name": "Diamond Push-Up",
-      "muscles": "Triceps, chest, front delts",
-      "equipment": "None",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A push-up with your hands close together under your chest, forming a diamond shape. It shifts more of the work to the triceps while still training the chest.",
-      "startPosition": "Start in a high plank with your hands close together under your chest, index fingers and thumbs touching to form a diamond, body in a straight line.",
-      "endPosition": "Finish in the top plank position with your arms straight after the last repetition.",
-      "steps": [
-        "Brace your core and keep your body in one straight line.",
-        "Lower your chest toward your hands, keeping your elbows close to your body.",
-        "Stop when your chest is just above your hands.",
-        "Press the floor away to return to the start.",
-        "Repeat for every rep."
-      ],
-      "breathing": "Inhale as you lower, exhale as you press up.",
-      "mistakes": [
-        "Letting the hips sag - keep your core braced.",
-        "Flaring the elbows wide - keep them close to your ribs.",
-        "Shortening the range - lower until your chest is just above your hands, and use your knees if you need to."
-      ]
+      "restSec": 60
     },
     {
       "id": "dumbbell-side-bend",
       "name": "Dumbbell Side Bend",
-      "muscles": "Obliques, core",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15/side",
-      "restSec": 60,
-      "summary": "A standing core exercise that bends your torso sideways against a dumbbell. It works the obliques and needs no floor work.",
-      "startPosition": "Stand tall with a dumbbell in one hand at your side, your other hand resting lightly on your hip, feet shoulder-width apart.",
-      "endPosition": "Finish standing tall with the dumbbell at your side after the last repetition on that side.",
-      "steps": [
-        "Brace your core and keep your chest facing forward.",
-        "Slowly bend sideways toward the dumbbell, lowering it down your leg.",
-        "Pause briefly, then use your side muscles to return to standing tall.",
-        "Complete every rep on one side, then switch the dumbbell to the other hand."
-      ],
-      "breathing": "Inhale as you bend down, exhale as you come back up.",
-      "mistakes": [
-        "Leaning forward or back - bend straight to the side.",
-        "Using momentum - move slowly and control the weight.",
-        "Using too heavy a dumbbell - a lighter weight keeps your lower back safe."
-      ],
-      "refId": "Dumbbell_Side_Bend"
+      "restSec": 60
     },
     {
       "id": "bent-over-row",
       "name": "Bent-over Row",
-      "muscles": "Lats, rhomboids, traps, biceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 4,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A compound pulling exercise that builds mass and strength in the mid and upper back. It requires good hamstring flexibility and core strength to maintain the bent-over posture.",
-      "startPosition": "Stand with feet shoulder-width apart holding two dumbbells. Hinge at the hips with a flat back and slightly bent knees until your torso is nearly parallel to the floor, letting the arms hang straight down.",
-      "endPosition": "The dumbbells are pulled up to the sides of your torso, with your shoulder blades squeezed together.",
-      "steps": [
-        "Brace your core and keep your back perfectly flat throughout the movement.",
-        "Pull the dumbbells upward toward your hips, keeping your elbows close to your body.",
-        "Squeeze your shoulder blades together forcefully at the top of the movement.",
-        "Slowly lower the dumbbells back to the starting position with your arms fully extended.",
-        "Avoid using momentum or jerking your torso up to lift the weights."
-      ],
-      "breathing": "Exhale as you pull the dumbbells up, and inhale as you lower them.",
-      "mistakes": [
-        "Rounding the lower back - push your hips back and keep your chest up to maintain a neutral spine.",
-        "Standing up too upright - hinge deeper at the hips to effectively target the back muscles.",
-        "Pulling to the chest - pull the weights toward your hips/belly button to better engage the lats.",
-        "Using momentum - keep your torso completely still and isolate the back muscles."
-      ],
-      "refId": "Bent_Over_Two-Dumbbell_Row"
+      "restSec": 60
     },
     {
       "id": "single-arm-row",
       "name": "Single-arm Row",
-      "muscles": "Lats, rhomboids, traps, biceps",
-      "equipment": "Dumbbell, chair",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "10/arm",
-      "restSec": 60,
-      "summary": "A one-arm back exercise supported by a chair. The support lets you focus on the back muscles without tiring the lower back.",
-      "startPosition": "Stand beside a sturdy chair, hinge forward until your back is flat and nearly parallel to the floor, and rest your free hand on the seat. Hold a dumbbell in the other hand with your arm hanging straight down.",
-      "endPosition": "The dumbbell is pulled to the side of your hip, with your elbow driving up toward the ceiling.",
-      "steps": [
-        "Maintain a flat, neutral spine and keep your core braced.",
-        "Initiate the pull by retracting your shoulder blade, then drive your elbow up and back toward your hip.",
-        "Keep your arm close to your body as you pull.",
-        "Squeeze your back muscles at the top of the movement.",
-        "Slowly lower the dumbbell back to full extension, getting a good stretch in the lat."
-      ],
-      "breathing": "Exhale as you pull the dumbbell up, and inhale as you lower it.",
-      "mistakes": [
-        "Twisting the torso - keep your shoulders square to the floor throughout the rep.",
-        "Pulling straight up to the chest - drag the dumbbell in an arc toward your hip to engage the lat.",
-        "Dropping the shoulder at the bottom - maintain tension in the upper back even at full stretch."
-      ],
-      "refId": "One-Arm_Dumbbell_Row"
+      "restSec": 60
     },
     {
       "id": "reverse-fly",
       "name": "Bent-over Reverse Fly",
-      "muscles": "Rear delts, rhomboids, traps",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A bent-over isolation exercise targeting the rear shoulders and upper back. It promotes shoulder health and postural balance.",
-      "startPosition": "Hold two light dumbbells and hinge at the hips until your torso is nearly parallel to the floor. Let the weights hang straight down with your palms facing each other and a slight bend in your elbows.",
-      "endPosition": "Your arms are raised out to the sides in a wide arc, level with your shoulders.",
-      "steps": [
-        "Maintain a flat back and a slight, fixed bend in your elbows.",
-        "Raise the dumbbells out to the sides in a wide, sweeping arc.",
-        "Focus on leading with your elbows and squeezing your rear deltoids at the top.",
-        "Pause briefly when your arms are parallel to the floor.",
-        "Control the descent, lowering the weights slowly back to the starting position."
-      ],
-      "breathing": "Exhale as you raise the dumbbells, and inhale as you lower them.",
-      "mistakes": [
-        "Swinging the torso - keep your back still and strictly use your rear delts to move the weight.",
-        "Bending the elbows too much - it turns the fly into a row; maintain just a slight elbow bend.",
-        "Lifting the chest during the rep - stay bent over to keep tension on the rear delts rather than the traps."
-      ],
-      "refId": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
-      "refNote": "Photos show the forehead resting on a bench; the arm movement is the same without support."
+      "restSec": 60
     },
     {
       "id": "romanian-deadlift",
       "name": "Romanian Deadlift",
-      "muscles": "Hamstrings, glutes, lower back",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A hip-hinge movement that builds strength and flexibility in the posterior chain. It focuses on the hamstrings and glutes while requiring strict core stability.",
-      "startPosition": "Stand with feet hip-width apart, holding a dumbbell in each hand in front of your thighs. Keep a slight, fixed bend in your knees and your shoulders pulled back.",
-      "endPosition": "Your torso is nearly parallel to the floor, hips pushed far back, and the dumbbells are lowered to mid-shin level.",
-      "steps": [
-        "Brace your core and initiate the movement by pushing your hips straight back.",
-        "Keep the dumbbells very close to your legs as you lower them.",
-        "Continue hinging at the hips until you feel a deep stretch in your hamstrings.",
-        "Do not let your lower back round at the bottom of the movement.",
-        "Drive your hips forward and squeeze your glutes to return to the standing position."
-      ],
-      "breathing": "Inhale as you push your hips back and lower the weights, and exhale as you drive your hips forward to stand.",
-      "mistakes": [
-        "Rounding the lower back - keep your chest up and only lower the weight as far as your hamstring flexibility allows.",
-        "Bending the knees too much - this turns the movement into a squat; keep the knee bend slight and fixed.",
-        "Letting the weights drift away from the legs - keep the dumbbells dragging along your thighs and shins."
-      ],
-      "refId": "Stiff-Legged_Dumbbell_Deadlift",
-      "refNote": "The database calls this a stiff-legged dumbbell deadlift: the same hip hinge with slightly bent knees."
+      "restSec": 60
     },
     {
       "id": "goblet-squat",
       "name": "Goblet Squat",
-      "muscles": "Quads, glutes, core",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A lower-body foundational movement where a single dumbbell is held at the chest. The front-loaded weight encourages an upright torso and deep squat mechanics.",
-      "startPosition": "Stand with your feet slightly wider than shoulder-width apart, toes pointed slightly out. Hold a single dumbbell vertically against your chest with both hands under the top of the weight.",
-      "endPosition": "Your hips are lowered below your knees, with your torso upright and elbows tracking inside your knees.",
-      "steps": [
-        "Keep the dumbbell close to your chest and brace your core.",
-        "Initiate the squat by pushing your hips back and bending your knees simultaneously.",
-        "Keep your chest proud and lower yourself until your thighs are at least parallel to the floor.",
-        "Ensure your knees track out over your toes.",
-        "Drive through your entire foot to stand back up, squeezing your glutes at the top."
-      ],
-      "breathing": "Inhale deeply as you lower into the squat, and exhale forcefully as you stand back up.",
-      "mistakes": [
-        "Letting the chest collapse forward - actively push the weight into your chest and keep your upper back tight.",
-        "Allowing the knees to cave in - push your knees out throughout the descent and ascent.",
-        "Raising the heels - keep your feet flat on the floor; if your heels rise, work on ankle mobility."
-      ],
-      "refId": "Goblet_Squat",
-      "refNote": "Photos show a kettlebell; hold one dumbbell vertically at your chest the same way."
+      "restSec": 60
     },
     {
       "id": "calf-raise",
       "name": "Standing Calf Raise",
-      "muscles": "Calves (gastrocnemius, soleus)",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "20",
-      "restSec": 60,
-      "summary": "An isolation exercise for the calves. Rising onto your toes with a dumbbell in each hand loads the lower legs hard.",
-      "startPosition": "Stand tall holding a dumbbell in each hand at your sides, feet hip-width apart, toes pointing forward. Stand on flat floor, or on a firm step so your heels can drop slightly lower.",
-      "endPosition": "You are up as high as possible on the balls of your feet, with the calf muscles fully flexed.",
-      "steps": [
-        "Keep your legs straight but do not lock out the knees entirely.",
-        "Lower your heels slowly toward the floor until you feel a deep stretch in your calves.",
-        "Pause for a second in the stretched position.",
-        "Push forcefully through the balls of your feet to raise your heels as high as possible.",
-        "Squeeze your calves at the top for a full second before lowering back down."
-      ],
-      "breathing": "Inhale as you lower your heels, and exhale as you press up onto your toes.",
-      "mistakes": [
-        "Bouncing at the bottom - pause briefly in the stretch so the Achilles tendon doesn't do the work.",
-        "Shortening the range of motion - go all the way down for a full stretch and all the way up for a full contraction.",
-        "Rolling the ankles outward - press evenly through the big toe to keep the ankle aligned."
-      ],
-      "refId": "Standing_Dumbbell_Calf_Raise"
+      "restSec": 60
     },
     {
       "id": "overhead-press",
       "name": "Standing Overhead Press",
-      "muscles": "Shoulders (front/lateral delts), triceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A primary upper body compound movement that builds overhead pressing strength. It heavily targets the anterior and lateral deltoids.",
-      "startPosition": "Stand with feet shoulder-width apart, holding a dumbbell in each hand at shoulder height. Your palms should face forward with your elbows pointing slightly forward and down.",
-      "endPosition": "The dumbbells are pressed directly overhead, with arms fully extended and biceps close to your ears.",
-      "steps": [
-        "Brace your core and squeeze your glutes to create a solid base.",
-        "Press the dumbbells straight up overhead until your arms are fully extended.",
-        "Do not lean back excessively as you press.",
-        "Pause briefly at the top of the movement.",
-        "Lower the dumbbells under control back to shoulder height."
-      ],
-      "breathing": "Exhale as you press the weights overhead, and inhale as you lower them.",
-      "mistakes": [
-        "Arching the lower back - squeeze your glutes and brace your abs to keep your spine neutral.",
-        "Pressing the weights forward - press them straight up so they align over your mid-foot.",
-        "Using leg drive - keep the knees locked to ensure it remains a strict shoulder press."
-      ],
-      "refId": "Standing_Dumbbell_Press"
+      "restSec": 60
     },
     {
       "id": "arnold-press",
       "name": "Arnold Press",
-      "muscles": "Shoulders (front/lateral delts), triceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A rotational shoulder press variation that increases time under tension and range of motion. The rotation engages all three heads of the deltoid.",
-      "startPosition": "Stand holding two dumbbells in front of your upper chest with your palms facing you and elbows bent (like the top of a biceps curl).",
-      "endPosition": "The dumbbells are pressed overhead with arms extended and palms now facing forward.",
-      "steps": [
-        "Start with the dumbbells in front of your chest, palms facing your face.",
-        "Initiate the press by pushing the weights up while simultaneously rotating your wrists outwards.",
-        "Continue pressing and rotating until your arms are fully extended overhead and palms face forward.",
-        "Pause for a moment at the top.",
-        "Lower the weights while reversing the rotation, ending back in the starting position."
-      ],
-      "breathing": "Exhale as you press and rotate the weights upward, and inhale as you lower and rotate them back.",
-      "mistakes": [
-        "Rotating too early or too late - blend the rotation seamlessly with the vertical press.",
-        "Arching the back excessively - keep your core tight and your ribs down.",
-        "Using momentum - keep the movement smooth and strictly controlled to protect the shoulder joint."
-      ],
-      "refId": "Arnold_Dumbbell_Press"
+      "restSec": 60
     },
     {
       "id": "lateral-raise",
       "name": "Lateral Raise",
-      "muscles": "Lateral delts",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "15",
-      "restSec": 60,
-      "summary": "An isolation exercise that builds shoulder width by targeting the side deltoids. Proper form and a slight forward lean are key to maximizing muscle engagement.",
-      "startPosition": "Stand holding a dumbbell in each hand by your sides. Keep your chest up, lean slightly forward at the hips, and maintain a slight bend in your elbows.",
-      "endPosition": "Your arms are raised out to the sides until the dumbbells are level with your shoulders.",
-      "steps": [
-        "Maintain a slight, fixed bend in your elbows and a slight forward lean in your torso.",
-        "Raise the dumbbells directly out to your sides until your arms are parallel to the floor.",
-        "Lead the movement with your elbows slightly higher than your wrists.",
-        "Pause at the top to squeeze the shoulder muscles.",
-        "Slowly lower the weights back to your sides under full control."
-      ],
-      "breathing": "Exhale as you raise the dumbbells, and inhale as you lower them.",
-      "mistakes": [
-        "Using momentum to swing the weights up - perform the movement strictly and control the negative.",
-        "Raising the weights higher than shoulder level - this shifts the tension to the traps.",
-        "Locking out the elbows - keep a slight bend to protect the joint and keep tension on the muscle."
-      ],
-      "refId": "Side_Lateral_Raise"
+      "restSec": 60
     },
     {
       "id": "shrugs",
       "name": "Dumbbell Shrug",
-      "muscles": "Upper traps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A simple but effective isolation exercise for building thickness in the upper trapezius muscles. It involves a straightforward elevation of the shoulders.",
-      "startPosition": "Stand tall holding a dumbbell in each hand by your sides with a neutral grip. Let your arms hang fully extended.",
-      "endPosition": "Your shoulders are elevated as high as possible toward your ears in a straight vertical path.",
-      "steps": [
-        "Keep your arms straight and your chest proud.",
-        "Elevate your shoulders straight up toward your ears as high as possible.",
-        "Squeeze the trapezius muscles hard at the top of the movement for a full second.",
-        "Lower your shoulders slowly back to a full stretch.",
-        "Do not roll your shoulders backward or forward; move strictly straight up and down."
-      ],
-      "breathing": "Exhale as you shrug your shoulders up, and inhale as you lower them.",
-      "mistakes": [
-        "Rolling the shoulders - it adds nothing; move straight up and down.",
-        "Using the biceps to pull the weight - keep your arms perfectly straight.",
-        "Jerking the weight - control the shrug and emphasize the pause at the top."
-      ],
-      "refId": "Dumbbell_Shrug"
+      "restSec": 60
     },
     {
       "id": "biceps-curl",
       "name": "Standing Dumbbell Curl",
-      "muscles": "Biceps, brachialis",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A classic isolation movement for the upper arms. Using a supinated (palms up) grip maximizes the contraction of the biceps brachii.",
-      "startPosition": "Stand tall holding a dumbbell in each hand by your sides, with your palms facing forward (supinated grip). Keep your chest up and shoulders pulled back.",
-      "endPosition": "The dumbbells are curled up near your shoulders, with your biceps fully contracted.",
-      "steps": [
-        "Pin your elbows to your sides and keep them stationary throughout the exercise.",
-        "Curl the dumbbells upward by flexing your elbows.",
-        "Squeeze your biceps hard at the top of the movement.",
-        "Lower the weights slowly and under control back to the starting position.",
-        "Fully extend your arms at the bottom without locking the elbow joints violently."
-      ],
-      "breathing": "Exhale as you curl the weights up, and inhale as you lower them.",
-      "mistakes": [
-        "Swinging the body - keep your torso completely still; do not use momentum to lift.",
-        "Letting the elbows drift forward - keep your elbows pinned to your sides to isolate the biceps.",
-        "Shortening the range of motion - fully extend your arms at the bottom of every rep."
-      ],
-      "refId": "Dumbbell_Bicep_Curl"
+      "restSec": 60
     },
     {
       "id": "hammer-curl",
       "name": "Hammer Curl",
-      "muscles": "Brachioradialis, brachialis, biceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "An arm curl variation using a neutral grip. It shifts emphasis onto the brachioradialis of the forearm and the brachialis muscle underneath the biceps.",
-      "startPosition": "Stand holding a dumbbell in each hand by your sides with your palms facing your thighs (neutral grip).",
-      "endPosition": "The dumbbells are curled up toward your shoulders while maintaining the neutral grip, fully contracting the arms.",
-      "steps": [
-        "Keep your elbows pinned firmly to your sides.",
-        "Curl the dumbbells upward, keeping your palms facing each other the entire time.",
-        "Squeeze your arm muscles at the top of the curl.",
-        "Lower the dumbbells under control until your arms are fully extended.",
-        "Ensure your torso remains still and upright throughout the movement."
-      ],
-      "breathing": "Exhale as you curl the dumbbells up, and inhale as you lower them.",
-      "mistakes": [
-        "Swinging the dumbbells - avoid using momentum from the hips or back.",
-        "Letting the elbows drift forward - lock your elbows in place by your ribs.",
-        "Twisting the wrist - keep the neutral, thumbs-up grip consistent throughout the rep."
-      ],
-      "refId": "Hammer_Curls"
+      "restSec": 60
     },
     {
       "id": "zottman-curl",
       "name": "Zottman Curl",
-      "muscles": "Biceps, forearms",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A dumbbell curl that turns your palms up on the way up and down on the way back, so it works both the biceps and the forearms.",
-      "startPosition": "Stand tall holding a dumbbell in each hand at your sides, palms facing forward.",
-      "endPosition": "Finish standing with the dumbbells lowered at your sides after the last repetition.",
-      "steps": [
-        "Keep your elbows close to your sides.",
-        "Curl both dumbbells up with your palms facing up.",
-        "At the top, rotate your wrists so your palms face down.",
-        "Lower the dumbbells slowly with your palms facing down.",
-        "Rotate your palms back up at the bottom and repeat for every rep."
-      ],
-      "breathing": "Exhale as you curl up, inhale as you lower.",
-      "mistakes": [
-        "Swinging your body - keep your torso still.",
-        "Rushing the lowering phase - lower slowly with your palms down.",
-        "Using a weight that is too heavy for your forearms - choose a lighter dumbbell."
-      ]
+      "restSec": 60
     },
     {
       "id": "reverse-curl",
       "name": "Reverse Curl",
-      "muscles": "Brachioradialis, forearms, biceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A curl variation performed with an overhand grip. It specifically targets the forearm extensors and the brachioradialis muscle.",
-      "startPosition": "Stand holding a dumbbell in each hand resting against your thighs, using a pronated (palms facing your body) grip.",
-      "endPosition": "The dumbbells are curled toward your shoulders while maintaining the overhand grip.",
-      "steps": [
-        "Stand tall and pin your elbows securely to your sides.",
-        "Curl the weights upward while keeping your knuckles pointing toward the ceiling.",
-        "Squeeze at the top, focusing on the contraction in your forearms and outer biceps.",
-        "Slowly lower the dumbbells back to the starting position.",
-        "Keep your wrists relatively straight and locked throughout the motion."
-      ],
-      "breathing": "Exhale as you curl the weights, and inhale as you lower them.",
-      "mistakes": [
-        "Letting the wrists sag - keep your wrists strong and straight to engage the forearm extensors.",
-        "Using momentum - keep your torso perfectly still.",
-        "Lifting too heavy - reverse curls require less weight than standard curls; focus on form."
-      ],
-      "refId": "Standing_Dumbbell_Reverse_Curl"
+      "restSec": 60
     },
     {
       "id": "reverse-wrist-curl",
       "name": "Reverse Wrist Curl",
-      "muscles": "Forearm extensors",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "20",
-      "restSec": 60,
-      "summary": "An isolation exercise for the muscles on the outer forearms. Seated with your forearms supported on your thighs, so the movement comes only from the wrists.",
-      "startPosition": "Sit with your forearms resting on your thighs and your wrists hanging over your knees. Hold a dumbbell in each hand with your palms facing down.",
-      "endPosition": "Your knuckles are lifted upward, extending the wrists fully.",
-      "steps": [
-        "Let your wrists drop downward to stretch the top of your forearms.",
-        "Keep your forearms flat against your thighs throughout the exercise.",
-        "Extend your wrists to lift the dumbbells as high as possible.",
-        "Pause and squeeze the forearm extensors at the top.",
-        "Slowly lower the weights back down to the starting position."
-      ],
-      "breathing": "Exhale as you lift the dumbbells, and inhale as you lower them.",
-      "mistakes": [
-        "Moving the forearms - lock them to your thighs to ensure the movement comes entirely from the wrists.",
-        "Swinging the weight - use strict control, especially on the downward phase.",
-        "Overloading the weight - the extensors are smaller muscles; use a light weight to ensure full range of motion."
-      ],
-      "refId": "Seated_Dumbbell_Palms-Down_Wrist_Curl"
+      "restSec": 60
     },
     {
       "id": "bird-dog",
       "name": "Bird Dog",
-      "muscles": "Core, lower back, glutes",
-      "equipment": "None",
-      "difficulty": "Beginner",
       "sets": 2,
       "reps": "10/side",
-      "restSec": 60,
-      "summary": "A hands-and-knees exercise where you reach one arm and the opposite leg out. It steadies the spine and is gentle on a recovery day.",
-      "startPosition": "Get on your hands and knees with your hands under your shoulders and your knees under your hips, back flat.",
-      "endPosition": "Return to the hands-and-knees position after the last repetition.",
-      "steps": [
-        "Brace your core and keep your back flat.",
-        "Slowly reach your right arm forward and your left leg back until both are in line with your body.",
-        "Pause briefly without letting your hips twist.",
-        "Return with control and repeat on the other side.",
-        "Complete every rep on each side."
-      ],
-      "breathing": "Exhale as you reach out, inhale as you return.",
-      "mistakes": [
-        "Letting the lower back sag or the hips twist - keep your hips level.",
-        "Moving fast - slow, controlled reps work better.",
-        "Lifting the leg too high - raise it only until it is in line with your back."
-      ]
+      "restSec": 60
     },
     {
       "id": "arm-circles",
       "name": "Arm Circles",
-      "muscles": "Shoulders, upper back",
-      "equipment": "None",
-      "difficulty": "Beginner",
       "sets": 2,
       "reps": "10/direction",
-      "restSec": 60,
-      "summary": "A gentle standing shoulder move for recovery days. Big, slow circles with straight arms loosen the shoulders, and every circle is a rep you can count.",
-      "startPosition": "Stand tall with your feet shoulder-width apart and your arms extended out to your sides at shoulder height.",
-      "endPosition": "Finish standing tall with your arms relaxed at your sides.",
-      "steps": [
-        "Keep your arms straight and your shoulders relaxed.",
-        "Draw slow, controlled circles forward with both arms.",
-        "Complete 10 circles forward, then reverse and complete 10 circles backward."
-      ],
-      "breathing": "Breathe steadily; do not hold your breath.",
-      "mistakes": [
-        "Shrugging your shoulders up - keep them down and relaxed.",
-        "Going too fast - slow circles loosen the joint better.",
-        "Bending your elbows - keep your arms long."
-      ]
+      "restSec": 60
     },
     {
       "id": "standing-hip-circles",
       "name": "Standing Hip Circles",
-      "muscles": "Hips, glutes, lower back",
-      "equipment": "None",
-      "difficulty": "Beginner",
       "sets": 2,
       "reps": "10/direction",
-      "restSec": 60,
-      "summary": "A gentle standing mobility move that loosens the hips and lower back. It is easy on the body, so it suits a recovery day, and every circle is a rep you can count.",
-      "startPosition": "Stand tall with your feet shoulder-width apart and your hands on your hips, knees slightly soft.",
-      "endPosition": "Finish standing tall with your hips relaxed after the last circle in each direction.",
-      "steps": [
-        "Keep your upper body tall and your feet planted.",
-        "Slowly draw a big circle with your hips, as if tracing the inside of a hoop.",
-        "Keep the circles smooth and controlled, without leaning your chest.",
-        "Complete 10 circles one way, then 10 the other way."
-      ],
-      "breathing": "Breathe slowly and steadily through the whole movement.",
-      "mistakes": [
-        "Moving too fast - keep the circles slow and smooth.",
-        "Leaning the chest around - keep your upper body still and let the hips do the work.",
-        "Locking the knees - keep a soft bend."
-      ],
-      "refId": "Standing_Hip_Circles"
+      "restSec": 60
     },
     {
       "id": "floor-press",
       "name": "Dumbbell Floor Press",
-      "muscles": "Chest, front delts, triceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A chest press done lying on the floor. With no bench, the floor is the safest way to press heavy dumbbells: it supports your back and stops your elbows at the bottom.",
-      "startPosition": "Lie on your back on the floor with your knees bent and feet flat. Hold a dumbbell in each hand above your chest with your palms facing forward or toward each other.",
-      "endPosition": "Your arms are fully extended above your chest with the dumbbells over your shoulders.",
-      "steps": [
-        "Lower the dumbbells slowly until your upper arms rest lightly on the floor, elbows at about 45 degrees from your body.",
-        "Pause briefly on the floor without relaxing your arms.",
-        "Press the dumbbells straight up until your arms are almost straight.",
-        "Keep your wrists straight and your feet planted throughout."
-      ],
-      "breathing": "Inhale as you lower the dumbbells, exhale as you press them up.",
-      "mistakes": [
-        "Flaring your elbows straight out - keep them at about 45 degrees to protect your shoulders.",
-        "Bouncing your arms off the floor - touch down lightly and press from a pause.",
-        "Letting the dumbbells drift apart or together - keep them stacked over your elbows."
-      ],
-      "refId": "Dumbbell_Floor_Press"
+      "restSec": 60
     },
     {
       "id": "feet-elevated-push-up",
       "name": "Feet-elevated Push-up",
-      "muscles": "Upper chest, front delts, triceps, core",
-      "equipment": "Bodyweight, chair",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A harder push-up with your feet on a chair. Raising the feet shifts more load to the upper chest and shoulders.",
-      "startPosition": "Place your feet on a sturdy chair seat and your hands on the floor slightly wider than your shoulders, in a straight line from head to heels. Put the chair against a wall so it cannot slide.",
-      "endPosition": "Your chest is just above the floor with your elbows bent and angled slightly back.",
-      "steps": [
-        "Brace your core and squeeze your glutes so your body stays in one straight line.",
-        "Lower your chest toward the floor, elbows at about 45 degrees to your body.",
-        "Stop when your chest is just above the floor.",
-        "Push the floor away until your arms are straight again."
-      ],
-      "breathing": "Inhale as you lower, exhale as you push up.",
-      "mistakes": [
-        "Sagging hips - keep your core and glutes tight.",
-        "Flaring the elbows wide - angle them back at about 45 degrees.",
-        "Using an unstable chair - brace it against a wall first."
-      ],
-      "refId": "Push-Ups_With_Feet_Elevated"
+      "restSec": 60
     },
     {
       "id": "squeeze-press",
       "name": "Standing Dumbbell Squeeze Press",
-      "muscles": "Chest (inner), front delts, triceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A standing chest exercise: press two dumbbells together and push them out at chest height. The constant squeeze keeps the chest working through the whole rep.",
-      "startPosition": "Stand tall with your feet shoulder-width apart, holding two dumbbells pressed together at chest height with your palms facing each other and elbows tucked in.",
-      "endPosition": "Your arms are almost straight in front of you at chest height with the dumbbells still pressed together.",
-      "steps": [
-        "Press the dumbbells firmly against each other the whole time.",
-        "Push them straight out in front of your chest until your arms are almost straight.",
-        "Pause briefly, still squeezing.",
-        "Bring them back to your chest under control."
-      ],
-      "breathing": "Exhale as you press out, inhale as you bring the dumbbells back.",
-      "mistakes": [
-        "Letting the dumbbells separate - keep them squeezed together.",
-        "Leaning back as you press - keep your torso upright and braced.",
-        "Using dumbbells that are too heavy - pick a weight you can squeeze for every rep."
-      ]
+      "restSec": 60
     },
     {
       "id": "ring-chest-squeeze",
       "name": "Pilates Ring Chest Squeeze",
-      "muscles": "Chest (inner), front delts",
-      "equipment": "Pilates ring",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A standing isometric-style chest squeeze: press the sides of a Pilates ring together between your palms and hold each squeeze briefly.",
-      "startPosition": "Stand tall with your feet hip-width apart. Hold the Pilates ring between your palms at chest height with your elbows out to the sides.",
-      "endPosition": "The ring is back at its starting width in front of your chest after the last rep.",
-      "steps": [
-        "Keep your shoulders down and your ribs over your hips.",
-        "Squeeze the ring with both palms for about 2 seconds.",
-        "Release slowly until the ring is back to its original shape, without letting go.",
-        "Keep your wrists straight and your elbows level with your hands."
-      ],
-      "breathing": "Exhale as you squeeze, inhale as you release.",
-      "mistakes": [
-        "Shrugging your shoulders - keep them down and relaxed.",
-        "Letting your wrists bend - keep them straight and in line with your forearms.",
-        "Releasing too quickly - control the ring back out."
-      ]
+      "restSec": 60
     },
     {
       "id": "wide-push-up",
       "name": "Wide Push-up",
-      "muscles": "Chest, front delts, triceps, core",
-      "equipment": "Bodyweight",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A push-up with a wide hand placement that puts more of the work on the outer chest.",
-      "startPosition": "Start in a high plank with your hands about one and a half times shoulder-width apart, in a straight line from head to heels.",
-      "endPosition": "Your chest is just above the floor with your elbows bent and pointing out and slightly back.",
-      "steps": [
-        "Brace your core and keep your body in a straight line.",
-        "Lower your chest toward the floor, letting your elbows go out at about 60 degrees.",
-        "Stop when your chest is just above the floor.",
-        "Push the floor away until your arms are straight, without locking your elbows hard."
-      ],
-      "breathing": "Inhale as you lower, exhale as you push up.",
-      "mistakes": [
-        "Hands too wide - keep them just beyond shoulder width to protect your shoulders.",
-        "Sagging hips or piking up - keep one straight line.",
-        "Half repetitions - lower until your chest is just above the floor on every rep."
-      ],
-      "refId": "Push-Up_Wide"
+      "restSec": 60
     },
     {
       "id": "dumbbell-kickback",
       "name": "Dumbbell Kickback",
-      "muscles": "Triceps",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A standing, bent-over triceps exercise. Keeping your upper arms still, you straighten your elbows to push the dumbbells back.",
-      "startPosition": "Stand with your feet hip-width apart, a dumbbell in each hand. Hinge forward at the hips until your back is nearly parallel to the floor. Pull your upper arms up beside your ribs with your elbows bent at 90 degrees.",
-      "endPosition": "Your arms are straight behind you in line with your back, with your upper arms still beside your body.",
-      "steps": [
-        "Keep your back flat and your core braced.",
-        "Hold your upper arms still, close to your body, parallel to the floor.",
-        "Straighten both elbows to push the dumbbells back and squeeze your triceps.",
-        "Bend your elbows slowly to return to the start."
-      ],
-      "breathing": "Exhale as you straighten your arms, inhale as you bend them.",
-      "mistakes": [
-        "Swinging the upper arms - they should not move, only the forearms.",
-        "Rounding the back - keep your back flat and your head in line with your spine.",
-        "Using too heavy a weight - go light enough to hold your upper arms still."
-      ],
-      "refId": "Tricep_Dumbbell_Kickback"
+      "restSec": 60
     },
     {
       "id": "lying-leg-raise",
       "name": "Lying Leg Raise",
-      "muscles": "Lower abs, hip flexors",
-      "equipment": "Bodyweight",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A floor core exercise: raise straight legs to vertical and lower them slowly without letting your lower back arch.",
-      "startPosition": "Lie on your back with your legs straight and together. Place your hands under your hips or by your sides, and press your lower back gently into the floor.",
-      "endPosition": "Your legs are straight and pointing at the ceiling, hips level.",
-      "steps": [
-        "Keep your lower back pressed gently into the floor.",
-        "Raise your straight legs together until they point at the ceiling.",
-        "Lower them slowly, stopping just above the floor.",
-        "If your back starts to arch, bend your knees slightly or stop the lowering higher."
-      ],
-      "breathing": "Exhale as you raise your legs, inhale as you lower them.",
-      "mistakes": [
-        "Arching the lower back - stop lowering before your back lifts off the floor.",
-        "Swinging the legs - lift and lower with control.",
-        "Tensing the neck - keep your head resting on the floor."
-      ]
+      "restSec": 60
     },
     {
       "id": "dumbbell-pullover",
       "name": "Dumbbell Pullover",
-      "muscles": "Lats, chest, triceps",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A lying exercise that stretches and works the lats and chest: arc one dumbbell back over your head and pull it forward again.",
-      "startPosition": "Lie on your back on the floor with your knees bent and feet flat. Hold one dumbbell upright with both hands above your chest, arms almost straight.",
-      "endPosition": "The dumbbell is back above your chest with your arms almost straight.",
-      "steps": [
-        "Keep a small, fixed bend in your elbows and your ribs down.",
-        "Lower the dumbbell in an arc back past your head until you feel a stretch in your lats.",
-        "Stop when your upper arms are roughly in line with your ears, or earlier if your lower back arches.",
-        "Pull the dumbbell back in the same arc to above your chest."
-      ],
-      "breathing": "Inhale as the dumbbell goes back, exhale as you pull it over.",
-      "mistakes": [
-        "Arching the lower back - keep your ribs down and your core braced.",
-        "Bending the elbows into a triceps extension - keep the same elbow angle.",
-        "Gripping loosely - hold the dumbbell firmly with both hands under the top plate."
-      ]
+      "restSec": 60
     },
     {
       "id": "farmers-walk",
       "name": "Farmer's Hold",
-      "muscles": "Forearms, grip, traps, core",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "45 s",
-      "restSec": 60,
-      "summary": "A timed grip exercise: hold a heavy dumbbell in each hand at your sides and stand tall. It builds grip strength, forearm endurance and total-body tension.",
-      "startPosition": "Stand tall with a dumbbell in each hand at your sides, palms facing in, feet hip-width apart.",
-      "endPosition": "After the timer ends, set the dumbbells down under control by bending your knees, not your back.",
-      "steps": [
-        "Pick up the dumbbells with a flat back, then stand tall.",
-        "Pull your shoulders back and down and brace your core.",
-        "Squeeze the handles as hard as you can and keep your arms still at your sides.",
-        "Hold until the timer ends, then lower the dumbbells under control."
-      ],
-      "breathing": "Breathe slowly and steadily; do not hold your breath.",
-      "mistakes": [
-        "Letting your shoulders round forward - keep your chest tall.",
-        "Leaning to one side - stay level.",
-        "Gripping loosely and letting them slip - squeeze hard, and choose a weight you can hold."
-      ]
+      "restSec": 60
     },
     {
       "id": "dumbbell-pinch-hold",
       "name": "Dumbbell Plate Pinch Hold",
-      "muscles": "Fingers, thumb, forearms",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "30 s/hand",
-      "restSec": 60,
-      "summary": "A timed grip exercise: pinch the flat end plate of a dumbbell between your fingertips and thumb, hold it, and switch hands.",
-      "startPosition": "Stand tall. Hold a dumbbell upright by pinching the flat end plate of the top end between the fingertips of one hand and your thumb. Keep your other hand free.",
-      "endPosition": "Your arm hangs at your side, still pinching the dumbbell plate, until the timer ends.",
-      "steps": [
-        "Choose a dumbbell with a smooth end plate that you can hold safely.",
-        "Pinch the end plate with your fingertips on one side and your thumb on the other.",
-        "Hold the dumbbell at your side with your arm straight, standing tall.",
-        "Keep squeezing until the timer ends, then set it down and switch hands."
-      ],
-      "breathing": "Breathe normally; do not hold your breath.",
-      "mistakes": [
-        "Gripping the handle instead of the plate - it must be a pinch.",
-        "Starting with too heavy a dumbbell - go light so it cannot slip onto your feet.",
-        "Holding it over your feet - keep it to the side of your leg and set it down safely."
-      ]
+      "restSec": 60
     },
     {
       "id": "fingertip-wall-push-up",
       "name": "Fingertip Wall Push-up",
-      "muscles": "Fingers, forearms, chest, triceps",
-      "equipment": "Bodyweight, wall",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A gentle push-up against a wall on your fingertips. It strengthens the fingers and forearms with very little load on the shoulders.",
-      "startPosition": "Stand an arm's length from a wall with your feet hip-width apart. Place your fingertips on the wall at chest height, shoulder-width apart, with your fingers spread and palms off the wall.",
-      "endPosition": "Your arms are straight with only your fingertips touching the wall.",
-      "steps": [
-        "Keep your body in a straight line from head to heels.",
-        "Bend your elbows to bring your chest toward the wall, staying on your fingertips.",
-        "Push back out until your arms are straight.",
-        "Keep your fingers spread and your palms off the wall."
-      ],
-      "breathing": "Inhale as you lean in, exhale as you push away.",
-      "mistakes": [
-        "Letting your palms touch the wall - stay on your fingertips.",
-        "Sagging at the hips - keep your core braced.",
-        "Standing too far from the wall - stay within an arm's length so your fingers are safe."
-      ]
+      "restSec": 60
     },
     {
       "id": "sumo-goblet-squat",
       "name": "Sumo Goblet Squat",
-      "muscles": "Inner thighs, glutes, quads",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A wide-stance goblet squat that works the inner thighs and glutes more than a normal squat.",
-      "startPosition": "Stand with your feet wider than your shoulders and toes turned out about 45 degrees. Hold one dumbbell vertically at your chest with both hands.",
-      "endPosition": "Stand tall with the dumbbell still at your chest and your hips squeezed.",
-      "steps": [
-        "Brace your core and keep your chest tall.",
-        "Bend your knees and sit your hips straight down between your feet.",
-        "Keep your knees in line with your toes.",
-        "Lower until your thighs are about parallel to the floor, then push the floor away to stand."
-      ],
-      "breathing": "Inhale as you lower, exhale as you stand up.",
-      "mistakes": [
-        "Knees caving in - push them out over your toes.",
-        "Leaning forward - keep your chest up and the dumbbell close.",
-        "Letting your heels lift - keep your whole foot flat."
-      ]
+      "restSec": 60
     },
     {
       "id": "step-up",
       "name": "Dumbbell Step-up",
-      "muscles": "Quads, glutes",
-      "equipment": "Dumbbells, chair",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "10/leg",
-      "restSec": 60,
-      "summary": "A single-leg exercise: step up onto a sturdy chair with a dumbbell in each hand. Each leg works on its own.",
-      "startPosition": "Stand facing a sturdy chair against a wall, with a dumbbell in each hand at your sides.",
-      "endPosition": "You are standing tall on top of the chair with both feet on the seat.",
-      "steps": [
-        "Place your whole foot on the middle of the seat.",
-        "Push through the heel of that foot to stand up on the chair, without pushing off with the back foot.",
-        "Stand fully tall, then step back down slowly with the same leg first.",
-        "Finish all reps on one leg, then switch legs."
-      ],
-      "breathing": "Exhale as you step up, inhale as you step down.",
-      "mistakes": [
-        "Pushing off the back foot - the working leg does the lifting.",
-        "Using a wobbly or low chair - choose a sturdy chair against a wall.",
-        "Leaning far forward - keep your chest up."
-      ],
-      "refId": "Dumbbell_Step_Ups"
+      "restSec": 60
     },
     {
       "id": "reverse-lunge",
       "name": "Dumbbell Reverse Lunge",
-      "muscles": "Quads, glutes, hamstrings",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "10/leg",
-      "restSec": 60,
-      "summary": "A lunge where you step backward. It is easier on the knees than a forward lunge and trains each leg on its own.",
-      "startPosition": "Stand tall with a dumbbell in each hand at your sides and your feet hip-width apart.",
-      "endPosition": "You are standing tall again with your feet together after the last rep on that leg.",
-      "steps": [
-        "Brace your core and keep your chest up.",
-        "Step one foot back about a stride's length and lower straight down.",
-        "Lower until your front thigh is about parallel to the floor and your back knee hovers just above the ground.",
-        "Push through your front heel to return to standing, then repeat on the same leg until the reps are done."
-      ],
-      "breathing": "Inhale as you step back and lower, exhale as you stand.",
-      "mistakes": [
-        "Letting the front knee collapse in - keep it in line with your toes.",
-        "Short steps - step back far enough that your front shin is vertical.",
-        "Leaning forward - keep your torso upright."
-      ],
-      "refId": "Dumbbell_Rear_Lunge"
+      "restSec": 60
     },
     {
       "id": "single-leg-rdl",
       "name": "Single-leg Romanian Deadlift",
-      "muscles": "Hamstrings, glutes, core, balance",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10/leg",
-      "restSec": 60,
-      "summary": "A balance and hamstring exercise: hinge forward on one leg with the other leg extending straight behind you.",
-      "startPosition": "Stand on one leg with a slight bend in the knee, holding a dumbbell in each hand in front of your thighs. Hold a wall or chair back lightly if you need balance.",
-      "endPosition": "You are standing tall on one leg with the dumbbells in front of your thighs.",
-      "steps": [
-        "Keep your standing knee soft and your back flat.",
-        "Hinge at the hips, sliding the dumbbells down your leg, while the other leg extends straight behind.",
-        "Stop when your torso is about parallel to the floor or you feel a strong hamstring stretch.",
-        "Squeeze your glute to stand back up. Finish all reps on one leg, then switch."
-      ],
-      "breathing": "Inhale as you hinge, exhale as you stand.",
-      "mistakes": [
-        "Rounding the back - keep your spine long.",
-        "Opening the hips - keep your hips square to the floor.",
-        "Locking out the standing knee - keep a soft bend."
-      ]
+      "restSec": 60
     },
     {
       "id": "woodchop",
       "name": "Standing Dumbbell Woodchop",
-      "muscles": "Obliques, core, shoulders",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12/side",
-      "restSec": 60,
-      "summary": "A rotational core exercise: swing one dumbbell diagonally from high on one side to low across your body.",
-      "startPosition": "Stand with your feet wider than your hips, holding one dumbbell with both hands above your shoulder on one side.",
-      "endPosition": "The dumbbell finishes low on the opposite side, outside your knee, with your torso rotated.",
-      "steps": [
-        "Brace your core and keep your arms mostly straight.",
-        "Chop the dumbbell diagonally down across your body toward the opposite knee.",
-        "Rotate your torso and pivot your back foot as you chop.",
-        "Control the dumbbell back up to the start. Complete all reps on one side, then switch."
-      ],
-      "breathing": "Exhale as you chop, inhale as you return.",
-      "mistakes": [
-        "Using only the arms - rotate through your torso and hips.",
-        "Rounding the back - keep your chest up.",
-        "Moving too fast - control the weight, especially on the way up."
-      ]
+      "restSec": 60
     },
     {
       "id": "ring-crunch",
       "name": "Pilates Ring Crunch",
-      "muscles": "Abs",
-      "equipment": "Pilates ring",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A floor crunch with a Pilates ring held in your hands or squeezed between your knees. The squeeze keeps your abs tight.",
-      "startPosition": "Lie on your back with your knees bent and feet flat. Hold the ring in both hands over your chest, or squeeze it between your knees.",
-      "endPosition": "Your shoulder blades are lifted off the floor and the ring is still being squeezed.",
-      "steps": [
-        "Squeeze the ring gently the whole time.",
-        "Curl your head, neck and shoulders off the floor by drawing your ribs toward your hips.",
-        "Pause briefly at the top.",
-        "Lower back slowly without dropping your head."
-      ],
-      "breathing": "Exhale as you curl up, inhale as you lower.",
-      "mistakes": [
-        "Pulling on your neck - lift with your abs and keep your chin off your chest.",
-        "Using momentum - go slowly and stay controlled.",
-        "Letting your lower back arch - keep it gently on the floor."
-      ]
+      "restSec": 60
     },
     {
       "id": "front-raise",
       "name": "Alternating Front Raise",
-      "muscles": "Front delts",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "A shoulder isolation exercise: raise one dumbbell at a time straight in front of you to shoulder height.",
-      "startPosition": "Stand tall with a dumbbell in each hand in front of your thighs, palms facing your body.",
-      "endPosition": "One dumbbell is at shoulder height with your arm almost straight; the other is down at your thigh.",
-      "steps": [
-        "Brace your core and keep a slight bend in your elbows.",
-        "Raise one dumbbell straight in front of you to shoulder height.",
-        "Lower it under control as the other arm starts to rise.",
-        "Alternate arms; each lift counts as a rep."
-      ],
-      "breathing": "Exhale as you raise, inhale as you lower.",
-      "mistakes": [
-        "Swinging the body - stand tall and keep your torso still.",
-        "Raising above shoulder height - stop at shoulder level.",
-        "Using a weight that is too heavy - pick a weight you can lift with control."
-      ],
-      "refId": "Front_Dumbbell_Raise"
+      "restSec": 60
     },
     {
       "id": "rear-delt-raise",
       "name": "Bent-over Rear-delt Raise",
-      "muscles": "Rear delts, upper back",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A bent-over shoulder exercise with palms facing down and your elbows leading the movement. It targets the rear delts.",
-      "startPosition": "Stand with your feet hip-width apart and hinge forward until your torso is nearly parallel to the floor. Hold a dumbbell in each hand hanging under your shoulders with your palms facing back.",
-      "endPosition": "Your arms are raised out to the sides at shoulder height with your elbows slightly bent.",
-      "steps": [
-        "Keep your back flat and your neck in line with your spine.",
-        "Lead with your elbows and raise the dumbbells out to the sides.",
-        "Stop when your upper arms are level with your back.",
-        "Lower slowly to the start without swinging."
-      ],
-      "breathing": "Exhale as you raise, inhale as you lower.",
-      "mistakes": [
-        "Swinging your torso - keep your back still.",
-        "Shrugging the shoulders - keep them down and away from your ears.",
-        "Using too heavy a weight - go light so the rear delts do the work."
-      ]
+      "restSec": 60
     },
     {
       "id": "wide-upright-row",
       "name": "Wide Upright Row",
-      "muscles": "Side delts, traps",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "12",
-      "restSec": 60,
-      "summary": "An upright row with a wide grip: pull the dumbbells up toward your chest with your elbows leading and kept higher than your hands. The wide grip is easier on the shoulders.",
-      "startPosition": "Stand tall with a dumbbell in each hand in front of your thighs, hands wider than shoulder width, palms facing you.",
-      "endPosition": "Your elbows are at shoulder height and the dumbbells are at about chest height.",
-      "steps": [
-        "Brace your core and stand tall.",
-        "Pull the dumbbells up with your elbows leading, wider than your hands.",
-        "Stop when your elbows reach shoulder height.",
-        "Lower the dumbbells slowly back to your thighs."
-      ],
-      "breathing": "Exhale as you pull up, inhale as you lower.",
-      "mistakes": [
-        "Pulling above shoulder height - stop when your elbows reach shoulder level.",
-        "Using momentum - stay strict and controlled.",
-        "Holding the hands too close - keep them wider than your shoulders."
-      ],
-      "refId": "Standing_Dumbbell_Upright_Row"
+      "restSec": 60
     },
     {
       "id": "neck-press-front",
       "name": "Neck Press into Wall Pad - Front",
-      "muscles": "Neck muscles",
-      "equipment": "Wall striking pad",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "20 s",
-      "restSec": 60,
-      "summary": "A gentle isometric neck exercise: press your head into the padded wall target and hold, without moving. Build the pressure slowly and keep it controlled.",
-      "startPosition": "Stand facing the wall target, close enough that your forehead rests on the pad. Your feet are hip-width apart, standing tall.",
-      "endPosition": "Your head is still against the pad. Release the pressure slowly at the end of each hold.",
-      "steps": [
-        "Stand tall with your chin level and your shoulders relaxed.",
-        "Gently press your forehead into the pad - slowly, smoothly, with no jerking.",
-        "Use about half of your effort, not a maximum push.",
-        "Hold steady until the timer ends, then release slowly."
-      ],
-      "breathing": "Breathe normally throughout; do not hold your breath.",
-      "mistakes": [
-        "Pushing hard or jerking - keep it gentle and controlled; stop if you feel pain, dizziness or tingling.",
-        "Moving the head or tilting the chin - keep your head still.",
-        "Shrugging your shoulders - keep them relaxed."
-      ]
+      "restSec": 60
     },
     {
       "id": "neck-press-back",
       "name": "Neck Press into Wall Pad - Back",
-      "muscles": "Neck muscles",
-      "equipment": "Wall striking pad",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "20 s",
-      "restSec": 60,
-      "summary": "A gentle isometric neck exercise: press your head into the padded wall target and hold, without moving. Build the pressure slowly and keep it controlled.",
-      "startPosition": "Stand with your back to the wall target, close enough that the back of your head rests on the pad. Your feet are hip-width apart, standing tall.",
-      "endPosition": "Your head is still against the pad. Release the pressure slowly at the end of each hold.",
-      "steps": [
-        "Stand tall with your chin level and your shoulders relaxed.",
-        "Gently press the back of your head into the pad - slowly, smoothly, with no jerking.",
-        "Use about half of your effort, not a maximum push.",
-        "Hold steady until the timer ends, then release slowly."
-      ],
-      "breathing": "Breathe normally throughout; do not hold your breath.",
-      "mistakes": [
-        "Pushing hard or jerking - keep it gentle and controlled; stop if you feel pain, dizziness or tingling.",
-        "Moving the head or tilting the chin - keep your head still.",
-        "Shrugging your shoulders - keep them relaxed."
-      ]
+      "restSec": 60
     },
     {
       "id": "neck-press-sides",
       "name": "Neck Press into Wall Pad - Sides",
-      "muscles": "Neck muscles",
-      "equipment": "Wall striking pad",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "20 s/side",
-      "restSec": 60,
-      "summary": "A gentle isometric neck exercise for the sides: press the side of your head into the padded wall target and hold without moving. Do one side, then the other.",
-      "startPosition": "Stand sideways to the wall target, close enough that the side of your head rests on the pad. Your feet are hip-width apart, standing tall.",
-      "endPosition": "Your head is still against the pad. Release the pressure slowly, then turn around for the other side.",
-      "steps": [
-        "Stand tall with your chin level and your shoulders relaxed.",
-        "Gently press the side of your head into the pad - slowly, smoothly, with no jerking.",
-        "Use about half of your effort, not a maximum push.",
-        "Hold steady until the timer ends, then release slowly and turn to the other side."
-      ],
-      "breathing": "Breathe normally throughout; do not hold your breath.",
-      "mistakes": [
-        "Pushing hard or jerking - keep it gentle and controlled; stop if you feel pain, dizziness or tingling.",
-        "Moving the head or tilting the chin - keep your head still.",
-        "Shrugging your shoulders - keep them relaxed."
-      ]
+      "restSec": 60
     },
     {
       "id": "drag-curl",
       "name": "Dumbbell Drag Curl",
-      "muscles": "Biceps (long head), brachialis",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A curl where the dumbbells travel up close to your body, with your elbows moving back. It keeps the tension on the biceps and takes the shoulders out of the lift.",
-      "startPosition": "Stand tall with a dumbbell in each hand at your sides, palms facing forward, elbows close to your ribs.",
-      "endPosition": "The dumbbells are at chest height and your elbows are slightly behind your body.",
-      "steps": [
-        "Keep the dumbbells close to your body the whole way.",
-        "Curl up by dragging the dumbbells up along your torso, letting your elbows move slightly back.",
-        "Squeeze your biceps at the top.",
-        "Lower the dumbbells slowly back down along your body."
-      ],
-      "breathing": "Exhale as you curl, inhale as you lower.",
-      "mistakes": [
-        "Swinging the torso - keep your body still.",
-        "Letting the elbows drift forward - they should go back, not forward.",
-        "Using a weight that is too heavy - go lighter than a normal curl."
-      ]
+      "restSec": 60
     },
     {
       "id": "concentration-curl",
       "name": "Bent-over Concentration Curl",
-      "muscles": "Biceps",
-      "equipment": "Dumbbell, chair",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "12/arm",
-      "restSec": 60,
-      "summary": "A strict one-arm curl: you hinge forward with your upper arm hanging still, so the biceps does all the work.",
-      "startPosition": "Stand with your feet wider than your hips and hinge forward. Rest your free hand on a chair seat or your thigh. Hold a dumbbell in the other hand with your arm hanging straight down.",
-      "endPosition": "The dumbbell is curled up toward your shoulder with your upper arm still.",
-      "steps": [
-        "Keep your back flat and your upper arm still.",
-        "Curl the dumbbell up toward your shoulder, turning your palm to face you.",
-        "Squeeze your biceps at the top.",
-        "Lower it slowly until your arm is straight, then repeat. Finish all reps on one arm, then switch."
-      ],
-      "breathing": "Exhale as you curl, inhale as you lower.",
-      "mistakes": [
-        "Swinging the upper arm - keep it still.",
-        "Rounding the back - stay hinged with a flat back.",
-        "Rushing the lowering - take your time."
-      ],
-      "refId": "Standing_Concentration_Curl"
+      "restSec": 60
     },
     {
       "id": "single-arm-overhead-extension",
       "name": "Single-arm Overhead Extension",
-      "muscles": "Triceps (long head)",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10/arm",
-      "restSec": 60,
-      "summary": "A standing triceps exercise done one arm at a time: hold a dumbbell overhead and bend and straighten the elbow behind your head.",
-      "startPosition": "Stand tall with a dumbbell in one hand pressed overhead with your arm straight. Support the upper arm with your other hand if it helps.",
-      "endPosition": "Your arm is straight overhead with the dumbbell above your shoulder.",
-      "steps": [
-        "Keep your upper arm close to your head and pointing at the ceiling.",
-        "Bend your elbow to lower the dumbbell behind your head.",
-        "Straighten your elbow to press it back up.",
-        "Finish all reps on one arm, then switch."
-      ],
-      "breathing": "Inhale as you lower, exhale as you press up.",
-      "mistakes": [
-        "Letting the elbow flare out - keep it pointing forward.",
-        "Arching the lower back - brace your core.",
-        "Using too heavy a weight - go light so you control the dumbbell behind your head."
-      ],
-      "refId": "Standing_One-Arm_Dumbbell_Triceps_Extension"
+      "restSec": 60
     },
     {
       "id": "behind-back-wrist-curl",
       "name": "Behind-the-back Wrist Curl",
-      "muscles": "Forearm flexors, grip",
-      "equipment": "Dumbbells",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "20",
-      "restSec": 60,
-      "summary": "A standing wrist curl: hold the dumbbells behind your back and curl your wrists. It works the inner forearm and grip without needing a bench.",
-      "startPosition": "Stand tall with a dumbbell in each hand behind your back, palms facing away from you, arms straight down.",
-      "endPosition": "Your wrists are fully curled, with the dumbbells raised toward your back and your fingers closed.",
-      "steps": [
-        "Keep your arms still and straight.",
-        "Open your fingers slightly and let the dumbbells roll toward your fingertips.",
-        "Curl your fingers closed, then curl your wrists to lift the dumbbells.",
-        "Lower under control and repeat."
-      ],
-      "breathing": "Breathe normally; exhale as you curl.",
-      "mistakes": [
-        "Moving the arms - only the wrists and fingers should move.",
-        "Using too heavy a weight - the dumbbells could slip; go light.",
-        "Rushing the reps - use full range of motion."
-      ]
+      "restSec": 60
     },
     {
       "id": "finger-curl",
       "name": "Dumbbell Finger Curl",
-      "muscles": "Fingers, forearm flexors",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A grip exercise: let a dumbbell roll down to your fingertips, then curl it back up into your palm.",
-      "startPosition": "Stand tall with a dumbbell in each hand at your sides, palms facing forward.",
-      "endPosition": "The dumbbell is back in your palm with your fingers closed.",
-      "steps": [
-        "Keep your arms still and straight.",
-        "Open your fingers and let the dumbbell roll down to your fingertips.",
-        "Curl your fingers back up to close your grip.",
-        "Hold the dumbbell with your fingers tight and repeat."
-      ],
-      "breathing": "Breathe normally.",
-      "mistakes": [
-        "Letting the dumbbell slip - use a light weight and stand over a soft surface.",
-        "Moving your wrists - keep your wrists still.",
-        "Going too heavy - use a weight your fingers can control."
-      ]
+      "restSec": 60
     },
     {
       "id": "dumbbell-squat",
       "name": "Dumbbell Squat",
-      "muscles": "Quads, glutes, core",
-      "equipment": "Dumbbells",
-      "difficulty": "Beginner",
       "sets": 4,
       "reps": "10",
-      "restSec": 60,
-      "summary": "A basic squat with a dumbbell in each hand at your sides. It trains the legs and glutes with an easy-to-hold load.",
-      "startPosition": "Stand tall with your feet shoulder-width apart and toes slightly out, a dumbbell in each hand at your sides.",
-      "endPosition": "You are standing tall again with your hips squeezed.",
-      "steps": [
-        "Brace your core and keep your chest up.",
-        "Bend your knees and push your hips back as if sitting into a chair.",
-        "Lower until your thighs are about parallel to the floor, keeping your heels flat.",
-        "Push through your whole foot to stand up."
-      ],
-      "breathing": "Inhale as you lower, exhale as you stand.",
-      "mistakes": [
-        "Knees caving in - push them out over your toes.",
-        "Heels lifting - keep your whole foot flat.",
-        "Rounding the back - keep your chest up."
-      ],
-      "refId": "Dumbbell_Squat"
+      "restSec": 60
     },
     {
       "id": "bulgarian-split-squat",
       "name": "Bulgarian Split Squat",
-      "muscles": "Quads, glutes",
-      "equipment": "Dumbbells, chair",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10/leg",
-      "restSec": 60,
-      "summary": "A single-leg squat with your rear foot resting on a chair. It works each leg hard with little weight.",
-      "startPosition": "Stand about two steps in front of a sturdy chair against a wall, facing away. Rest the top of one foot on the seat behind you and hold a dumbbell in each hand.",
-      "endPosition": "You are standing tall on the front leg with the rear foot still on the chair.",
-      "steps": [
-        "Keep your torso upright and your core braced.",
-        "Bend your front knee and lower straight down, until your thigh is about parallel to the floor.",
-        "Keep your front knee in line with your toes.",
-        "Push through your front heel to stand. Finish all reps on one leg, then switch."
-      ],
-      "breathing": "Inhale as you lower, exhale as you stand.",
-      "mistakes": [
-        "Front foot too close - take a longer step so your knee stays over your ankle.",
-        "Leaning far forward - keep your chest up.",
-        "Using a wobbly chair - brace it against a wall."
-      ]
+      "restSec": 60
     },
     {
       "id": "glute-bridge",
       "name": "Dumbbell Glute Bridge",
-      "muscles": "Glutes, hamstrings",
-      "equipment": "Dumbbell",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A floor exercise: lift your hips with a dumbbell resting on them to train the glutes.",
-      "startPosition": "Lie on your back with your knees bent and feet flat on the floor, hip-width apart. Rest a dumbbell on your hips and hold it with both hands.",
-      "endPosition": "Your hips are lifted so your body forms a straight line from your shoulders to your knees.",
-      "steps": [
-        "Keep your feet flat and your core braced.",
-        "Push through your heels and lift your hips toward the ceiling.",
-        "Squeeze your glutes at the top.",
-        "Lower your hips slowly back to the floor."
-      ],
-      "breathing": "Exhale as you lift, inhale as you lower.",
-      "mistakes": [
-        "Arching the lower back - tuck your ribs down and squeeze your glutes.",
-        "Pushing through the toes - drive through your heels.",
-        "Using too heavy a weight - keep it light enough to control."
-      ]
+      "restSec": 60
     },
     {
       "id": "lateral-lunge",
       "name": "Lateral Lunge",
-      "muscles": "Glutes, quads, inner thighs",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "10/side",
-      "restSec": 60,
-      "summary": "A side-to-side lunge where you step out wide and sit back into one hip. It trains the legs from a different direction.",
-      "startPosition": "Stand tall with your feet together, holding a dumbbell at your chest with both hands.",
-      "endPosition": "You are standing tall again with your feet together.",
-      "steps": [
-        "Step one foot out wide to the side.",
-        "Bend that knee and push your hips back, keeping the other leg straight.",
-        "Keep your chest up and your whole foot flat on the floor.",
-        "Push off the bent leg to return to standing. Finish all reps on one side, then switch."
-      ],
-      "breathing": "Inhale as you step out, exhale as you push back.",
-      "mistakes": [
-        "Knee collapsing in - keep it in line with your toes.",
-        "Rounding the back - keep your chest up.",
-        "Stepping too far - step only as wide as you can control."
-      ]
+      "restSec": 60
     },
     {
       "id": "single-leg-calf-raise",
       "name": "Single-leg Calf Raise",
-      "muscles": "Calves",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "15/leg",
-      "restSec": 60,
-      "summary": "A calf raise on one leg with a dumbbell in the same-side hand. Each calf works on its own.",
-      "startPosition": "Stand on one leg beside a wall or chair back for balance, holding a dumbbell in the free hand or the working side hand. Keep the other foot just off the floor.",
-      "endPosition": "You are standing tall on the ball of your foot with your heel fully raised.",
-      "steps": [
-        "Keep your knee almost straight and your hips level.",
-        "Rise onto the ball of your foot as high as you can.",
-        "Pause briefly at the top.",
-        "Lower slowly until your heel is just below your toes if you are on a step, or to the floor."
-      ],
-      "breathing": "Exhale as you rise, inhale as you lower.",
-      "mistakes": [
-        "Bouncing - use a slow, controlled tempo.",
-        "Leaning on the wall - use it only for balance.",
-        "Cutting the range short - rise all the way up."
-      ]
+      "restSec": 60
     },
     {
       "id": "suitcase-carry",
       "name": "Suitcase Carry",
-      "muscles": "Core, grip, obliques",
-      "equipment": "Dumbbell",
-      "difficulty": "Intermediate",
       "sets": 3,
       "reps": "30 s/side",
-      "restSec": 60,
-      "summary": "A one-sided loaded carry: hold a dumbbell at one side and walk or hold, keeping your body upright. The core works to stop you tipping sideways.",
-      "startPosition": "Stand tall with a heavy dumbbell in one hand at your side and your other arm relaxed.",
-      "endPosition": "You are standing tall with the dumbbell at your side; set it down under control when the timer ends.",
-      "steps": [
-        "Keep your shoulders level and your torso upright.",
-        "Walk slowly in a straight line, or stand in place if there is no space.",
-        "Do not lean away from the dumbbell.",
-        "Keep walking or holding until the timer ends, then switch hands."
-      ],
-      "breathing": "Breathe slowly and steadily.",
-      "mistakes": [
-        "Leaning to the side - stay upright.",
-        "Shrugging the shoulder - keep it down.",
-        "Swinging the dumbbell - keep it still."
-      ]
+      "restSec": 60
     },
     {
       "id": "plank",
       "name": "Plank",
-      "muscles": "Core, shoulders, glutes",
-      "equipment": "Bodyweight",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "45 s",
-      "restSec": 60,
-      "summary": "A timed core exercise: hold a straight body line on your forearms and toes.",
-      "startPosition": "Rest on your forearms with your elbows under your shoulders and your legs straight behind you, up on your toes.",
-      "endPosition": "You hold the same straight line from head to heels until the timer ends.",
-      "steps": [
-        "Keep your body in one straight line from head to heels.",
-        "Brace your abs and squeeze your glutes.",
-        "Look at the floor between your hands.",
-        "Hold until the timer ends, then lower your knees to the floor."
-      ],
-      "breathing": "Breathe slowly and steadily; do not hold your breath.",
-      "mistakes": [
-        "Sagging hips - tuck your pelvis and brace your core.",
-        "Raising the hips too high - keep one straight line.",
-        "Looking up - keep your neck in line with your spine."
-      ],
-      "refId": "Plank"
+      "restSec": 60
     },
     {
       "id": "dead-bug",
       "name": "Dead Bug",
-      "muscles": "Deep core, abs",
-      "equipment": "Bodyweight",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "10/side",
-      "restSec": 60,
-      "summary": "A slow floor exercise that trains the core to hold your spine still while the arms and legs move.",
-      "startPosition": "Lie on your back with your arms straight up above your chest and your knees bent at 90 degrees above your hips. Press your lower back gently into the floor.",
-      "endPosition": "You are back in the start position with your lower back still pressed into the floor.",
-      "steps": [
-        "Keep your lower back pressed into the floor the whole time.",
-        "Lower one arm overhead and the opposite leg toward the floor, slowly.",
-        "Stop just before your lower back starts to lift.",
-        "Return to the start. Finish all reps on one side, then switch sides."
-      ],
-      "breathing": "Exhale as you lower, inhale as you return.",
-      "mistakes": [
-        "Letting the lower back arch - make the range smaller.",
-        "Moving too fast - go slowly.",
-        "Holding your breath - keep breathing."
-      ],
-      "refId": "Dead_Bug"
+      "restSec": 60
     },
     {
       "id": "ring-overhead-squeeze",
       "name": "Pilates Ring Overhead Squeeze",
-      "muscles": "Chest, shoulders, arms, core",
-      "equipment": "Pilates ring",
-      "difficulty": "Beginner",
       "sets": 3,
       "reps": "15",
-      "restSec": 60,
-      "summary": "A gentle standing exercise: squeeze a Pilates ring between your palms overhead. It works the arms, chest and shoulders.",
-      "startPosition": "Stand tall with your feet hip-width apart and hold the Pilates ring between your palms above your head, with your arms almost straight.",
-      "endPosition": "The ring is above your head, back to its starting width.",
-      "steps": [
-        "Keep your ribs down and your core braced.",
-        "Squeeze the ring with both palms.",
-        "Hold the squeeze briefly.",
-        "Release slowly without letting go."
-      ],
-      "breathing": "Exhale as you squeeze, inhale as you release.",
-      "mistakes": [
-        "Arching the back - keep your ribs down.",
-        "Shrugging the shoulders - keep them down.",
-        "Releasing too quickly - control the ring back out."
-      ]
+      "restSec": 60
     }
   ],
   "routines": [

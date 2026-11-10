@@ -34,7 +34,6 @@ data class Plan(val version: Int, val exercises: List<Exercise>, val routines: L
 
 private fun JSONArray?.strings() = if (this == null) emptyList() else (0 until length()).map { getString(it) }
 private fun JSONArray?.objects() = if (this == null) emptyList() else (0 until length()).map { getJSONObject(it) }
-private fun JSONObject.str(k: String) = optString(k, "")
 
 fun parsePlan(json: String): Plan {
     val root = JSONObject(json)
@@ -42,20 +41,9 @@ fun parsePlan(json: String): Plan {
         Exercise(
             id = o.getString("id"),
             name = o.getString("name"),
-            muscles = o.str("muscles"),
-            equipment = o.str("equipment"),
-            difficulty = o.str("difficulty"),
             sets = o.optInt("sets", 3),
             reps = o.optString("reps", "10"),
             restSec = o.optInt("restSec", 60),
-            summary = o.str("summary"),
-            startPosition = o.str("startPosition"),
-            endPosition = o.str("endPosition"),
-            steps = o.optJSONArray("steps").strings().joinToString("\n"),
-            breathing = o.str("breathing"),
-            mistakes = o.optJSONArray("mistakes").strings().joinToString("\n"),
-            refId = o.optString("refId").ifEmpty { null },
-            refNote = o.optString("refNote").ifEmpty { null },
         )
     }
     val ids = exercises.map { it.id }.toSet()

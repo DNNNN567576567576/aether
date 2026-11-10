@@ -20,9 +20,6 @@ class App : Application() {
         prefs = getSharedPreferences("app", MODE_PRIVATE)
         Sfx.init(this)
         io.launch { seed() }
-        io.launch {   // one-time cleanup: the user does not want any workout history
-            if (!prefs.getBoolean("historyWiped", false)) { dao.deleteFinished(); prefs.edit().putBoolean("historyWiped", true).apply() }
-        }
     }
 
     /**
