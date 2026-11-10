@@ -24,7 +24,7 @@ fun repUnit(target: String): String = when {
 fun perSide(target: String): String? = Regex("""/\s*(arm|side|hand|leg|direction)""").find(target)?.groupValues?.get(1)
 
 /** Active workout time: wall time minus paused time, frozen while paused. */
-fun Session.elapsed(now: Long): Long = ((finishedAt ?: pausedAt ?: now) - startedAt - pausedMs).coerceAtLeast(0)
+fun Session.elapsed(now: Long): Long = ((pausedAt ?: now) - startedAt - pausedMs).coerceAtLeast(0)
 
 // ---- plan.json ----
 

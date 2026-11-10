@@ -49,7 +49,6 @@ class LogicTest {
         val s = Session(routineId = 1, name = "x", startedAt = 0, pausedMs = 30_000)
         assertEquals(70_000L, s.elapsed(100_000))
         assertEquals(20_000L, s.copy(pausedAt = 50_000).elapsed(100_000)) // frozen while paused
-        assertEquals(40_000L, s.copy(finishedAt = 70_000).elapsed(999_999))
     }
 
     @Test(expected = IllegalArgumentException::class)

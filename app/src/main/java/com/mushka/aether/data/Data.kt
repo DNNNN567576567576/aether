@@ -32,10 +32,10 @@ data class RoutineItem(
     val sets: Int,
     val reps: String,
     val restSec: Int,
-    val weight: Double? = null, // optional target; otherwise the last logged weight is prefilled
+    val weight: Double? = null, // optional target; otherwise left empty
 )
 
-/** finishedAt == null means the workout is in progress (at most one). */
+/** A row exists only while the workout is in progress (at most one); finishing deletes it. finishedAt is unused, always null. */
 @Entity
 data class Session(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -50,7 +50,7 @@ data class Session(
     val holdStartedAt: Long? = null, // running stopwatch for the current timed set
 )
 
-/** No FK to Exercise on purpose: history survives deleting an exercise, so the name is copied. */
+/** No FK to Exercise on purpose: deleting an exercise mid-workout must not break the session, so the name is copied. */
 @Entity(
     foreignKeys = [ForeignKey(Session::class, ["id"], ["sessionId"], onDelete = ForeignKey.CASCADE)],
     indices = [Index("sessionId"), Index("exerciseId")],
@@ -91,16 +91,10 @@ interface WorkoutDao {
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") fun activeSession(): Flow<Session?>
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") suspend fun activeSessionNow(): Session?
     @Query("SELECT * FROM Session WHERE id = :id") fun session(id: Long): Flow<Session?>
-    @Query("SELECT * FROM Session WHERE finishedAt IS NOT NULL ORDER BY startedAt DESC") fun history(): Flow<List<Session>>
     @Insert suspend fun insert(s: Session): Long
     @Delete suspend fun delete(s: Session)
     @Query("UPDATE Session SET currentIndex = :index WHERE id = :id") suspend fun setIndex(id: Long, index: Int)
     @Query("UPDATE Session SET restEndsAt = :at WHERE id = :id") suspend fun setRestEnd(id: Long, at: Long?)
-    @Query(
-        "UPDATE Session SET finishedAt = :at, restEndsAt = NULL, holdStartedAt = NULL, " +
-            "pausedMs = pausedMs + CASE WHEN pausedAt IS NULL THEN 0 ELSE :at - pausedAt END, pausedAt = NULL WHERE id = :id"
-    )
-    suspend fun finish(id: Long, at: Long)
     @Query("UPDATE Session SET pausedAt = :at WHERE id = :id AND pausedAt IS NULL") suspend fun pause(id: Long, at: Long)
     /** Shifts every running timer by the paused duration so nothing advances while paused. */
     @Query(
@@ -115,13 +109,6 @@ interface WorkoutDao {
     @Delete suspend fun delete(s: SetLog)
     @Query("UPDATE SetLog SET reps = :reps WHERE id = :id") suspend fun setReps(id: Long, reps: Int?)
     @Query("UPDATE SetLog SET done = :done WHERE id = :id") suspend fun setDone(id: Long, done: Boolean)
-
-    @Query(
-        "SELECT SetLog.* FROM SetLog JOIN Session ON Session.id = SetLog.sessionId " +
-            "WHERE Session.finishedAt IS NOT NULL AND SetLog.done = 1 AND exerciseId = :exerciseId " +
-            "ORDER BY Session.startedAt DESC, setNumber DESC LIMIT 1"
-    )
-    suspend fun lastSet(exerciseId: String): SetLog?
 }
 
 // Schema changes: bump version and add an AutoMigration (or a manual Migration) so existing data is kept.

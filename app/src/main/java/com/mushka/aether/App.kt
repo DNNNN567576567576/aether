@@ -26,7 +26,7 @@ class App : Application() {
      * Imports assets/plan.json once per plan "version"; the plan is the single source of truth (the app has no editor).
      * Exercises are added or updated by id and routines by name; an existing routine gets its exercise list rebuilt from the plan,
      * keeping any target weight already set for an exercise that stays; exercises no longer in the plan are removed
-     * (logged history keeps its own copy of the name, so it is unaffected).
+     * (an in-progress session keeps its own copy of the name, so it is unaffected).
      */
     private suspend fun seed() {
         val plan = try {
@@ -66,13 +66,13 @@ class App : Application() {
         val io = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         fun write(block: suspend WorkoutDao.() -> Unit) { io.launch { dao.block() } }
 
-        /** Creates the session and all its planned sets up front; prefills target weight or last time's weight. */
+        /** Creates the session and all its planned sets up front; prefills the target weight. */
         suspend fun startSession(routine: Routine): Long = db.withTransaction {
             dao.activeSessionNow()?.let { return@withTransaction it.id }
             val names = dao.exercisesNow().associate { it.id to it.name }
             val sid = dao.insert(Session(routineId = routine.id, name = routine.name, startedAt = System.currentTimeMillis()))
             dao.insertSets(dao.itemsNow(routine.id).flatMapIndexed { index, item ->
-                val weight = item.weight ?: dao.lastSet(item.exerciseId)?.weight
+                val weight = item.weight
                 (1..item.sets).map { n ->
                     SetLog(
                         sessionId = sid, exerciseId = item.exerciseId, exerciseName = names[item.exerciseId] ?: item.exerciseId,

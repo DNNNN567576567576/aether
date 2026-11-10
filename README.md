@@ -32,7 +32,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 
 ## Data safety
 
-- Your routines, exercises and history live in Room. `plan.json` seeds it; exercises show animated figure demos only (no written instructions).
+- The app stores only the plan and the in-progress workout; finished workouts are deleted. Your routines and exercises live in Room. `plan.json` seeds it; exercises show animated figure demos only (no written instructions).
 - Schema changes: bump `@Database(version)` and add an `AutoMigration` (or a manual `Migration`). Schemas are exported to
   `app/schemas/`; v1 → v2 only added nullable/defaulted columns.
 - `plan.json` (7-day dumbbell programme, 60 s rests) is re-imported when its `version` rises: exercises are upserted by id, routines
@@ -69,7 +69,7 @@ Requires JDK 17 and the Android SDK (platform 35, build-tools 35); `local.proper
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`install -r` keeps the app's data. Never uninstall first unless you want to wipe your history.
+`install -r` keeps the app's data. Never uninstall first unless you want to wipe your plan.
 
 ## Updating
 
