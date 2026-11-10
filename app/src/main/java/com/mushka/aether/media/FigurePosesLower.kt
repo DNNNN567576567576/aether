@@ -32,8 +32,8 @@ private fun loop(a: Pose, m: Pose, b: Pose, down: Float, hold: Float, up: Float)
     )
 }
 
-private fun side(keys: List<Key>, glow: List<Glow>, bells: List<Dumbbell> = emptyList(), zoom: Float = 1f, lift: Float = 0.17f) =
-    ExerciseAnimation(View.SIDE, keys, dumbbells = bells, glow = glow, zoom = zoom, lift = lift)
+private fun side(keys: List<Key>, glow: List<Glow>, bells: List<Dumbbell> = emptyList(), zoom: Float = 1f, lift: Float = 0.17f, props: List<Prop> = emptyList()) =
+    ExerciseAnimation(View.SIDE, keys, dumbbells = bells, glow = glow, zoom = zoom, lift = lift, props = props)
 
 // --- Squats ---------------------------------------------------------------------------------------------------------
 
@@ -67,7 +67,7 @@ private val sumoGobletSquat = ExerciseAnimation(
 
 // --- Lunges and step-up ---------------------------------------------------------------------------------------------
 
-/** Rear foot on a bench behind (nothing drawn): it stays at one height and place while the front leg bends and the hips sink. */
+/** Rear foot on a bench behind (a Box): it stays at one height and place while the front leg bends and the hips sink. */
 private fun bulgarian(t: Float) = planted(
     sidePose(
         SPINE to 176f, HEAD to 180f,
@@ -76,7 +76,8 @@ private fun bulgarian(t: Float) = planted(
         THIGH_L to lerp(-15f, -30f, t), SHIN_L to lerp(-86f, -128f, t), FOOT_L to -95f,
     ),
 ) + (Root.X to 0.6f)
-private val bulgarianSplitSquat = side(loop(bulgarian(0f), bulgarian(0.5f), bulgarian(1f), 2.0f, 0.4f, 1.4f), Quads + Glutes, bells, zoom = 0.9f)
+private val bulgarianSplitSquat = side(loop(bulgarian(0f), bulgarian(0.5f), bulgarian(1f), 2.0f, 0.4f, 1.4f), Quads + Glutes, bells, zoom = 0.9f,
+    props = listOf(Box(-3.4f, 2.2f, 2.1f, 1.45f))) // the bench: the rear foot rests on top, the shin leaves over its front edge
 
 /** Near leg is the front leg, planted; the far leg steps straight back to the toes. The front ankle stays at one place. */
 private fun reverseLunge(t: Float): Pose {
@@ -101,7 +102,7 @@ private val lateralLungeAnim = ExerciseAnimation(
     dumbbells = listOf(Dumbbell(HAND_R, 180f, 0.5f)), glow = Quads + Inner + GluteSide, zoom = 0.8f,
 )
 
-/** The near foot goes onto an unseen box [BOX] high; the far foot follows. Root.Y lifts the body by the box height. */
+/** The near foot goes onto a Box [BOX] high; the far foot follows. Root.Y lifts the body by the box height. */
 private const val BOX = 1.6f
 private val stepUp = run {
     fun p(rThigh: Float, rShin: Float, lThigh: Float, lShin: Float, x: Float, onBox: Boolean) =
@@ -121,6 +122,7 @@ private val stepUp = run {
             Key(5.5f, floor),
         ),
         dumbbells = bells, glow = Quads + Glutes, zoom = 0.85f, lift = 0.5f,
+        props = listOf(Box(0.7f, 3.65f - BOX, 2.0f, BOX)),
     )
 }
 

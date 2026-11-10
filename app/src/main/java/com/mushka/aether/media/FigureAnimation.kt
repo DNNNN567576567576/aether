@@ -102,8 +102,9 @@ class Key(val at: Float, val pose: Pose, val ease: (Float) -> Float = EaseInOut,
  * A dumbbell gripped at the middle of [bone]. [angle]: on-screen direction of the handle toward its near plate.
  * [reach]: on-screen handle length; shorter = pointing more toward the viewer (plates turn rounder).
  * [relative]: [angle] is measured from [bone]'s own direction, so the handle turns with the hand (90 = across the fist).
+ * [hold]: 0 = gripped at the handle's middle; 1 = gripped at its near plate (a bell hanging from a pinch).
  */
-class Dumbbell(val bone: Bone, val angle: Float, val reach: Float = HANDLE, val relative: Boolean = false)
+class Dumbbell(val bone: Bone, val angle: Float, val reach: Float = HANDLE, val relative: Boolean = false, val hold: Float = 0f)
 
 /** A working muscle: glows [along] head units down [bone], [across] toward the limb's outer (lateral) side. */
 class Glow(val bone: Bone, val along: Float, val across: Float = 0f, val radius: Float = 0.5f)
@@ -112,6 +113,8 @@ class Glow(val bone: Bone, val along: Float, val across: Float = 0f, val radius:
 sealed interface Prop
 /** A padded pad on a wall: the wall line runs vertically at [x]; the pad is centred at ([x], [y]). TODO: stub look. */
 class WallPad(val x: Float, val y: Float, val w: Float = 0.28f, val h: Float = 1.1f) : Prop
+/** A solid block resting on the floor (step, bench, chair): top-left corner ([x], [y]), [w] wide, [h] tall. Gold outline, drawn behind the figure. */
+class Box(val x: Float, val y: Float, val w: Float, val h: Float) : Prop
 /** A Pilates ring squeezed between the grips of [a] and [b] (its handles sit in the hands). TODO: stub look. */
 class PilatesRing(val a: Bone, val b: Bone) : Prop
 
@@ -350,7 +353,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
         drawLine(Brush.horizontalGradient(listOf(Color.Transparent, Palette.Border, Palette.Border, Color.Transparent), cx - line, cx + line),
             Offset(cx - line, floorY), Offset(cx + line, floorY), 0.035f * s)
     }
-    for (prop in anim.props) if (prop is WallPad) wallPad(prop, ::px, s)
+    for (prop in anim.props) { if (prop is WallPad) wallPad(prop, ::px, s); if (prop is Box) box(prop, ::px, s) }
 
     for (path in trails) drawPath(
         Path().apply { path.forEachIndexed { i, p -> px(p).let { if (i == 0) moveTo(it.x, it.y) else lineTo(it.x, it.y) } } },
@@ -445,11 +448,10 @@ private fun DrawScope.halo(c: Offset, up: Offset, s: Float) {
 }
 
 private class Bell(val grip: Offset, val axis: Offset, val k: Float)
-private fun bell(d: Dumbbell, j: Map<Joint, Offset>, s: Float) = Bell(
-    (j.getValue(d.bone.from) + j.getValue(d.bone.to)) / 2f,
-    dir(d.angle + if (d.relative) (j.getValue(d.bone.to) - j.getValue(d.bone.from)).let { Math.toDegrees(atan2(it.x, it.y).toDouble()).toFloat() } else 0f) * (d.reach / 2 * s),
-    sqrt(1f - (d.reach / HANDLE).coerceAtMost(0.95f).let { r -> r * r }),
-)
+private fun bell(d: Dumbbell, j: Map<Joint, Offset>, s: Float): Bell {
+    val axis = dir(d.angle + if (d.relative) (j.getValue(d.bone.to) - j.getValue(d.bone.from)).let { Math.toDegrees(atan2(it.x, it.y).toDouble()).toFloat() } else 0f) * (d.reach / 2 * s)
+    return Bell((j.getValue(d.bone.from) + j.getValue(d.bone.to)) / 2f - axis * d.hold, axis, sqrt(1f - (d.reach / HANDLE).coerceAtMost(0.95f).let { r -> r * r }))
+}
 
 /** Far plate and handle: drawn before the body, so the hand closes over the handle. */
 private fun DrawScope.dumbbellBack(d: Dumbbell, j: Map<Joint, Offset>, s: Float) = bell(d, j, s).run {
@@ -480,6 +482,12 @@ private fun DrawScope.wallPad(w: WallPad, px: (Offset) -> Offset, s: Float) {
     val c = px(Offset(w.x, w.y)); val half = Size(w.w * s, w.h * s)
     drawRoundRect(Lilac, Offset(c.x - half.width, c.y - half.height / 2), Size(half.width, half.height), CornerRadius(0.1f * s))
     drawRoundRect(LilacDark, Offset(c.x - half.width, c.y - half.height / 2), Size(half.width, half.height), CornerRadius(0.1f * s), style = Stroke(0.025f * s))
+}
+
+private fun DrawScope.box(b: Box, px: (Offset) -> Offset, s: Float) {
+    val tl = px(Offset(b.x, b.y)); val size = Size(b.w * s, b.h * s)
+    drawRoundRect(LilacDark, tl, size, CornerRadius(0.05f * s))
+    drawRoundRect(GoldMid, tl, size, CornerRadius(0.05f * s), style = Stroke(0.03f * s))
 }
 
 private fun DrawScope.pilatesRing(r: PilatesRing, j: Map<Joint, Offset>, s: Float) {
