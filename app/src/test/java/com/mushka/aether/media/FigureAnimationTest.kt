@@ -6,10 +6,19 @@ import org.junit.Test
 
 class FigureAnimationTest {
     @Test fun bonesKeepTheirLengthThroughoutEveryLoop() {
+        val across = setOf(Bone.CLAVICLE_R, Bone.CLAVICLE_L, Bone.PELVIS_R, Bone.PELVIS_L) // point into the screen in SIDE
         for ((id, anim) in ExerciseAnimations) for (i in 0..300) {
-            val j = solve(anim.poseAt(anim.duration * i / 300))
-            for (b in Bone.entries) assertEquals("$id $b", b.length, (j.getValue(b.to) - j.getValue(b.from)).getDistance(), 1e-4f)
+            val j = solve(anim.poseAt(anim.duration * i / 300), anim.view)
+            for (b in Bone.entries) if (anim.view != View.SIDE || b !in across)
+                assertEquals("$id $b", b.length, (j.getValue(b.to) - j.getValue(b.from)).getDistance(), 1e-4f)
         }
+    }
+
+    @Test fun calfRaiseLiftsTheBodyOnPlantedToes() {
+        val anim = ExerciseAnimations.getValue("calf-raise")
+        val down = solve(anim.poseAt(0f), anim.view); val up = solve(anim.poseAt(2f), anim.view)
+        assertTrue("pelvis must rise", down.getValue(Joint.PELVIS).y - up.getValue(Joint.PELVIS).y > 0.25f)
+        assertEquals(down.getValue(Joint.TOE_R).y, up.getValue(Joint.TOE_R).y, 1e-3f)
     }
 
     @Test fun loopsAreSeamless() {

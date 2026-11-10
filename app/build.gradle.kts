@@ -46,4 +46,5 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303") // Android's org.json is a stub in local unit tests
+    testImplementation("org.robolectric:robolectric:4.14.1") // FigurePreviewTest: real Skia drawing on the JVM
 }

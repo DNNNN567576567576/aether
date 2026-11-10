@@ -14,6 +14,50 @@ import com.mushka.aether.media.Bone.*
  *  - view: FRONT, SIDE (the _L limbs become far: darker gold, behind; override with `far`), or HAND_CLOSEUP (camera on
  *    the first dumbbell's grip, for grip/wrist cues).
  *  - props: WallPad(x, y) (a pad on a wall line) and PilatesRing(HAND_R, HAND_L) (a ring held between the grips). Stubs.
+ *
+ * HOW TO WRITE EACH KIND OF DEMO (check every new demo on the PC, no phone needed:
+ *   gradlew.bat testDebugUnitTest --tests "*FigurePreviewTest*"  ->  app/build/figure-previews/<id>.png, 5 frames each)
+ *
+ * FRONT (the approved look): start from pose(...), which mirrors each _R angle onto _L with the sign flipped.
+ *   -90 = the figure's right arm out to screen left; 180 = straight up. Use FRONT for side-to-side motion (lateral raise).
+ *
+ * SIDE (profile, facing screen right): use for anything that moves forward/back (raises to the front, curls, squats,
+ *   hinges, lunges, push-ups, floor work). Start from sidePose(...) / SideStanding and set limbs with same(...) semantics:
+ *   _R and _L get the SAME angle. 0 = down, 90 = forward (screen right), 180 = up, -90 = backward. _R limbs are near
+ *   (bright, in front), _L limbs far (darker, behind). To move one side only, override that side's bones in a map:
+ *   `down + mapOf(UPPER_ARM_L to 90f, FOREARM_L to 95f, HAND_L to 95f)` (see frontRaise). Keep FOOT ~82 when flat.
+ *   CLAVICLE_* and PELVIS_* point into the screen in SIDE: leave them at the Standing values (a shrug still works).
+ *   Dumbbells: handle across the body (palms down/up) = toward the viewer: Dumbbell(HAND_R, 30f, 0.22f).
+ *   Handle in the plane we see (neutral grip): Dumbbell(HAND_R, 90f, 0.6f, relative = true) turns with the hand.
+ *
+ * WHOLE-BODY MOTION: a pose may carry Root.X / Root.Y (pelvis offset in head units; Y + = down). The floor stays put.
+ *   - planted(p) sets Root.Y so the lowest ankle/toe stands on the floor: squats sink, calf raises rise (calfRaise).
+ *     Write the leg angles, wrap the pose in planted(...), never guess Root.Y by hand when the feet are on the floor.
+ *   - Torso tilt is just SPINE (and HEAD) angles: they are absolute like every bone. Bent-over row: SPINE to 120f.
+ *
+ * LYING / FLOOR (SIDE view): every angle stays absolute, so lie the body down by turning SPINE and HEAD:
+ *   on the back, head to screen left: SPINE to -90f, HEAD to -90f (face turns up by itself); arms to the ceiling = 180,
+ *   arms along the floor toward the feet = 90. Face down, head to screen right (plank, push-up): SPINE to 90f, HEAD to 90f,
+ *   arms to the floor = 0, legs back toward screen left = -90 (feet: FOOT_R to 0f, toes on the floor).
+ *   Feet on the floor (glute bridge): planted(...). Body resting on the floor without feet down (dead bug, plank on
+ *   forearms): set Root.Y so the back/elbows touch: the floor is 3.65 below the standing pelvis, the torso is ~0.5 thick.
+ *   A lying body is 7.5 heads wide: add Root.X ~ +1 (head left) or -1 (head right) and zoom = 0.85f, lift = -1.2f so it
+ *   fits the frame and sits low. The floor line and shadow stretch under it by themselves.
+ *   Hip lift (bridge): SPINE -90 -> -68 with planted(...) keeps the feet down while the hips rise.
+ *
+ * HAND_CLOSEUP: same poses as FRONT/SIDE; the camera centres on the first dumbbell's grip at ~5x. Put the dumbbell
+ *   (or Dumbbell(HAND_R, ...) even for a bare-hand drill) first; animate FOREARM/HAND angles for wrist/finger curls.
+ *   Glow (e.g. Forearms) still works. Legs/floor are not drawn; only the hand region is visible.
+ *
+ * PROPS: WallPad(x, y) draws a wall line at x and a pad centred at (x, y), figure units, pelvis = origin. For a wall
+ *   push-up in SIDE shift the body left (Root.X to -1.3f) and place the pad at the extended arm's hand:
+ *   solve(p, View.SIDE).getValue(Joint.HAND_R). There is no IK: tune the bent-arm key's angles until the hands stay on
+ *   the pad and the feet barely slide (check the PNG). High plank / push-up top that works: planted(sidePose(SPINE to
+ *   115f, HEAD to 110f, UPPER_ARM_R to 0f, FOREARM_R to 0f, HAND_R to 90f, THIGH_R to -65f, SHIN_R to -65f, FOOT_R to 10f)).
+ *   PilatesRing(HAND_R, HAND_L): a ring whose diameter is the distance between the two grips, so the squeeze shows as the
+ *   hands moving together; in FRONT, bring the hands in front of the chest ~1.0 apart.
+ *
+ * Every loop's first and last key must be the same pose (tests check), and each frame should be eyeballed in the PNGs.
  */
 
 /** Sets each _R bone and its mirror-image _L twin; centre bones (spine, head) as given. */
@@ -26,6 +70,23 @@ val Standing: Pose = sym(
 )
 
 fun pose(vararg a: Pair<Bone, Float>): Pose = Standing + sym(*a)
+
+/** SIDE view: sets each _R bone and its _L twin to the SAME angle (both limbs swing in the one plane we see). */
+fun same(vararg a: Pair<Bone, Float>): Pose = a.flatMap { (b, v) -> listOf(b to v, b.mirror to v) }.toMap()
+
+/** Standing tall in profile, facing screen right: arms hanging with a soft elbow, feet flat (FOOT 82 = toes forward). */
+val SideStanding: Pose = Standing + same(UPPER_ARM_R to 0f, FOREARM_R to 6f, HAND_R to 6f, THIGH_R to 0f, SHIN_R to 0f, FOOT_R to 82f)
+
+fun sidePose(vararg a: Pair<Bone, Float>): Pose = SideStanding + same(*a)
+
+/**
+ * Sets Root.Y so the lowest ankle or toe rests on the floor where standing feet do: bend the legs and the hips sink
+ * (squat), point the feet and the body rises (calf raise), lie down and the feet stay on the floor (glute bridge).
+ */
+fun planted(p: Pose, view: View = View.SIDE): Pose {
+    fun low(q: Pose) = solve(q - Root.Y, view).let { j -> listOf(Joint.ANKLE_R, Joint.ANKLE_L, Joint.TOE_R, Joint.TOE_L).maxOf { j.getValue(it).y } }
+    return p + (Root.Y to low(if (view == View.SIDE) SideStanding else Standing) - low(p))
+}
 
 /** Side (lateral) deltoids: the caps of both shoulders. */
 val SideDelts = listOf(Glow(UPPER_ARM_R, 0.22f, 0.1f, 0.55f), Glow(UPPER_ARM_L, 0.22f, 0.1f, 0.55f))
@@ -103,18 +164,13 @@ private val arnoldPress = run {
 }
 
 private val frontRaise = run {
-    // No depth in this engine: the raised arm is shown foreshortened by bending the elbow, hand up at shoulder height.
-    val down = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
-    val up = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f).toMutableMap().apply {
-        putAll(sym(UPPER_ARM_R to -35f, FOREARM_R to -165f, HAND_R to -165f).filterKeys { it.name.endsWith("_R") })
-    }
-    val upL = down.toMutableMap().apply {
-        putAll(sym(UPPER_ARM_R to -35f, FOREARM_R to -165f, HAND_R to -165f).filterKeys { it.name.endsWith("_L") })
-    }
-    val midR = down + sym(UPPER_ARM_R to -20f, FOREARM_R to -80f, HAND_R to -80f).filterKeys { it.name.endsWith("_R") }
-    val midL = down + sym(UPPER_ARM_R to -20f, FOREARM_R to -80f, HAND_R to -80f).filterKeys { it.name.endsWith("_L") }
+    // Side view, alternating arms: near (right) arm first, then the far one. Straight arms, soft elbow, up to shoulder height.
+    val down = sidePose(UPPER_ARM_R to 0f, FOREARM_R to 4f, HAND_R to 4f)
+    fun arm(side: String, ua: Float, fa: Float) = down + mapOf(Bone.valueOf("UPPER_ARM_$side") to ua, Bone.valueOf("FOREARM_$side") to fa, Bone.valueOf("HAND_$side") to fa)
+    val midR = arm("R", 45f, 52f); val up = arm("R", 90f, 96f)
+    val midL = arm("L", 45f, 52f); val upL = arm("L", 90f, 96f)
     ExerciseAnimation(
-        View.FRONT,
+        View.SIDE,
         listOf(
             Key(0f, down), Key(0.3f, down),
             Key(1.2f, midR, EaseIn, effort = 0.5f), Key(2.0f, up, EaseOut, effort = 1f),
@@ -126,7 +182,8 @@ private val frontRaise = run {
             Key(8.8f, midL, EaseIn, effort = 0.35f), Key(9.9f, down, EaseOut),
             Key(10.1f, down),
         ),
-        dumbbells = bells(-18f, 0.36f), trail = both, glow = FrontDelts,
+        // Palms down: the handle runs across the body, i.e. toward the viewer, so the plates show nearly round.
+        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f), Dumbbell(HAND_L, 30f, 0.22f)), trail = both, glow = FrontDelts,
     )
 }
 
@@ -146,25 +203,28 @@ private val shrugs = run {
     )
 }
 
-private fun curl(grip: Pair<Float, Float>, glow: List<Glow>) = run {
-    val bottom = pose(UPPER_ARM_R to -6f, FOREARM_R to -4f, HAND_R to -4f)
-    val mid = pose(UPPER_ARM_R to -6f, FOREARM_R to -75f, HAND_R to -75f)
-    val top = pose(UPPER_ARM_R to -6f, FOREARM_R to -150f, HAND_R to -150f) // elbows pinned; hands to the shoulders
+private fun curl(bells: List<Dumbbell>, glow: List<Glow>) = run {
+    // Side view: elbows pinned at the ribs, only the forearms swing up in front, hands to the front of the shoulders.
+    val bottom = sidePose(UPPER_ARM_R to -2f, FOREARM_R to 4f, HAND_R to 4f)
+    val mid = sidePose(UPPER_ARM_R to -2f, FOREARM_R to 80f, HAND_R to 80f)
+    val top = sidePose(UPPER_ARM_R to 4f, FOREARM_R to 150f, HAND_R to 155f)
     ExerciseAnimation(
-        View.FRONT,
+        View.SIDE,
         listOf(
             Key(0f, bottom), Key(0.3f, bottom),
             Key(1.0f, mid, EaseIn, effort = 0.6f), Key(1.8f, top, EaseOut, effort = 1f),
             Key(2.5f, top, effort = 1f),
             Key(3.8f, mid, EaseIn, effort = 0.4f), Key(5.2f, bottom, EaseOut),
         ),
-        dumbbells = bells(grip.first, grip.second), trail = both, glow = glow,
+        dumbbells = bells, trail = listOf(HAND_R), glow = glow,
     )
 }
-private val bicepsCurl = curl(-85f to 0.5f, Biceps) // palms forward: handle across
-private val hammerCurl = curl(-18f to 0.36f, ArmFlexors) // neutral grip: handle toward the viewer
+// Palms forward/up: the handle runs across the body, toward the viewer (round plates).
+private val bicepsCurl = curl(listOf(Dumbbell(HAND_R, 30f, 0.22f), Dumbbell(HAND_L, 30f, 0.22f)), Biceps)
+// Neutral grip: the handle lies in the plane we see, across the fist, so it turns with the hand (plates edge-on).
+private val hammerCurl = curl(listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true), Dumbbell(HAND_L, 90f, 0.6f, relative = true)), ArmFlexors)
 
-val Calves = glow2(SHIN_R, 0.8f, 0f, 0.5f)
+val Calves = glow2(SHIN_R, 0.5f, -0.16f, 0.45f) // SIDE view: across < 0 is behind the shin
 val Forearms = glow2(FOREARM_R, 0.5f, 0f, 0.55f)
 val ObliqueL = listOf(Glow(SPINE, 1.0f, 0.55f, 0.6f))
 
@@ -201,17 +261,17 @@ private val wideUprightRow = run {
 }
 
 private val calfRaise = run {
-    // The pelvis is fixed in this engine, so the heel lift is the foot rolling onto the toes.
-    val down = Standing
-    val up = pose(FOOT_R to -4f)
+    // Side view: the feet point (toes stay on the floor) and planted() lifts the whole body by the heel rise.
+    val down = planted(SideStanding)
+    val up = planted(sidePose(FOOT_R to 18f))
     ExerciseAnimation(
-        View.FRONT,
+        View.SIDE,
         listOf(
             Key(0f, down), Key(0.3f, down),
             Key(1.5f, up, EaseOut, effort = 1f), Key(2.5f, up, effort = 1f), // 1 s hold
             Key(5.5f, down, EaseInOut), // slow 3 s lower
         ),
-        dumbbells = bells(-18f, 0.36f), glow = Calves,
+        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true), Dumbbell(HAND_L, 90f, 0.6f, relative = true)), glow = Calves,
     )
 }
 
