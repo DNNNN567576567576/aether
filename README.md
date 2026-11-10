@@ -13,7 +13,7 @@ app/src/main/java/com/mushka/aether/
   data/Logic.kt          pure logic (rep/target parsing, `parsePlan`), unit-tested
   media/FigureAnimation.kt  code-drawn figure engine (gold statue-like figure, halo, muscle glow)
   media/FigurePoses*.kt  exercise demos, registry `ExerciseAnimations` keyed by exercise id
-  media/ExerciseMedia.kt shows an exercise's figure demo, or a "no demo" card
+  media/ExerciseMedia.kt shows an exercise's figure demo
   ui/Home.kt             home: routine picker + START WORKOUT, resume card
   ui/Workout.kt          exercise-by-exercise player (sets, DONE, rest timer, stopwatch, pause)
   ui/Warmup.kt           5-minute warm-up shown before a workout
@@ -21,7 +21,7 @@ app/src/main/java/com/mushka/aether/
   ui/                    shared theme, components, backdrop and mascot (Common, Components, Shared, Backdrop, Mascot)
 app/src/main/assets/
   plan.json              your plan from Notion (seed data; never overwrites in-app edits)
-tools/                   helper scripts (make_sounds.py, angel_assets.py; build_plan.py is stale)
+tools/                   helper scripts (make_sounds.py, angel_assets.py)
 ```
 
 ## Look
@@ -36,7 +36,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 - Schema changes: bump `@Database(version)` and add an `AutoMigration` (or a manual `Migration`). Schemas are exported to
   `app/schemas/`; v1 → v2 only added nullable/defaulted columns.
 - `plan.json` (7-day dumbbell programme, 60 s rests) is re-imported when its `version` rises: exercises are upserted by id, routines
-  matched by name and rebuilt (target weights kept), and exercises/routines no longer in the plan are deleted. `build_plan.py` is stale; edit plan.json directly.
+  matched by name and rebuilt (target weights kept), and exercises/routines no longer in the plan are deleted. Edit plan.json directly.
 - Every set, the current exercise, the rest end time, the stopwatch start and pause state are written immediately, so
   closing the app or restarting the phone resumes on the same exercise and set.
 
@@ -45,7 +45,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 - Demos are animated figures drawn in code, not media files. The engine is `media/FigureAnimation.kt`; the demos live in
   `media/FigurePoses.kt` (+ `FigurePosesUpper/Lower/Floor/Warmup.kt`) and are registered in `ExerciseAnimations` by exercise id.
   The comment at the top of `FigurePoses.kt` explains how to write a new demo.
-- Exercises without a figure show a "No demo" card with a "Find a demo" button.
+- Every exercise id in `plan.json` must have a figure (`PlanFileTest` enforces it).
 - Preview without a phone: `.\gradlew.bat testDebugUnitTest --tests "*FigurePreviewTest*"` writes PNG strips to `app\build\figure-previews\`.
 - Preview on a phone (debug build):
   `adb shell am force-stop com.mushka.aether`, then `adb shell am start -n com.mushka.aether/.MainActivity --es demo <id>`.

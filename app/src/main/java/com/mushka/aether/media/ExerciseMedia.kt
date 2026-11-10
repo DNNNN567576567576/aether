@@ -7,9 +7,8 @@ import com.mushka.aether.data.Exercise
 
 private val frame = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
 
-/** Shows the code-drawn demonstration for an exercise, or [missing] when it has none. */
+/** Shows the code-drawn demonstration for an exercise (PlanFileTest checks every plan id has one). */
 @Composable
-fun ExerciseMediaView(e: Exercise, missing: @Composable () -> Unit) {
-    val figure = ExerciseAnimations[e.id]
-    if (figure != null) FigureDemo(figure, frame) else missing()
+fun ExerciseMediaView(e: Exercise) {
+    ExerciseAnimations[e.id]?.let { FigureDemo(it, frame) }
 }

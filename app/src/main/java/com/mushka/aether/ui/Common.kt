@@ -26,7 +26,6 @@ object Palette {
     val Accent = Color(0xFFB79BE0)
     val Border = Color(0xFF3A2A5E)
     val Gold = Color(0xFFCDA349)
-    val White = Color(0xFFFFFFFF)
     val Text = Color(0xFFF1E8D4)
     val Secondary = Color(0xFFD9CCEB)
     val Surface = Color(0xFF12081F)
@@ -98,10 +97,6 @@ fun WorkoutTheme(content: @Composable () -> Unit) = MaterialTheme(colorScheme = 
 @Composable
 fun <T> rememberFlow(key: Any?, initial: T, flow: () -> Flow<T>): T =
     remember(key) { flow() }.collectAsStateWithLifecycle(initial).value
-
-@Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) =
-    Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = modifier.padding(vertical = 8.dp))
 
 @Composable
 fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit) = AlertDialog(

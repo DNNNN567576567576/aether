@@ -86,8 +86,5 @@ class App : Application() {
             })
             sid
         }
-
-        /** Unchecked sets stay in the log as skipped; history, records and charts only count completed sets. */
-        suspend fun finishSession(id: Long) = dao.finish(id, System.currentTimeMillis())
     }
 }

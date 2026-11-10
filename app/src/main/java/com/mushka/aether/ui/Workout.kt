@@ -2,7 +2,6 @@
 
 package com.mushka.aether.ui
 
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -39,7 +38,6 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -272,16 +270,10 @@ private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
     val unit = repUnit(set.targetReps)
     val side = perSide(set.targetReps)
     val word = Regex("""^\s*\d+\s+([A-Za-z]+)\s*$""").find(set.targetReps)?.groupValues?.get(1) // "20 steps": big 20, label steps
-    val uriHandler = LocalUriHandler.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(14.dp))
         if (ex != null) ToneDownedMedia {
-            ExerciseMediaView(ex) {
-                // No figure for this exercise: offer a web search instead.
-                MissingCard("No demo for this exercise.", "Find a demo") {
-                    uriHandler.openUri("https://www.youtube.com/results?search_query=" + Uri.encode("${ex.name} exercise"))
-                }
-            }
+            ExerciseMediaView(ex)
         } else MissingCard("This exercise was removed from your plan.")
         Spacer(Modifier.height(20.dp))
         Text(

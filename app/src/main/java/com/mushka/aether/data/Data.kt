@@ -80,27 +80,17 @@ data class SetLog(
     val done: Boolean = false,
 )
 
-data class LoggedSet(@Embedded val set: SetLog, val startedAt: Long)
-
 @Dao
 interface WorkoutDao {
     @Query("SELECT * FROM Exercise ORDER BY name COLLATE NOCASE") fun exercises(): Flow<List<Exercise>>
     @Query("SELECT * FROM Exercise") suspend fun exercisesNow(): List<Exercise>
     @Query("SELECT * FROM Exercise WHERE id = :id") fun exercise(id: String): Flow<Exercise?>
     @Upsert suspend fun upsert(e: Exercise)
-    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertIfMissing(e: Exercise)
     @Delete suspend fun delete(e: Exercise)
-    @Query("SELECT * FROM Exercise WHERE refId = :refId LIMIT 1") suspend fun exerciseByRef(refId: String): Exercise?
-    @Query("UPDATE Exercise SET refId = :refId, refNote = :note WHERE id = :id") suspend fun setRef(id: String, refId: String?, note: String?)
-    @Query("UPDATE Exercise SET refId = :refId, refNote = :note WHERE id = :id AND refId IS NULL")
-    suspend fun fillRefIfMissing(id: String, refId: String, note: String?)
-
     @Query("SELECT * FROM Routine ORDER BY id") fun routines(): Flow<List<Routine>>
     @Query("SELECT * FROM Routine") suspend fun routinesNow(): List<Routine>
     @Query("SELECT * FROM Routine WHERE id = :id") fun routine(id: Long): Flow<Routine?>
     @Insert suspend fun insert(r: Routine): Long
-    @Query("UPDATE Routine SET name = :name WHERE id = :id") suspend fun renameRoutine(id: Long, name: String)
-    @Query("UPDATE Routine SET days = :days WHERE id = :id") suspend fun setDays(id: Long, days: Int)
     @Delete suspend fun delete(r: Routine)
 
     @Query("SELECT * FROM RoutineItem ORDER BY routineId, position") fun allItems(): Flow<List<RoutineItem>>
@@ -108,9 +98,6 @@ interface WorkoutDao {
     @Query("SELECT * FROM RoutineItem WHERE routineId = :id ORDER BY position") suspend fun itemsNow(id: Long): List<RoutineItem>
     @Insert suspend fun insert(i: RoutineItem): Long
     @Delete suspend fun delete(i: RoutineItem)
-    @Query("UPDATE RoutineItem SET sets = :sets, reps = :reps, restSec = :restSec, weight = :weight WHERE id = :id")
-    suspend fun updateItem(id: Long, sets: Int, reps: String, restSec: Int, weight: Double?)
-    @Query("UPDATE RoutineItem SET position = :position WHERE id = :id") suspend fun setPosition(id: Long, position: Int)
 
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") fun activeSession(): Flow<Session?>
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") suspend fun activeSessionNow(): Session?
@@ -140,14 +127,7 @@ interface WorkoutDao {
     @Insert suspend fun insertSets(sets: List<SetLog>)
     @Delete suspend fun delete(s: SetLog)
     @Query("UPDATE SetLog SET reps = :reps WHERE id = :id") suspend fun setReps(id: Long, reps: Int?)
-    @Query("UPDATE SetLog SET weight = :weight WHERE id = :id") suspend fun setWeight(id: Long, weight: Double?)
     @Query("UPDATE SetLog SET done = :done WHERE id = :id") suspend fun setDone(id: Long, done: Boolean)
-
-    @Query(
-        "SELECT SetLog.*, Session.startedAt AS startedAt FROM SetLog JOIN Session ON Session.id = SetLog.sessionId " +
-            "WHERE Session.finishedAt IS NOT NULL AND SetLog.done = 1 ORDER BY Session.startedAt"
-    )
-    fun completedSets(): Flow<List<LoggedSet>>
 
     @Query(
         "SELECT SetLog.* FROM SetLog JOIN Session ON Session.id = SetLog.sessionId " +

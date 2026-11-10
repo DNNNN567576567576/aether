@@ -42,7 +42,7 @@ fun EmptyCard(text: String) {
 }
 
 @Composable
-fun MissingCard(text: String, buttonLabel: String? = null, onButton: () -> Unit = {}) {
+fun MissingCard(text: String) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -51,7 +51,6 @@ fun MissingCard(text: String, buttonLabel: String? = null, onButton: () -> Unit 
                 Text("No demonstration", fontWeight = FontWeight.SemiBold)
             }
             Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
-            if (buttonLabel != null) OutlinedButton(onClick = onButton, Modifier.padding(top = 12.dp).fillMaxWidth()) { Text(buttonLabel) }
         }
     }
 }
