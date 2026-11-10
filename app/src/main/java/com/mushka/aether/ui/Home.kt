@@ -133,7 +133,7 @@ fun HomeScreen(nav: NavHostController) {
                     Spacer(Modifier.height(22.dp))
                     PrimaryButton(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = { if (active != null) nav.navigate("workout") else scope.launch { App.startSession(selected); nav.navigate("workout") } },
+                        onClick = { if (active != null) nav.navigate("workout") else scope.launch { App.startSession(selected); nav.navigate("warmup") } },
                         enabled = active != null || hasItems,
                     ) { BtnText(if (active != null) "Resume" else "Begin") }
                 }

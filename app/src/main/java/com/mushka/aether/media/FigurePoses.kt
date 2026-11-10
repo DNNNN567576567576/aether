@@ -314,4 +314,4 @@ val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "farmers-walk" to farmersHold,
     "suitcase-carry" to suitcaseCarry,
     "arm-circles" to armCircles,
-) + UpperAnimations + LowerAnimations + FloorAnimations
+) + UpperAnimations + LowerAnimations + FloorAnimations + WarmupAnimations

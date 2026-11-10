@@ -7,9 +7,9 @@ import kotlin.math.sin
 
 /* Lower-body and floor-core demos (squats, lunges, hinges, bridge, bird-dog...). See the how-to at the top of FigurePoses.kt. */
 
-private val Quads = glow2(THIGH_R, 0.9f, 0.18f, 0.6f) // SIDE: across > 0 = front of the thigh
-private val Hamstrings = glow2(THIGH_R, 0.9f, -0.18f, 0.6f)
-private val Glutes = listOf(Glow(SPINE, -0.1f, 0.42f, 0.65f)) // SIDE: across > 0 on the spine = the back
+internal val Quads = glow2(THIGH_R, 0.9f, 0.18f, 0.6f) // SIDE: across > 0 = front of the thigh
+internal val Hamstrings = glow2(THIGH_R, 0.9f, -0.18f, 0.6f)
+internal val Glutes = listOf(Glow(SPINE, -0.1f, 0.42f, 0.65f)) // SIDE: across > 0 on the spine = the back
 private val GluteSide = glow2(THIGH_R, 0.15f, 0.3f, 0.6f) // FRONT view: the hips
 private val Inner = glow2(THIGH_R, 0.9f, -0.22f, 0.5f)
 private val CoreFront = listOf(Glow(SPINE, 1.0f, -0.25f, 0.8f)) // SIDE: across < 0 = the belly
@@ -22,7 +22,7 @@ private fun rad(d: Float) = Math.toRadians(d.toDouble()).toFloat()
 private fun arm(ua: Float, fa: Float, ha: Float = fa) = same(UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to ha)
 
 /** One slow rep as keys: stand [a], descend through [m] to [b] (eccentric), hold, come back. */
-private fun loop(a: Pose, m: Pose, b: Pose, down: Float, hold: Float, up: Float): List<Key> {
+internal fun loop(a: Pose, m: Pose, b: Pose, down: Float, hold: Float, up: Float): List<Key> {
     val t1 = 0.4f + down; val t2 = t1 + hold
     return listOf(
         Key(0f, a), Key(0.4f, a),
@@ -39,7 +39,7 @@ private fun side(keys: List<Key>, glow: List<Glow>, bells: List<Dumbbell> = empt
 // --- Squats ---------------------------------------------------------------------------------------------------------
 
 /** Squat depth t (0 standing, 1 thighs parallel): knees travel forward, hips go back, torso leans, feet stay flat. */
-private fun squat(t: Float, a: Pose = arm(0f, 0f)) = planted(
+internal fun squat(t: Float, a: Pose = arm(0f, 0f)) = planted(
     sidePose(THIGH_R to lerp(0f, 98f, t), SHIN_R to lerp(0f, -45f, t), SPINE to lerp(178f, 148f, t), HEAD to lerp(180f, 165f, t)) + a,
 )
 
@@ -81,7 +81,7 @@ private val bulgarianSplitSquat = side(loop(bulgarian(0f), bulgarian(0.5f), bulg
     props = listOf(Box(-3.4f, 2.2f, 2.1f, 1.45f))) // the bench: the rear foot rests on top, the shin leaves over its front edge
 
 /** Near leg is the front leg, planted; the far leg steps straight back to the toes. The front ankle stays at one place. */
-private fun reverseLunge(t: Float): Pose {
+internal fun reverseLunge(t: Float): Pose {
     val th = lerp(0f, 85f, t); val sh = lerp(0f, -8f, t)
     return planted(
         sidePose(SPINE to 178f, HEAD to 180f, THIGH_R to th, SHIN_R to sh) +
@@ -208,7 +208,7 @@ private val glueBridge = run {
  * its thighs, so the support arms are foreshortened a little (a hint of a 3/4 view) instead of tilting the back uphill;
  * a reaching arm swings out to full length.
  */
-private fun table(armR: Float, armL: Float, legR: Float, legL: Float, spine: Float = tableSpine): Pose {
+internal fun table(armR: Float, armL: Float, legR: Float, legL: Float, spine: Float = tableSpine): Pose {
     fun legBones(l: Float, s: String) = if (l == 0f) mapOf(Bone.valueOf("THIGH_$s") to 0f, Bone.valueOf("SHIN_$s") to -90f, Bone.valueOf("FOOT_$s") to -90f)
     else mapOf(Bone.valueOf("THIGH_$s") to lerp(0f, -80f, l), Bone.valueOf("SHIN_$s") to lerp(-90f, -84f, l), Bone.valueOf("FOOT_$s") to lerp(-90f, -70f, l))
     fun armBones(a: Float, s: String): Pose {
@@ -220,7 +220,7 @@ private fun table(armR: Float, armL: Float, legR: Float, legL: Float, spine: Flo
 }
 
 /** The spine angle at which the flat support hands rest on the floor (wrist ~0.13 above it; bisection). */
-private val tableSpine: Float = run {
+internal val tableSpine: Float = run {
     var lo = 80f; var hi = 135f
     repeat(30) { val m = (lo + hi) / 2; if (solve(table(0f, 0f, 0f, 0f, m), View.SIDE).getValue(Joint.WRIST_R).y < 3.47f) hi = m else lo = m }
     (lo + hi) / 2

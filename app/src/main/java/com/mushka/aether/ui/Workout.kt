@@ -255,7 +255,7 @@ private fun TopRow(elapsed: String, label: String, onMenu: () -> Unit) {
 
 /** One thin line for the whole workout: sets done over sets total. */
 @Composable
-private fun ProgressLine(done: Int, total: Int) {
+internal fun ProgressLine(done: Int, total: Int) {
     val frac by animateFloatAsState(done.toFloat() / total.coerceAtLeast(1), tween(350), label = "progress")
     Box(Modifier.fillMaxWidth().height(2.dp).background(Palette.Track)) { Box(Modifier.fillMaxWidth(frac).fillMaxHeight().background(Palette.Gold)) }
 }
