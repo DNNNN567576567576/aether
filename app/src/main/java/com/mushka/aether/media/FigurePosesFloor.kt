@@ -72,18 +72,21 @@ private val Belly = listOf(Glow(SPINE, 1.0f, -0.25f, 0.8f))
 private val HandGlow = glow2(HAND_R, 0.15f, 0f, 0.4f)
 
 /** Hands flat on the floor under the shoulders at the top, toes on the floor (or a box), elbows going up and back. */
-private fun pushUp(toe: Offset, bottomShoulderY: Float, glow: List<Glow>, props: List<Prop> = emptyList()): ExerciseAnimation {
+private fun pushUp(
+    toe: Offset, bottomShoulderY: Float, glow: List<Glow>, props: List<Prop> = emptyList(), handX: Float = 0.15f, elbow: (Offset) -> Float = { it.y },
+): ExerciseAnimation {
     val gy = 3.5f // hand centre when flat on the floor
     val top = bodyAt(gy - 2.83f, toe, 10f)
-    val grip = Offset(shoulderOf(leanBase(top, toe, 10f)).x + 0.15f, gy)
+    val grip = Offset(shoulderOf(leanBase(top, toe, 10f)).x + handX, gy) // handX: hands ahead of (+) or behind (-) the shoulders
     val bottom = bodyAt(bottomShoulderY, toe, 10f)
-    fun at(f: Float) = leanBase(lerp(top, bottom, f), toe, 10f).armsTo(grip, 90f) { it.y }
+    fun at(f: Float) = leanBase(lerp(top, bottom, f), toe, 10f).armsTo(grip, 90f, elbow = elbow)
     return ExerciseAnimation(View.SIDE, repKeys(::at), glow = glow, props = props, zoom = 0.78f, lift = 0.35f)
 }
 
 private val floorToe = Offset(-3.6f, GROUND)
-private val widePushUp = pushUp(floorToe, 2.8f, PushChest + FrontDelts + ArmBack.take(1))
-private val diamondPushUp = pushUp(floorToe, 2.65f, ArmBack + ArmBack + PushChest.map { Glow(it.bone, it.along, it.across, 0.5f) })
+// Wide: hands well ahead of the shoulders. Diamond: hands together under the sternum, elbows tucked back along the ribs.
+private val widePushUp = pushUp(floorToe, 2.8f, PushChest + FrontDelts + ArmBack.take(1), handX = 0.4f) { it.x - it.y }
+private val diamondPushUp = pushUp(floorToe, 2.65f, ArmBack + ArmBack + PushChest.map { Glow(it.bone, it.along, it.across, 0.5f) }, handX = -0.35f) { it.x }
 
 private val feetElevatedPushUp = run {
     val h = 1.8f; val toe = Offset(-3.6f, GROUND - h)
@@ -127,10 +130,40 @@ private fun handSwing(base: Pose, a: Float, b: Float, props: List<Prop> = emptyL
     dumbbells = bells, glow = Forearms + HandGlow, props = props,
 )
 
-// Behind the back the arm hangs straight; the wrist curls the bell back and up.
-private val behindBackWristCurl = handSwing(hanging, -25f, 60f)
-// Finger curl: wrist still in reality; the bell rolls to the fingertips and the fist closes again (drawn as the hand opening and closing).
-private val fingerCurl = handSwing(hanging, -22f, 22f)
+/** Hand opened: fingers out straight, so the bell (gripped half a fist short of the hand's end) sits at the fingertips. */
+private fun open(p: Pose, k: Float = 1f): Pose = p + mapOf(Fore(HAND_R) to -0.9f * k, Fore(HAND_L) to -0.9f * k)
+
+private val behindBackWristCurl = run {
+    // Whole body in profile: arms straight down behind the hips, bells behind the glutes, palms facing back. The fingers open
+    // so the bells roll to the fingertips, close again, then the wrists curl the bells up and back.
+    fun p(hand: Float) = sidePose(UPPER_ARM_R to -14f, FOREARM_R to -14f, HAND_R to hand)
+    val rest = p(-12f); val curled = p(-95f)
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(
+            Key(0f, rest), Key(0.4f, rest),
+            Key(1.4f, open(p(-6f)), EaseInOut, effort = 0.3f), Key(2.2f, rest, EaseInOut, effort = 0.7f),
+            Key(3.0f, curled, EaseOut, effort = 1f), Key(3.6f, curled, effort = 1f),
+            Key(5.2f, rest, EaseInOut), Key(5.6f, rest),
+        ),
+        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f), Dumbbell(HAND_L, 30f, 0.22f)), trail = listOf(HAND_R), glow = Forearms + HandGlow,
+        zoom = 1.55f, lift = 1.6f, // head to mid-thigh
+    )
+}
+
+private val fingerCurl = run {
+    // Arm and wrist still, palm forward: the fingers open and the bell rolls down to the fingertips, then curl it back into the palm.
+    val shut = hanging; val opened = open(hanging)
+    ExerciseAnimation(
+        View.HAND_CLOSEUP,
+        listOf(
+            Key(0f, shut), Key(0.4f, shut),
+            Key(1.8f, opened, EaseInOut, effort = 0.4f), Key(2.2f, opened, effort = 0.4f),
+            Key(3.2f, shut, EaseInOut, effort = 1f), Key(3.8f, shut, effort = 1f), Key(4.2f, shut),
+        ),
+        dumbbells = bellInFist, glow = Forearms + HandGlow,
+    )
+}
 
 private val reverseWristCurl = run {
     // Forearm lying on a support (the thighs), pointing left, hand hanging over its edge; the knuckles lift.
@@ -180,8 +213,9 @@ private val ringOverheadSqueeze = ringSqueeze(1.3f, 0.8f, -5.3f, ChestFront + Fr
 private val ringCrunch = run {
     fun at(t: Float): Pose {
         val body = planted(sidePose(SPINE to lerp(-90f, -108f, t), HEAD to lerp(-90f, -125f, t), THIGH_R to 125f, SHIN_R to 10f, FOOT_R to 90f)) + (Root.X to 1.2f)
-        val sh = shoulderOf(body)
-        return body.armTo("R", sh + Offset(0.9f, -2.3f), 120f, View.SIDE, 90f) { it.x }.armTo("L", sh + Offset(0.9f, -1.4f), 120f, View.SIDE, 90f) { -it.y }
+        // Both arms reach up and a little toward the knees, fanned so the hands press the ring's two sides (it shows face-on).
+        val sh = shoulderOf(body); val c = 155f + 12f * t
+        return body.armTo("R", sh + dir(c - 9f) * 2.9f, c - 9f, View.SIDE, 90f) { it.x }.armTo("L", sh + dir(c + 9f) * 2.9f, c + 9f, View.SIDE, 90f) { it.x }
     }
     ExerciseAnimation(
         View.SIDE,

@@ -40,8 +40,24 @@ private val concentrationCurl = run {
 // Elbows travel back so the bells slide up the torso.
 private val dragCurl = sideDemo(sp(arm(0f, 4f)), sp(arm(-18f, 70f)), sp(arm(-38f, 125f, 130f)), acrossBell, Biceps)
 
-// Same path as a curl; the palm turn (up on the way up, down on the way down) cannot be animated, so the glow covers both muscle groups.
-private val zottmanCurl = sideDemo(sp(arm(-2f, 4f)), sp(arm(-2f, 80f)), sp(arm(4f, 150f, 155f)), acrossBell, Biceps + Forearms)
+private val zottmanCurl = run {
+    // Palms up on the way up (wrist leads); at the top the grip turns over (the bells swing edge-on and back), palms down on the
+    // way down (wrist trails, as in a reverse curl); at the bottom it turns back.
+    val over = mapOf(Twist(HAND_R) to 180f, Twist(HAND_L) to 180f)
+    val up0 = sp(arm(-2f, 4f)); val upMid = sp(arm(-2f, 80f)); val top = sp(arm(4f, 150f, 155f))
+    val topDown = sp(arm(4f, 145f, 128f)) + over; val downMid = sp(arm(-2f, 80f, 62f)) + over; val down0 = sp(arm(-2f, 4f, 0f)) + over
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(
+            Key(0f, up0), Key(0.3f, up0),
+            Key(1.2f, upMid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f),
+            Key(2.9f, topDown, effort = 1f),
+            Key(4.2f, downMid, EaseIn, effort = 0.5f), Key(5.6f, down0, EaseOut, effort = 0.3f),
+            Key(6.4f, up0),
+        ),
+        dumbbells = acrossBell, trail = listOf(HAND_R), glow = Biceps + Forearms,
+    )
+}
 
 // Overhand grip: wrists stay a touch extended (hand angle trails the forearm).
 private val reverseCurl = sideDemo(sp(arm(-2f, 4f, 0f)), sp(arm(-2f, 80f, 62f)), sp(arm(4f, 140f, 120f)), acrossBell, ArmFlexors + Forearms)
@@ -57,11 +73,23 @@ private fun overhead(oneArm: Boolean): ExerciseAnimation {
     return sideDemo(p(-38f), p(-100f), p(176f), listOf(Dumbbell(HAND_R, 0f, 0.62f, relative = true)), if (oneArm) Triceps.take(1) else Triceps, zoom = 0.8f, lift = 0.9f)
 }
 
-/** Bent over in profile; the sideways swing points at the camera, so it is drawn as a 3/4 sweep of the arms up and back. */
-private fun backSweep(top: Float): ExerciseAnimation {
-    val s = 105f
-    return sideDemo(hinge(s, arm(8f, 12f)), hinge(s, arm(-20f, -8f)), hinge(s, arm(-top, -top + 8f)), acrossBell, RearDelts)
+/**
+ * FRONT view of a figure hinged toward the camera (torso and bowed head foreshortened, knees soft), so the arms open out
+ * to the sides in the plane we see. [ua]/[fa]: the figure's right upper arm and forearm at the bottom, middle and top.
+ */
+private fun backSweep(ua: FloatArray, fa: FloatArray, bells: List<Dumbbell>): ExerciseAnimation {
+    // The head hangs toward us, below the line of the shoulders (Fore > 1 turns the bone past "pointing at the camera");
+    // knees bent toward us a little.
+    // The torso keeps ~0.6 of its height: its length shortens, but its chest-to-back depth now shows top to bottom.
+    val bent = mapOf(Fore(SPINE) to 0.42f, Fore(HEAD) to 1.5f, Fore(THIGH_R) to 0.14f, Fore(THIGH_L) to 0.14f)
+    fun p(i: Int) = planted(pose(UPPER_ARM_R to ua[i], FOREARM_R to fa[i], HAND_R to fa[i]) + bent, View.FRONT)
+    return ExerciseAnimation(View.FRONT, rep(p(0), p(1), p(2)), dumbbells = bells, trail = listOf(HAND_R, HAND_L),
+        glow = RearDelts.take(2) + Glow(SPINE, 2.1f, 0f, 0.75f), zoom = 0.85f, lift = -0.3f)
 }
+// Palms facing each other (handle toward the viewer), arms nearly straight in a wide arc to shoulder height.
+private val reverseFly = backSweep(floatArrayOf(-4f, -48f, -88f), floatArrayOf(-2f, -40f, -80f), listOf(Dumbbell(HAND_R, -18f, 0.3f), Dumbbell(HAND_L, 18f, 0.3f)))
+// Palms facing back (handle across, in our plane), elbows bent and leading: the hands stay under the elbows.
+private val rearDeltRaise = backSweep(floatArrayOf(-10f, -52f, -88f), floatArrayOf(6f, -12f, -24f), neutralBell)
 
 private val bentOverRow = run {
     val s = 120f
@@ -114,6 +142,6 @@ private val woodchop = run {
 internal val UpperAnimations: Map<String, ExerciseAnimation> = mapOf(
     "concentration-curl" to concentrationCurl, "drag-curl" to dragCurl, "zottman-curl" to zottmanCurl, "reverse-curl" to reverseCurl,
     "dumbbell-kickback" to kickback, "overhead-triceps-extension" to overhead(false), "single-arm-overhead-extension" to overhead(true),
-    "rear-delt-raise" to backSweep(50f), "reverse-fly" to backSweep(70f), "bent-over-row" to bentOverRow, "single-arm-row" to singleArmRow,
+    "rear-delt-raise" to rearDeltRaise, "reverse-fly" to reverseFly, "bent-over-row" to bentOverRow, "single-arm-row" to singleArmRow,
     "dumbbell-pullover" to pullover, "floor-press" to floorPress, "squeeze-press" to squeezePress, "woodchop" to woodchop,
 )

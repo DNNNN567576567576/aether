@@ -57,6 +57,10 @@ import com.mushka.aether.media.Bone.*
  *   PilatesRing(HAND_R, HAND_L): a ring whose diameter is the distance between the two grips, so the squeeze shows as the
  *   hands moving together; in FRONT, bring the hands in front of the chest ~1.0 apart.
  *
+ * DEPTH CHANNELS (pose keys like Root): Fore(bone) foreshortens a bone pointing at the camera (0.42 on SPINE = a torso
+ *   hinged toward us, see backSweep; > 1 on HEAD = head hanging below the shoulders; < 0 on HAND = fingers opened, the bell
+ *   rolls to the tips, see fingerCurl). Twist(HAND_R) turns a dumbbell's grip (0 -> 180 = palms up -> down, see zottmanCurl).
+ *
  * Every loop's first and last key must be the same pose (tests check), and each frame should be eyeballed in the PNGs.
  */
 

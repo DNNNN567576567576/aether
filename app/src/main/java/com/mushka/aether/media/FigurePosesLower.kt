@@ -1,5 +1,6 @@
 package com.mushka.aether.media
 
+import androidx.compose.ui.geometry.Offset
 import com.mushka.aether.media.Bone.*
 import kotlin.math.cos
 import kotlin.math.sin
@@ -161,19 +162,22 @@ private val singleLegCalfRaise = run {
 // --- Hips -----------------------------------------------------------------------------------------------------------
 
 private val standingHipCircles = run {
-    // FRONT view, hands on hips: the pelvis sways round a circle, the legs lean to keep the feet put, the shoulders stay quiet.
-    fun p(i: Int): Pose {
-        val a = rad(i * 45f); val dx = 0.5f * sin(a)
-        val lean = Math.toDegrees((-dx / 3.3f).toDouble()).toFloat()
-        val b = Math.toDegrees((dx / 2.55f).toDouble()).toFloat() * 0.8f
-        return pose(
-            SPINE to 180f + b, HEAD to 180f + b, CLAVICLE_R to -84f + b, UPPER_ARM_R to -40f, FOREARM_R to 50f, HAND_R to 50f,
-            THIGH_R to 2f, SHIN_R to -1f,
-        ) + mapOf(
-            THIGH_R to 2f + lean, SHIN_R to -1f + lean, THIGH_L to -2f + lean, SHIN_L to 1f + lean, CLAVICLE_L to 84f + b, Root.X to dx,
-        )
+    // FRONT view seen from a touch above, hands on hips, feet shoulder-width and fixed: the pelvis traces a circle (sideways
+    // sway, and lower on screen as it swings toward us); each leg aims from hip to its fixed ankle and bends toward the camera
+    // (Fore) to fit; the chest counter-leans so the shoulders stay over the feet.
+    fun deg(r: Double) = Math.toDegrees(r).toFloat()
+    fun leg(s: String, hip: Offset, ankle: Offset): Pose {
+        val v = ankle - hip; val a = deg(kotlin.math.atan2(v.x.toDouble(), v.y.toDouble())); val f = 1f - v.getDistance() / 3.3f
+        return mapOf(Bone.valueOf("THIGH_$s") to a, Bone.valueOf("SHIN_$s") to a, Fore(Bone.valueOf("THIGH_$s")) to f, Fore(Bone.valueOf("SHIN_$s")) to f)
     }
-    ExerciseAnimation(View.FRONT, List(9) { Key(it * 0.5f, p(it % 8), { x -> x }, effort = 0.5f) }, glow = GluteSide)
+    fun p(i: Int): Pose {
+        val a = rad(i * 22.5f); val dx = 0.42f * sin(a); val dy = 0.2f + 0.14f * cos(a)
+        val b = deg(kotlin.math.asin(0.7 * dx / 2.55))
+        return pose(SPINE to 180f + b, HEAD to 180f + b, CLAVICLE_R to -84f + b, UPPER_ARM_R to -40f, FOREARM_R to 50f, HAND_R to 50f) +
+            mapOf(CLAVICLE_L to 84f + b, Root.X to dx, Root.Y to dy) +
+            leg("R", Offset(dx - 0.45f, dy), Offset(-0.75f, 3.29f)) + leg("L", Offset(dx + 0.45f, dy), Offset(0.75f, 3.29f))
+    }
+    ExerciseAnimation(View.FRONT, List(17) { Key(it * 0.3f, p(it % 16), { x -> x }, effort = 0.5f) }, glow = GluteSide)
 }
 
 // --- Floor work -----------------------------------------------------------------------------------------------------
@@ -199,15 +203,27 @@ private val glueBridge = run {
     )
 }
 
-/** Hands and knees, shins flat on the floor, back nearly flat (tilted up a touch toward the head). */
-private fun table(armR: Float, armL: Float, legR: Float, legL: Float): Pose {
+/**
+ * Hands and knees, shins flat on the floor, hands flat under the shoulders, back level. The figure's arms are long for
+ * its thighs, so the support arms are foreshortened a little (a hint of a 3/4 view) instead of tilting the back uphill;
+ * a reaching arm swings out to full length.
+ */
+private fun table(armR: Float, armL: Float, legR: Float, legL: Float, spine: Float = tableSpine): Pose {
     fun legBones(l: Float, s: String) = if (l == 0f) mapOf(Bone.valueOf("THIGH_$s") to 0f, Bone.valueOf("SHIN_$s") to -90f, Bone.valueOf("FOOT_$s") to -90f)
     else mapOf(Bone.valueOf("THIGH_$s") to lerp(0f, -80f, l), Bone.valueOf("SHIN_$s") to lerp(-90f, -84f, l), Bone.valueOf("FOOT_$s") to lerp(-90f, -70f, l))
-    fun armBones(a: Float, s: String) = mapOf(
-        Bone.valueOf("UPPER_ARM_$s") to lerp(0f, 100f, a), Bone.valueOf("FOREARM_$s") to lerp(0f, 100f, a), Bone.valueOf("HAND_$s") to lerp(0f, 100f, a),
-    )
-    return planted(sidePose(SPINE to 117f, HEAD to 135f, CLAVICLE_R to -84f) + armBones(armR, "R") + armBones(armL, "L") + legBones(legR, "R") + legBones(legL, "L")) +
+    fun armBones(a: Float, s: String): Pose {
+        val ua = Bone.valueOf("UPPER_ARM_$s"); val fa = Bone.valueOf("FOREARM_$s")
+        return mapOf(ua to lerp(6f, 95f, a), fa to lerp(6f, 95f, a), Bone.valueOf("HAND_$s") to lerp(90f, 95f, a), Fore(ua) to lerp(0.3f, 0f, a), Fore(fa) to lerp(0.3f, 0f, a))
+    }
+    return planted(sidePose(SPINE to spine, HEAD to spine + 12f, CLAVICLE_R to -84f) + armBones(armR, "R") + armBones(armL, "L") + legBones(legR, "R") + legBones(legL, "L")) +
         mapOf(Root.X to -1.0f)
+}
+
+/** The spine angle at which the flat support hands rest on the floor (wrist ~0.13 above it; bisection). */
+private val tableSpine: Float = run {
+    var lo = 80f; var hi = 135f
+    repeat(30) { val m = (lo + hi) / 2; if (solve(table(0f, 0f, 0f, 0f, m), View.SIDE).getValue(Joint.WRIST_R).y < 3.47f) hi = m else lo = m }
+    (lo + hi) / 2
 }
 private val birdDog = run {
     // Opposite arm and leg reach out, hold, return; then the other pair.

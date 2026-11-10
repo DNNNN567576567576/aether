@@ -8,9 +8,9 @@ class FigureAnimationTest {
     @Test fun bonesKeepTheirLengthThroughoutEveryLoop() {
         val across = setOf(Bone.CLAVICLE_R, Bone.CLAVICLE_L, Bone.PELVIS_R, Bone.PELVIS_L) // point into the screen in SIDE
         for ((id, anim) in ExerciseAnimations) for (i in 0..300) {
-            val j = solve(anim.poseAt(anim.duration * i / 300), anim.view)
-            for (b in Bone.entries) if (anim.view != View.SIDE || b !in across)
-                assertEquals("$id $b", b.length, (j.getValue(b.to) - j.getValue(b.from)).getDistance(), 1e-4f)
+            val p = anim.poseAt(anim.duration * i / 300); val j = solve(p, anim.view)
+            for (b in Bone.entries) if (anim.view != View.SIDE || b !in across) // only a declared Fore may change a bone's screen length
+                assertEquals("$id $b", b.length * kotlin.math.abs(1f - (p[Fore(b)] ?: 0f)), (j.getValue(b.to) - j.getValue(b.from)).getDistance(), 1e-4f)
         }
     }
 
