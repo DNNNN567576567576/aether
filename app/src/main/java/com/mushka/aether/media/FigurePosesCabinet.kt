@@ -112,6 +112,45 @@ private val ytwRaise = run {
     )
 }
 
+/**
+ * Tripod one-arm row, side view: staggered stance, hips back, torso hinged (about 18 degrees above level), far hand flat on the cube,
+ * near arm hangs beside it, rows the bell to the hip with the elbow tight past the torso, lowers. The far arm is straight and its
+ * angle is solved so the fist rests on the box top in every frame.
+ */
+private const val ROW_SPINE = 108f
+private fun rowPose(ua: Float, fa: Float): Pose {
+    val base = sidePose(SPINE to ROW_SPINE, HEAD to ROW_SPINE + 12f, THIGH_R to 32f, SHIN_R to -22f) + mapOf(
+        THIGH_L to -18f, SHIN_L to -4f, UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to fa,
+    )
+    val grounded = planted(base) + (Root.X to -1.6f)
+    val sh = solve(grounded, View.SIDE).getValue(Joint.SHOULDER_L)
+    var lo = 0f; var hi = 90f // far arm straight, angle from vertical: solved so the fist rests on the box top
+    repeat(30) {
+        val m = (lo + hi) / 2
+        val h = sh.y + (1.55f + 1.3f + 0.3f) * kotlin.math.cos(m * kotlin.math.PI.toFloat() / 180)
+        if (h > BOX_TOP - 0.12f) lo = m else hi = m
+    }
+    val a = (lo + hi) / 2
+    return grounded + mapOf(UPPER_ARM_L to a, FOREARM_L to a, HAND_L to a)
+}
+
+private val singleArmRow = run {
+    val down = rowPose(2f, 0f); val mid = rowPose(-55f, -6f); val top = rowPose(-108f, -8f)
+    val j = solve(down, View.SIDE)
+    val hand = j.getValue(Joint.HAND_L) // a cube (as wide as tall) under the support hand; the working arm hangs behind its back edge
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(
+            Key(0f, down), Key(0.4f, down),
+            Key(1.2f, mid, EaseIn, effort = 0.6f), Key(1.8f, top, EaseOut, effort = 1f), Key(2.5f, top, effort = 1f),
+            Key(4.0f, mid, EaseIn, effort = 0.4f), Key(5.4f, down, EaseOut), Key(5.8f, down),
+        ),
+        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true)), trail = listOf(HAND_R),
+        glow = listOf(Glow(SPINE, 1.2f, -0.3f, 0.8f), Glow(SPINE, 1.9f, -0.3f, 0.7f)) + glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f).take(1) + Biceps.take(1),
+        props = listOf(Box(hand.x - BOX_H / 2, BOX_TOP, BOX_H, BOX_H)), zoom = 0.85f, lift = 0.1f,
+    )
+}
+
 internal val CabinetAnimations: Map<String, ExerciseAnimation> = mapOf(
-    "bench-press" to benchPress, "bench-fly" to benchFly, "hip-thrust" to hipThrust, "ytw-raise" to ytwRaise,
+    "bench-press" to benchPress, "bench-fly" to benchFly, "hip-thrust" to hipThrust, "ytw-raise" to ytwRaise, "single-arm-row" to singleArmRow,
 )

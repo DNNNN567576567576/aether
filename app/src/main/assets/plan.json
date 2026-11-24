@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "exercises": [
     {
       "id": "bench-press",
@@ -45,7 +45,7 @@
     },
     {
       "id": "single-arm-row",
-      "name": "Supported One-arm Row (cabinet)",
+      "name": "Supported One-arm Row",
       "sets": 3,
       "reps": "12/side",
       "restSec": 60

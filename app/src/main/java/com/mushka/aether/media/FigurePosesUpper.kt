@@ -96,12 +96,6 @@ private val bentOverRow = run {
     sideDemo(hinge(s, arm(4f, 4f)), hinge(s, arm(-30f, 0f)), hinge(s, arm(-70f, -12f)), neutralBell, Lats + Biceps)
 }
 
-private val singleArmRow = run {
-    // Far hand braced on the chair (drawn as a hand on the thigh), near arm rows.
-    fun p(ua: Float, fa: Float) = hinge(100f, arm(ua, fa) + same(THIGH_R to -15f, SHIN_R to -15f), armOne("L", -35f, -50f) + same(THIGH_L to 40f, SHIN_L to -8f))
-    sideDemo(p(2f, 2f), p(-35f, -2f), p(-75f, -15f), listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true)), Lats + Biceps.take(1))
-}
-
 /** On the back, head to screen left, knees up, feet down; the body shifts right to fit the frame. */
 private fun lying(a: Pose) =
     planted(sidePose(SPINE to -90f, HEAD to -90f, THIGH_R to 125f, SHIN_R to 10f, FOOT_R to 90f) + a) + (Root.X to 1.2f)
@@ -142,6 +136,6 @@ private val woodchop = run {
 internal val UpperAnimations: Map<String, ExerciseAnimation> = mapOf(
     "concentration-curl" to concentrationCurl, "drag-curl" to dragCurl, "zottman-curl" to zottmanCurl, "reverse-curl" to reverseCurl,
     "dumbbell-kickback" to kickback, "overhead-triceps-extension" to overhead(false), "single-arm-overhead-extension" to overhead(true),
-    "rear-delt-raise" to rearDeltRaise, "reverse-fly" to reverseFly, "bent-over-row" to bentOverRow, "single-arm-row" to singleArmRow,
+    "rear-delt-raise" to rearDeltRaise, "reverse-fly" to reverseFly, "bent-over-row" to bentOverRow,
     "dumbbell-pullover" to pullover, "floor-press" to floorPress, "squeeze-press" to squeezePress, "woodchop" to woodchop,
 )

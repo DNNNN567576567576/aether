@@ -245,7 +245,7 @@ private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Floa
     val k = foreK(j, Bone.SPINE, s) // a torso hinged toward the camera shortens, it does not narrow
     fun p(along: Float, across: Float) = (pel + up * (along * s * k) + n * (across * s * if (along > 1.3f) 1f + 0.012f * breath else 1f)).let { bow(j, bend, it) }
     // One side, neck down to the groin, as (along, across); the other side mirrors it.
-    val half = listOf(2.74f to 0.22f, 2.66f to 0.55f, 0f to 0f, 2.05f to 0.9f, 1.55f to 0.74f, 0.95f to 0.52f, 0.5f to 0.54f, 0.1f to 0.56f, -0.35f to 0.3f)
+    val half = listOf(2.74f to 0.22f, 2.66f to 0.55f, 0f to 0f, 2.05f to 0.9f, 1.55f to 0.74f, 0.95f to 0.5f, 0.5f to 0.5f, 0.1f to 0.5f, -0.35f to 0.3f)
     fun side(sign: Float, sh: Offset) = half.map { (al, ac) -> if (al == 0f && ac == 0f) sh + up * (0.1f * s) else p(al, ac * sign) }
     val r = side(-1f, j.getValue(Joint.SHOULDER_R)); val l = side(1f, j.getValue(Joint.SHOULDER_L))
     return smoothClosed(l + listOf(p(-0.5f, 0f)) + r.reversed())
@@ -255,11 +255,11 @@ private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Floa
 private fun sideTorsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Float): Path {
     val pel = j.getValue(Joint.PELVIS); val up = (j.getValue(Joint.NECK) - pel).unit(); val n = up.normal(); val k = foreK(j, Bone.SPINE, s)
     fun p(along: Float, across: Float) = (pel + up * (along * s * k) + n * (across * s * if (along > 1.3f && across > 0f) 1f + 0.03f * breath else 1f)).let { bow(j, bend, it) }
-    val prof = listOf( // neck, traps, upper chest / shoulder blades, pec / lats, ribs, abs / lumbar curve, belly, glutes
-        f(2.74f, 0.18f, 0.2f), f(2.5f, 0.3f, 0.4f), f(2.15f, 0.5f, 0.48f), f(1.7f, 0.58f, 0.44f), f(1.25f, 0.5f, 0.38f),
-        f(0.8f, 0.43f, 0.32f), f(0.35f, 0.44f, 0.42f), f(0f, 0.42f, 0.56f), f(-0.35f, 0.3f, 0.52f),
+    val prof = listOf( // neck, traps, upper chest / shoulder blades, pec / lats, ribs, abs / lumbar curve, flat belly, gentle glutes
+        f(2.74f, 0.18f, 0.2f), f(2.5f, 0.3f, 0.4f), f(2.15f, 0.5f, 0.48f), f(1.7f, 0.54f, 0.42f), f(1.25f, 0.46f, 0.37f),
+        f(0.8f, 0.38f, 0.31f), f(0.35f, 0.36f, 0.31f), f(0f, 0.34f, 0.33f), f(-0.35f, 0.24f, 0.27f),
     )
-    return smoothClosed(prof.map { p(it[0], it[1]) } + listOf(p(-0.6f, -0.1f)) + prof.reversed().map { p(it[0], -it[2]) })
+    return smoothClosed(prof.map { p(it[0], it[1]) } + listOf(p(-0.55f, -0.05f)) + prof.reversed().map { p(it[0], -it[2]) })
 }
 
 /** Head with cranium, cheekbones, jaw angle and chin, tilted with the neck. */
