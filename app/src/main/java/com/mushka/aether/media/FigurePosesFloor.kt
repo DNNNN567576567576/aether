@@ -113,6 +113,36 @@ private val fingertipWallPushUp = run {
     )
 }
 
+/** Pike: legs straight on fixed toes, hips high; the torso folds toward the hands (hips shift forward) and the head drops between them. */
+private val pikePushUp = run {
+    val toe = Offset(-3.4f, GROUND); val gy = 3.5f
+    fun base(s: Float, leg: Float): Pose {
+        val b = sidePose(SPINE to s, HEAD to s, THIGH_R to leg, SHIN_R to leg, FOOT_R to 10f)
+        val r = toe - solve(b, View.SIDE).getValue(Joint.TOE_R)
+        return b + (Root.X to r.x) + (Root.Y to r.y)
+    }
+    val sh = shoulderOf(base(55f, -25f))
+    val grip = Offset(sh.x + kotlin.math.sqrt(2.8f * 2.8f - (gy - sh.y) * (gy - sh.y)), gy) // arms nearly straight at the top
+    val hip = solve(base(55f, -13f), View.SIDE).getValue(Joint.PELVIS)
+    val bottomS = Math.toDegrees(atan2((grip.x - hip.x).toDouble(), (grip.y - hip.y).toDouble())).toFloat() // torso pointing at the hands
+    fun at(f: Float) = base(lerp(55f, bottomS, f), lerp(-25f, -13f, f)).armsTo(grip, 90f) { it.x }
+    ExerciseAnimation(View.SIDE, repKeys(::at), glow = FrontDelts + SideDelts + ArmBack.take(1), zoom = 0.78f, lift = 0.35f)
+}
+
+/** On the back, low back pressed down: shoulders and straight legs lifted, arms overhead by the ears. */
+private val hollowHold = run {
+    fun p(spine: Float, arm: Float, leg: Float) = sidePose(
+        SPINE to spine, HEAD to spine - 2f, UPPER_ARM_R to arm, FOREARM_R to arm, HAND_R to arm,
+        THIGH_R to leg, SHIN_R to leg, FOOT_R to leg + 82f,
+    ) + mapOf(Root.X to 1.2f, Root.Y to 3.15f)
+    val flat = p(-90f, -90f, 90f); val hollow = p(-100f, -108f, 106f)
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(Key(0f, flat), Key(0.4f, flat), Key(1.4f, hollow, EaseOut, effort = 1f), Key(4.4f, hollow, effort = 1f), Key(5.6f, flat, EaseInOut), Key(6f, flat)),
+        glow = Belly, zoom = 0.72f, lift = -1.0f,
+    )
+}
+
 // --- Grip and wrist drills, close-up on the hand ----------------------------------------------------------------------------
 
 /** Arm hanging out to the side of the body so the camera sees only forearm, hand and bell. */
@@ -234,5 +264,5 @@ internal val FloorAnimations: Map<String, ExerciseAnimation> = mapOf(
     "fingertip-wall-push-up" to fingertipWallPushUp, "behind-back-wrist-curl" to behindBackWristCurl, "reverse-wrist-curl" to reverseWristCurl,
     "finger-curl" to fingerCurl, "dumbbell-pinch-hold" to pinchHold, "neck-press-front" to neckFront, "neck-press-back" to neckBack,
     "neck-press-sides" to neckSides, "ring-chest-squeeze" to ringChestSqueeze, "ring-crunch" to ringCrunch,
-    "ring-overhead-squeeze" to ringOverheadSqueeze,
+    "ring-overhead-squeeze" to ringOverheadSqueeze, "pike-push-up" to pikePushUp, "hollow-hold" to hollowHold,
 )
