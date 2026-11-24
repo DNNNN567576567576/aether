@@ -1,5 +1,5 @@
 {
-  "version": 12,
+  "version": 13,
   "exercises": [
     {
       "id": "bench-press",
@@ -520,7 +520,7 @@
       ]
     },
     {
-      "name": "Lighter Full Body (lighter weights)",
+      "name": "Light Full Body",
       "days": [
         "SUN"
       ],
