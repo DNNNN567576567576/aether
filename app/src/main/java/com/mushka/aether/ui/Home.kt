@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -17,6 +18,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -76,7 +79,7 @@ private fun ArchPanel(height: Dp) {
     }
 }
 
-/** Today's workout, a blessing for the day and one big button. */
+/** The chosen day's workout (today by default), a blessing for the day and one big button. */
 @Composable
 fun HomeScreen(nav: NavHostController) {
     val dao = App.dao
@@ -84,13 +87,15 @@ fun HomeScreen(nav: NavHostController) {
     val items = rememberFlow(Unit, emptyList()) { dao.allItems() }
     val active = rememberFlow(Unit, null) { dao.activeSession() }
     val scope = rememberCoroutineScope()
-    val today = LocalDate.now()
-    val selected = routines.firstOrNull { it.on(today.dayOfWeek) } ?: routines.firstOrNull()
+    // Shown day (0 = Monday); not persisted, so reopening the app shows today again.
+    var dayIdx by rememberSaveable { mutableIntStateOf(LocalDate.now().dayOfWeek.ordinal) }
+    val day = DAYS[dayIdx]
+    val selected = routines.firstOrNull { it.on(day) } ?: routines.firstOrNull()
     val hasItems = items.any { it.routineId == selected?.id }
     var shown by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { shown = true }
     val fade by animateFloatAsState(if (shown) 1f else 0f, tween(1200), label = "fade")
-    val (verse, ref) = Verses[today.dayOfWeek.ordinal]
+    val (verse, ref) = Verses[dayIdx]
 
     Box(Modifier.fillMaxSize()) {
         HeavenBackdrop()
@@ -110,10 +115,18 @@ fun HomeScreen(nav: NavHostController) {
                     Spacer(Modifier.height(30.dp))
                     Appear(shown, 2) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                today.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()),
-                                fontFamily = Garamond, fontStyle = FontStyle.Italic, fontSize = 22.sp, color = Palette.Accent,
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(onClick = { dayIdx = (dayIdx + 6) % 7 }, modifier = Modifier.size(48.dp)) {
+                                    Text("‹", Modifier.semantics { contentDescription = "Previous day" }, fontFamily = Garamond, fontSize = 28.sp, color = Palette.Gold)
+                                }
+                                Text(
+                                    day.getDisplayName(TextStyle.FULL, Locale.getDefault()), Modifier.widthIn(min = 120.dp), textAlign = TextAlign.Center,
+                                    fontFamily = Garamond, fontStyle = FontStyle.Italic, fontSize = 22.sp, color = Palette.Accent,
+                                )
+                                IconButton(onClick = { dayIdx = (dayIdx + 1) % 7 }, modifier = Modifier.size(48.dp)) {
+                                    Text("›", Modifier.semantics { contentDescription = "Next day" }, fontFamily = Garamond, fontSize = 28.sp, color = Palette.Gold)
+                                }
+                            }
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 selected.name, fontFamily = Cinzel, fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold,
