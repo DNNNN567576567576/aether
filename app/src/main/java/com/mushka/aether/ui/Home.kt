@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -120,7 +122,7 @@ fun HomeScreen(nav: NavHostController) {
                                     Text("‹", Modifier.semantics { contentDescription = "Previous day" }, fontFamily = Garamond, fontSize = 28.sp, color = Palette.Gold)
                                 }
                                 Text(
-                                    day.getDisplayName(TextStyle.FULL, Locale.getDefault()), Modifier.widthIn(min = 120.dp), textAlign = TextAlign.Center,
+                                    day.getDisplayName(TextStyle.FULL, Locale.getDefault()), Modifier.widthIn(min = 120.dp).pointerInput(Unit) { detectTapGestures(onDoubleTap = { dayIdx = LocalDate.now().dayOfWeek.ordinal }) }, textAlign = TextAlign.Center,
                                     fontFamily = Garamond, fontStyle = FontStyle.Italic, fontSize = 22.sp, color = Palette.Accent,
                                 )
                                 IconButton(onClick = { dayIdx = (dayIdx + 1) % 7 }, modifier = Modifier.size(48.dp)) {
