@@ -24,6 +24,11 @@ class PlanFileTest {
         assertTrue(plan.routines.all { r -> r.items.all { (it.restSec ?: 60) == 60 } })
     }
 
+    @Test fun noMoreThanThreeSets() {
+        assertTrue(plan.exercises.all { it.sets <= 3 })
+        assertTrue(plan.routines.all { r -> r.items.all { (it.sets ?: 3) <= 3 } })
+    }
+
     @Test fun repsAreFixedNumbers() {
         val reps = plan.exercises.map { it.reps } + plan.routines.flatMap { r -> r.items.mapNotNull { it.reps } }
         reps.forEach { assertFalse(it, it.contains("max", true) || it.contains('-') || it.contains('–')) }

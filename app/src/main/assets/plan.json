@@ -1,272 +1,6 @@
 {
-  "version": 10,
+  "version": 11,
   "exercises": [
-    {
-      "id": "overhead-triceps-extension",
-      "name": "Overhead Triceps Extension",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "diamond-push-up",
-      "name": "Diamond Push-Up",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "bent-over-row",
-      "name": "Bent-over Row",
-      "sets": 4,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "single-arm-row",
-      "name": "Single-arm Row",
-      "sets": 3,
-      "reps": "10/arm",
-      "restSec": 60
-    },
-    {
-      "id": "reverse-fly",
-      "name": "Bent-over Reverse Fly",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "romanian-deadlift",
-      "name": "Romanian Deadlift",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "goblet-squat",
-      "name": "Goblet Squat",
-      "sets": 4,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "calf-raise",
-      "name": "Standing Calf Raise",
-      "sets": 4,
-      "reps": "20",
-      "restSec": 60
-    },
-    {
-      "id": "overhead-press",
-      "name": "Standing Overhead Press",
-      "sets": 4,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "arnold-press",
-      "name": "Arnold Press",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "lateral-raise",
-      "name": "Lateral Raise",
-      "sets": 4,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "shrugs",
-      "name": "Dumbbell Shrug",
-      "sets": 4,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "biceps-curl",
-      "name": "Standing Dumbbell Curl",
-      "sets": 4,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "hammer-curl",
-      "name": "Hammer Curl",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "zottman-curl",
-      "name": "Zottman Curl",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "reverse-wrist-curl",
-      "name": "Reverse Wrist Curl",
-      "sets": 3,
-      "reps": "20",
-      "restSec": 60
-    },
-    {
-      "id": "bird-dog",
-      "name": "Bird Dog",
-      "sets": 2,
-      "reps": "10/side",
-      "restSec": 60
-    },
-    {
-      "id": "arm-circles",
-      "name": "Arm Circles",
-      "sets": 2,
-      "reps": "10/direction",
-      "restSec": 60
-    },
-    {
-      "id": "standing-hip-circles",
-      "name": "Standing Hip Circles",
-      "sets": 2,
-      "reps": "10/direction",
-      "restSec": 60
-    },
-    {
-      "id": "floor-press",
-      "name": "Dumbbell Floor Press",
-      "sets": 4,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "feet-elevated-push-up",
-      "name": "Feet-elevated Push-up",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "wide-push-up",
-      "name": "Wide Push-up",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "dumbbell-kickback",
-      "name": "Dumbbell Kickback",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "lying-leg-raise",
-      "name": "Lying Leg Raise",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "farmers-walk",
-      "name": "Farmer's Hold",
-      "sets": 3,
-      "reps": "45 s",
-      "restSec": 60
-    },
-    {
-      "id": "reverse-lunge",
-      "name": "Dumbbell Reverse Lunge",
-      "sets": 3,
-      "reps": "10/leg",
-      "restSec": 60
-    },
-    {
-      "id": "woodchop",
-      "name": "Standing Dumbbell Woodchop",
-      "sets": 3,
-      "reps": "12/side",
-      "restSec": 60
-    },
-    {
-      "id": "wide-upright-row",
-      "name": "Wide Upright Row",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "neck-press-front",
-      "name": "Neck Press into Wall Pad - Front",
-      "sets": 3,
-      "reps": "20 s",
-      "restSec": 60
-    },
-    {
-      "id": "neck-press-back",
-      "name": "Neck Press into Wall Pad - Back",
-      "sets": 3,
-      "reps": "20 s",
-      "restSec": 60
-    },
-    {
-      "id": "neck-press-sides",
-      "name": "Neck Press into Wall Pad - Sides",
-      "sets": 3,
-      "reps": "20 s/side",
-      "restSec": 60
-    },
-    {
-      "id": "behind-back-wrist-curl",
-      "name": "Behind-the-back Wrist Curl",
-      "sets": 3,
-      "reps": "20",
-      "restSec": 60
-    },
-    {
-      "id": "bulgarian-split-squat",
-      "name": "Bulgarian Split Squat",
-      "sets": 3,
-      "reps": "10/leg",
-      "restSec": 60
-    },
-    {
-      "id": "glute-bridge",
-      "name": "Dumbbell Glute Bridge",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "suitcase-carry",
-      "name": "Suitcase Carry",
-      "sets": 3,
-      "reps": "30 s/side",
-      "restSec": 60
-    },
-    {
-      "id": "plank",
-      "name": "Plank",
-      "sets": 3,
-      "reps": "45 s",
-      "restSec": 60
-    },
-    {
-      "id": "dead-bug",
-      "name": "Dead Bug",
-      "sets": 3,
-      "reps": "10/side",
-      "restSec": 60
-    },
-    {
-      "id": "ring-overhead-squeeze",
-      "name": "Pilates Ring Overhead Squeeze",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
     {
       "id": "shadowboxing-jab-cross",
       "name": "Shadowboxing – Jab & Cross",
@@ -317,6 +51,153 @@
       "restSec": 60
     },
     {
+      "id": "shadowboxing-uppercuts",
+      "name": "Shadowboxing – Uppercuts",
+      "sets": 2,
+      "reps": "2 min",
+      "restSec": 60
+    },
+    {
+      "id": "pad-uppercuts",
+      "name": "Wall Pad – Uppercuts",
+      "sets": 2,
+      "reps": "2 min",
+      "restSec": 60
+    },
+    {
+      "id": "bench-press",
+      "name": "Dumbbell Bench Press (cabinet)",
+      "sets": 3,
+      "reps": "10",
+      "restSec": 60
+    },
+    {
+      "id": "overhead-press",
+      "name": "Standing Overhead Press",
+      "sets": 3,
+      "reps": "10",
+      "restSec": 60
+    },
+    {
+      "id": "push-up",
+      "name": "Push-up",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Lateral Raise",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "overhead-triceps-extension",
+      "name": "Overhead Triceps Extension",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "wrist-curl",
+      "name": "Wrist Curl",
+      "sets": 3,
+      "reps": "20",
+      "restSec": 60
+    },
+    {
+      "id": "single-arm-row",
+      "name": "Supported One-arm Row (cabinet)",
+      "sets": 3,
+      "reps": "12/side",
+      "restSec": 60
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian Deadlift",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "reverse-fly",
+      "name": "Bent-over Reverse Fly",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "biceps-curl",
+      "name": "Standing Dumbbell Curl",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "hammer-curl",
+      "name": "Hammer Curl",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "farmers-walk",
+      "name": "Farmer's Hold",
+      "sets": 3,
+      "reps": "45 s",
+      "restSec": 60
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "sets": 3,
+      "reps": "10",
+      "restSec": 60
+    },
+    {
+      "id": "mountain-climber",
+      "name": "Mountain Climber",
+      "sets": 3,
+      "reps": "30",
+      "restSec": 60
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "sets": 3,
+      "reps": "45 s",
+      "restSec": 60
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "sets": 3,
+      "reps": "30 s/side",
+      "restSec": 60
+    },
+    {
+      "id": "dumbbell-pinch-hold",
+      "name": "Plate Pinch",
+      "sets": 3,
+      "reps": "30 s",
+      "restSec": 60
+    },
+    {
+      "id": "arnold-press",
+      "name": "Arnold Press",
+      "sets": 3,
+      "reps": "10",
+      "restSec": 60
+    },
+    {
+      "id": "bench-fly",
+      "name": "Dumbbell Bench Fly (cabinet)",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
       "id": "pike-push-up",
       "name": "Pike Push-up",
       "sets": 3,
@@ -324,375 +205,428 @@
       "restSec": 60
     },
     {
-      "id": "hollow-hold",
-      "name": "Hollow Body Hold",
+      "id": "bench-dips",
+      "name": "Bench Dip (cabinet)",
       "sets": 3,
-      "reps": "30 s",
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "reverse-wrist-curl",
+      "name": "Reverse Wrist Curl",
+      "sets": 3,
+      "reps": "20",
+      "restSec": 60
+    },
+    {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover (cabinet)",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "ytw-raise",
+      "name": "Y-T-W Raise",
+      "sets": 3,
+      "reps": "10",
+      "restSec": 60
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat (cabinet)",
+      "sets": 3,
+      "reps": "10/leg",
+      "restSec": 60
+    },
+    {
+      "id": "hip-thrust",
+      "name": "Hip Thrust (cabinet)",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-leg Calf Raise",
+      "sets": 3,
+      "reps": "20/leg",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-front",
+      "name": "Neck Press into Wall Pad - Front",
+      "sets": 3,
+      "reps": "15 s",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-back",
+      "name": "Neck Press into Wall Pad - Back",
+      "sets": 3,
+      "reps": "15 s",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-sides",
+      "name": "Neck Press into Wall Pad - Sides",
+      "sets": 3,
+      "reps": "15 s/side",
       "restSec": 60
     },
     {
       "id": "chin-tuck",
       "name": "Chin Tuck",
-      "sets": 2,
+      "sets": 3,
       "reps": "15",
       "restSec": 60
     },
     {
       "id": "tongue-posture-hold",
       "name": "Tongue-to-Roof Hold",
-      "sets": 2,
+      "sets": 3,
       "reps": "30 s",
       "restSec": 60
     }
   ],
   "routines": [
     {
-      "name": "Boxing, Push & Abs",
+      "name": "Push A: Boxing Stance & Straights",
       "days": [
         "MON"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-jab-cross",
-          "restSec": 60
+          "id": "shadowboxing-jab-cross"
         },
         {
-          "id": "pad-jab-cross",
-          "restSec": 60
+          "id": "pad-jab-cross"
         },
         {
-          "id": "floor-press",
-          "sets": 3,
-          "restSec": 60
+          "id": "bench-press"
         },
         {
-          "id": "overhead-press",
-          "sets": 3,
-          "restSec": 60
+          "id": "overhead-press"
         },
         {
-          "id": "pike-push-up",
-          "restSec": 60
+          "id": "push-up"
         },
         {
-          "id": "wide-push-up",
-          "restSec": 60
+          "id": "lateral-raise"
         },
         {
-          "id": "overhead-triceps-extension",
-          "restSec": 60
+          "id": "overhead-triceps-extension"
         },
         {
-          "id": "lying-leg-raise",
-          "restSec": 60
+          "id": "wrist-curl"
         },
         {
-          "id": "chin-tuck",
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "tongue-posture-hold",
-          "restSec": 60
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Boxing, Back & Grip",
+      "name": "Pull A: Jab-Cross & Slips",
       "days": [
         "TUE"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-jab-cross",
-          "restSec": 60
+          "id": "shadowboxing-slips"
         },
         {
-          "id": "pad-jab-cross",
-          "restSec": 60
+          "id": "pad-jab-cross"
         },
         {
-          "id": "bent-over-row",
-          "sets": 3,
-          "restSec": 60
+          "id": "single-arm-row"
         },
         {
-          "id": "single-arm-row",
-          "restSec": 60
+          "id": "romanian-deadlift"
         },
         {
-          "id": "reverse-fly",
-          "restSec": 60
+          "id": "reverse-fly"
         },
         {
-          "id": "hammer-curl",
-          "restSec": 60
+          "id": "biceps-curl"
         },
         {
-          "id": "farmers-walk",
-          "restSec": 60
+          "id": "hammer-curl"
         },
         {
-          "id": "hollow-hold",
-          "restSec": 60
+          "id": "farmers-walk"
         },
         {
-          "id": "neck-press-front",
-          "sets": 2,
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "neck-press-back",
-          "sets": 2,
-          "restSec": 60
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Boxing, Legs & Core",
+      "name": "Boxing Hooks & Conditioning",
       "days": [
         "WED"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-slips",
-          "restSec": 60
+          "id": "shadowboxing-hooks",
+          "sets": 3
         },
         {
-          "id": "pad-jab-cross",
-          "restSec": 60
+          "id": "pad-hooks",
+          "sets": 3
         },
         {
-          "id": "goblet-squat",
-          "sets": 3,
-          "restSec": 60
+          "id": "burpee"
         },
         {
-          "id": "reverse-lunge",
-          "restSec": 60
+          "id": "mountain-climber"
         },
         {
-          "id": "romanian-deadlift",
-          "restSec": 60
+          "id": "plank"
         },
         {
-          "id": "calf-raise",
-          "sets": 3,
-          "restSec": 60
+          "id": "side-plank"
         },
         {
-          "id": "woodchop",
-          "restSec": 60
+          "id": "push-up"
         },
         {
-          "id": "plank",
-          "restSec": 60
+          "id": "dumbbell-pinch-hold"
         },
         {
-          "id": "chin-tuck",
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "tongue-posture-hold",
-          "restSec": 60
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Boxing, Shoulders & Neck",
+      "name": "Push B: 1-2-3 Combo",
       "days": [
         "THU"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-hooks",
-          "restSec": 60
+          "id": "shadowboxing-combo"
         },
         {
-          "id": "pad-hooks",
-          "restSec": 60
+          "id": "pad-combo"
         },
         {
-          "id": "arnold-press",
-          "restSec": 60
+          "id": "bench-press"
         },
         {
-          "id": "lateral-raise",
-          "sets": 3,
-          "restSec": 60
+          "id": "arnold-press"
         },
         {
-          "id": "diamond-push-up",
-          "restSec": 60
+          "id": "bench-fly"
         },
         {
-          "id": "shrugs",
-          "sets": 3,
-          "restSec": 60
+          "id": "pike-push-up"
         },
         {
-          "id": "wide-upright-row",
-          "restSec": 60
+          "id": "bench-dips"
         },
         {
-          "id": "neck-press-front",
-          "sets": 2,
-          "restSec": 60
+          "id": "reverse-wrist-curl"
         },
         {
-          "id": "neck-press-back",
-          "sets": 2,
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "neck-press-sides",
-          "sets": 2,
-          "restSec": 60
+          "id": "neck-press-back"
         },
         {
-          "id": "chin-tuck",
-          "restSec": 60
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Boxing, Arms & Grip",
+      "name": "Pull B: Uppercuts",
       "days": [
         "FRI"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-combo",
-          "restSec": 60
+          "id": "shadowboxing-uppercuts"
         },
         {
-          "id": "pad-combo",
-          "restSec": 60
+          "id": "pad-uppercuts"
         },
         {
-          "id": "biceps-curl",
-          "sets": 3,
-          "restSec": 60
+          "id": "dumbbell-pullover"
         },
         {
-          "id": "zottman-curl",
-          "restSec": 60
+          "id": "single-arm-row"
         },
         {
-          "id": "feet-elevated-push-up",
-          "restSec": 60
+          "id": "reverse-fly"
         },
         {
-          "id": "dumbbell-kickback",
-          "reps": "12",
-          "restSec": 60
+          "id": "ytw-raise"
         },
         {
-          "id": "behind-back-wrist-curl",
-          "restSec": 60
+          "id": "biceps-curl"
         },
         {
-          "id": "reverse-wrist-curl",
-          "restSec": 60
+          "id": "farmers-walk"
         },
         {
-          "id": "hollow-hold",
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "tongue-posture-hold",
-          "restSec": 60
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Boxing & Full Body",
+      "name": "Legs: Combos & Slips",
       "days": [
         "SAT"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-slips",
-          "restSec": 60
+          "id": "shadowboxing-slips"
         },
         {
-          "id": "pad-combo",
-          "restSec": 60
+          "id": "pad-combo"
         },
         {
-          "id": "bulgarian-split-squat",
-          "restSec": 60
+          "id": "goblet-squat"
         },
         {
-          "id": "feet-elevated-push-up",
-          "restSec": 60
+          "id": "bulgarian-split-squat"
         },
         {
-          "id": "single-arm-row",
-          "restSec": 60
+          "id": "romanian-deadlift"
         },
         {
-          "id": "glute-bridge",
-          "restSec": 60
+          "id": "hip-thrust"
         },
         {
-          "id": "suitcase-carry",
-          "restSec": 60
+          "id": "single-leg-calf-raise"
         },
         {
-          "id": "dead-bug",
-          "restSec": 60
+          "id": "dumbbell-pinch-hold"
         },
         {
-          "id": "neck-press-sides",
-          "sets": 2,
-          "restSec": 60
+          "id": "neck-press-front"
         },
         {
-          "id": "chin-tuck",
-          "restSec": 60
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     },
     {
-      "name": "Recovery & Technique",
+      "name": "Lighter Day: Free Combos",
       "days": [
         "SUN"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-jab-cross",
-          "sets": 3,
-          "restSec": 60
+          "id": "shadowboxing-combo",
+          "sets": 3
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "restSec": 60
+          "id": "pad-combo",
+          "sets": 3
         },
         {
-          "id": "bird-dog",
-          "restSec": 60
+          "id": "push-up"
         },
         {
-          "id": "ring-overhead-squeeze",
-          "sets": 2,
-          "restSec": 60
+          "id": "single-arm-row"
         },
         {
-          "id": "standing-hip-circles",
-          "restSec": 60
+          "id": "overhead-press"
         },
         {
-          "id": "arm-circles",
-          "restSec": 60
+          "id": "ytw-raise"
         },
         {
-          "id": "chin-tuck",
-          "restSec": 60
+          "id": "hammer-curl"
         },
         {
-          "id": "tongue-posture-hold",
-          "restSec": 60
+          "id": "farmers-walk"
+        },
+        {
+          "id": "neck-press-front"
+        },
+        {
+          "id": "neck-press-back"
+        },
+        {
+          "id": "neck-press-sides"
+        },
+        {
+          "id": "chin-tuck"
+        },
+        {
+          "id": "tongue-posture-hold"
         }
       ]
     }

@@ -28,12 +28,12 @@ private fun armIk(sh: Offset, w: Offset, from: Float, elbow: (Offset) -> Float):
 }
 
 /** Arm [side] ("R"/"L") reaching so the middle of its hand bone is at [grip] with the hand pointing [hand]. */
-private fun Pose.armTo(side: String, grip: Offset, hand: Float, view: View, from: Float = -180f, elbow: (Offset) -> Float): Pose {
+internal fun Pose.armTo(side: String, grip: Offset, hand: Float, view: View, from: Float = -180f, elbow: (Offset) -> Float): Pose {
     val (u, f) = armIk(solve(this, view).getValue(Joint.valueOf("SHOULDER_$side")), grip - dir(hand) * 0.15f, from, elbow)
     return this + mapOf(Bone.valueOf("UPPER_ARM_$side") to u, Bone.valueOf("FOREARM_$side") to f, Bone.valueOf("HAND_$side") to hand)
 }
 /** SIDE view: both arms share one shoulder spot, so both reach the same point. */
-private fun Pose.armsTo(grip: Offset, hand: Float, from: Float = -180f, elbow: (Offset) -> Float) = armTo("R", grip, hand, View.SIDE, from, elbow).armTo("L", grip, hand, View.SIDE, from, elbow)
+internal fun Pose.armsTo(grip: Offset, hand: Float, from: Float = -180f, elbow: (Offset) -> Float) = armTo("R", grip, hand, View.SIDE, from, elbow).armTo("L", grip, hand, View.SIDE, from, elbow)
 
 // --- Leaning bodies (push-ups, plank, wall push-up): one straight line pivoting on a fixed toe ----------------------------
 
@@ -259,10 +259,107 @@ private val ringCrunch = run {
     )
 }
 
+// --- Plan v11 additions: push-up, wrist curl, side plank, mountain climber, burpee, bench dips --------------------------------
+
+private val standardPushUp = pushUp(floorToe, 2.75f, PushChest + FrontDelts + ArmBack.take(1))
+
+/** Palm up: same forearm-on-the-thigh set-up as the reverse curl, but the hand curls up on the palm side (a deeper hang, a higher finish). */
+private val wristCurl = run {
+    val arm = pose(UPPER_ARM_R to -6f, FOREARM_R to -90f, HAND_R to -90f)
+    val wrist = solve(arm, View.HAND_CLOSEUP).getValue(Joint.WRIST_R)
+    handSwing(arm, -40f, -150f, listOf(Box(wrist.x + 0.45f, wrist.y + 0.2f, 4f, 3f)))
+        .let { ExerciseAnimation(it.view, it.keys, dumbbells = it.dumbbells, glow = glow2(FOREARM_R, 0.5f, -0.12f, 0.55f) + HandGlow, props = it.props) }
+}
+
+/** Front view, resting on the right forearm (elbow under the shoulder), body one straight diagonal, left arm to the ceiling. */
+private val sidePlank = run {
+    fun at(a: Float) = planted(
+        Standing + mapOf(
+            SPINE to 180f + a, HEAD to 180f + a, THIGH_R to a, THIGH_L to a, SHIN_R to a, SHIN_L to a, FOOT_R to a + 12f, FOOT_L to a + 12f,
+            UPPER_ARM_R to 0f, FOREARM_R to 0f, HAND_R to 0f, Fore(FOREARM_R) to 0.8f, Fore(HAND_R) to 0.8f,
+            UPPER_ARM_L to 180f, FOREARM_L to 180f, HAND_L to 180f,
+        ),
+        View.FRONT,
+    )
+    var lo = 30f; var hi = 85f
+    repeat(30) {
+        val m = (lo + hi) / 2; val j = solve(at(m), View.FRONT)
+        if (j.getValue(Joint.ELBOW_R).y > 3.45f) hi = m else lo = m
+    }
+    val p = at((lo + hi) / 2) + (Root.X to 1.1f)
+    ExerciseAnimation(View.FRONT, listOf(Key(0f, p, effort = 0.8f), Key(4f, p, effort = 0.8f)), glow = ObliqueL + glow2(THIGH_R, 0.15f, 0.3f, 0.6f), zoom = 0.8f, lift = -0.3f)
+}
+
+/** High plank on straight arms; each knee drives toward the chest in turn. */
+private val mountainClimber = run {
+    fun at(r: Float, l: Float) = planted(
+        sidePose(
+            SPINE to 115f, HEAD to 110f, UPPER_ARM_R to 0f, FOREARM_R to 0f, HAND_R to 90f,
+            THIGH_R to -65f, SHIN_R to -65f, FOOT_R to 10f,
+        ) + mapOf(
+            THIGH_R to lerp(-65f, 75f, r), SHIN_R to lerp(-65f, -5f, r), FOOT_R to lerp(10f, 40f, r),
+            THIGH_L to lerp(-65f, 75f, l), SHIN_L to lerp(-65f, -5f, l), FOOT_L to lerp(10f, 40f, l),
+        ),
+    ) + (Root.X to -1.2f)
+    val base = at(0f, 0f); val a = at(1f, 0f); val b = at(0f, 1f)
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(
+            Key(0f, base, effort = 0.7f), Key(0.35f, a, effort = 0.9f), Key(0.7f, b, effort = 0.9f), Key(1.05f, a, effort = 0.9f),
+            Key(1.4f, b, effort = 0.9f), Key(1.75f, base, effort = 0.7f),
+        ),
+        glow = Belly + FrontDelts + glow2(THIGH_R, 0.3f, 0.2f, 0.5f), zoom = 0.78f, lift = 0.35f,
+    )
+}
+
+/** Stand, squat and put the hands down, jump the feet back to a plank, jump them in, then jump up with the arms overhead. */
+private val burpee = run {
+    val gy = 3.5f
+    val stand = planted(SideStanding)
+    fun squatBase(s: Float) = planted(sidePose(SPINE to s, HEAD to s - 5f, THIGH_R to 118f, SHIN_R to -28f, FOOT_R to 82f))
+    val sq0 = squatBase(125f)
+    val grip = Offset(shoulderOf(sq0).x + 0.35f, gy)
+    val squat = sq0.armsTo(grip, 90f) { it.x }
+    val plank0 = planted(
+        sidePose(SPINE to 115f, HEAD to 110f, UPPER_ARM_R to 0f, FOREARM_R to 0f, HAND_R to 90f, THIGH_R to -65f, SHIN_R to -65f, FOOT_R to 10f),
+    )
+    val hand = solve(plank0, View.SIDE).getValue(Joint.HAND_R)
+    val plank = plank0 + (Root.X to grip.x - hand.x + 0.15f)
+    val air = planted(sidePose(UPPER_ARM_R to 175f, FOREARM_R to 178f, HAND_R to 178f, THIGH_R to 6f, SHIN_R to -12f, FOOT_R to 40f)) + (Root.Y to -0.9f)
+    val land = planted(sidePose(SPINE to 170f, HEAD to 172f, THIGH_R to 40f, SHIN_R to -18f, FOOT_R to 82f, UPPER_ARM_R to 60f, FOREARM_R to 70f, HAND_R to 70f))
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(
+            Key(0f, stand), Key(0.3f, stand),
+            Key(1.0f, squat, EaseInOut, effort = 0.5f), Key(1.6f, plank, EaseOut, effort = 0.8f), Key(2.2f, plank, effort = 0.8f),
+            Key(2.8f, squat, EaseOut, effort = 0.8f), Key(3.3f, air, EaseOut, effort = 1f), Key(3.5f, air, effort = 1f),
+            Key(4.0f, land, EaseIn, effort = 0.6f), Key(4.6f, stand, EaseInOut), Key(5.0f, stand),
+        ),
+        glow = Quads + Glutes + PushChest + FrontDelts, zoom = 0.78f, lift = 0.3f,
+    )
+}
+
+/** Hands on the edge of a knee-high box behind the hips, legs straight out front, heels on the floor; the elbows bend back as the body sinks. */
+private val benchDips = run {
+    val boxTop = 3.65f - 1.6f; val boxEdge = -0.6f
+    val grip = Offset(boxEdge - 0.1f, boxTop - 0.15f)
+    fun at(t: Float): Pose {
+        val leg = lerp(58f, 76f, t)
+        val b = planted(sidePose(SPINE to 176f, HEAD to 178f, THIGH_R to leg, SHIN_R to leg, FOOT_R to 82f))
+        return b.armsTo(grip, 90f) { it.x }
+    }
+    ExerciseAnimation(
+        View.SIDE, repKeys(::at), glow = ArmBack + PushChest.take(1).map { Glow(it.bone, it.along, it.across, 0.5f) },
+        props = listOf(Box(boxEdge - 2.4f, boxTop, 2.4f, 3.65f - boxTop)), zoom = 0.8f, lift = 0.3f,
+    )
+}
+
 internal val FloorAnimations: Map<String, ExerciseAnimation> = mapOf(
     "plank" to plank, "wide-push-up" to widePushUp, "diamond-push-up" to diamondPushUp, "feet-elevated-push-up" to feetElevatedPushUp,
     "fingertip-wall-push-up" to fingertipWallPushUp, "behind-back-wrist-curl" to behindBackWristCurl, "reverse-wrist-curl" to reverseWristCurl,
     "finger-curl" to fingerCurl, "dumbbell-pinch-hold" to pinchHold, "neck-press-front" to neckFront, "neck-press-back" to neckBack,
     "neck-press-sides" to neckSides, "ring-chest-squeeze" to ringChestSqueeze, "ring-crunch" to ringCrunch,
     "ring-overhead-squeeze" to ringOverheadSqueeze, "pike-push-up" to pikePushUp, "hollow-hold" to hollowHold,
+    "push-up" to standardPushUp, "wrist-curl" to wristCurl, "side-plank" to sidePlank, "mountain-climber" to mountainClimber,
+    "burpee" to burpee, "bench-dips" to benchDips,
 )

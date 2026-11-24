@@ -44,6 +44,29 @@ private val padJabCross = rounds(listOf(jab, cross), pad = true)
 private val combo = rounds(listOf(jab, cross, hook), pad = false)
 private val padCombo = rounds(listOf(jab, cross, hook), pad = true)
 
+// Uppercuts, profile: the shoulder and knees dip, the fist drops to belt height, then the whole body drives up and the fist
+// rises in front of the chin (elbow low, forearm pointing up and forward). Lead (far) arm first, then the rear (near) arm.
+private val dipLead = stance(177f, guard + mapOf(UPPER_ARM_L to 15f, FOREARM_L to 100f, HAND_L to 100f))
+private val upperLead = stance(171f, guard + mapOf(UPPER_ARM_L to 38f, FOREARM_L to 168f, HAND_L to 168f))
+private val dipRear = stance(178f, guard + mapOf(UPPER_ARM_R to 12f, FOREARM_R to 100f, HAND_R to 100f))
+private val upperRear = stance(168f, guard + mapOf(UPPER_ARM_R to 38f, FOREARM_R to 168f, HAND_R to 168f))
+
+private fun uppercutRounds(pad: Boolean): ExerciseAnimation {
+    val keys = mutableListOf(Key(0f, ready), Key(0.4f, ready))
+    var t = 0.4f
+    for ((dip, up) in listOf(dipLead to upperLead, dipRear to upperRear)) {
+        keys += Key(t + 0.3f, dip, EaseIn, effort = 0.3f); keys += Key(t + 0.5f, up, EaseOut, effort = 1f)
+        keys += Key(t + 0.65f, up, effort = 1f); keys += Key(t + 1.1f, ready, EaseIn)
+        t += 1.3f; keys += Key(t, ready)
+    }
+    val fist = solve(upperLead, View.SIDE).getValue(Joint.HAND_L)
+    return ExerciseAnimation(
+        View.SIDE, keys, glow = Punchers, props = if (pad) listOf(WallPad(fist.x + 0.3f, fist.y)) else emptyList(), zoom = 0.9f,
+    )
+}
+private val shadowUppercuts = uppercutRounds(pad = false)
+private val padUppercuts = uppercutRounds(pad = true)
+
 // --- Hooks and slips, front view ----------------------------------------------------------------------------------------------
 
 private val frontGuard = pose(UPPER_ARM_R to -20f, FOREARM_R to 170f, HAND_R to 170f)
@@ -97,5 +120,6 @@ private val tonguePosture = run {
 internal val BoxingAnimations: Map<String, ExerciseAnimation> = mapOf(
     "shadowboxing-jab-cross" to jabCross, "pad-jab-cross" to padJabCross, "shadowboxing-slips" to slips,
     "shadowboxing-hooks" to shadowHooks, "pad-hooks" to padHooks, "shadowboxing-combo" to combo, "pad-combo" to padCombo,
+    "shadowboxing-uppercuts" to shadowUppercuts, "pad-uppercuts" to padUppercuts,
     "chin-tuck" to chinTuck, "tongue-posture-hold" to tonguePosture,
 )
