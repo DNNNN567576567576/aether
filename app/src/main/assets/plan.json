@@ -1,69 +1,6 @@
 {
-  "version": 11,
+  "version": 12,
   "exercises": [
-    {
-      "id": "shadowboxing-jab-cross",
-      "name": "Shadowboxing – Jab & Cross",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "pad-jab-cross",
-      "name": "Wall Pad – Jab & Cross",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "shadowboxing-slips",
-      "name": "Shadowboxing – Footwork & Slips",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "shadowboxing-hooks",
-      "name": "Shadowboxing – Hooks",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "pad-hooks",
-      "name": "Wall Pad – Hooks",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "shadowboxing-combo",
-      "name": "Shadowboxing – Jab-Cross-Hook",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "pad-combo",
-      "name": "Wall Pad – Jab-Cross-Hook",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "shadowboxing-uppercuts",
-      "name": "Shadowboxing – Uppercuts",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
-    {
-      "id": "pad-uppercuts",
-      "name": "Wall Pad – Uppercuts",
-      "sets": 2,
-      "reps": "2 min",
-      "restSec": 60
-    },
     {
       "id": "bench-press",
       "name": "Dumbbell Bench Press (cabinet)",
@@ -294,21 +231,36 @@
       "sets": 3,
       "reps": "30 s",
       "restSec": 60
+    },
+    {
+      "id": "close-grip-push-up",
+      "name": "Close-grip Push-up",
+      "sets": 3,
+      "reps": "12",
+      "restSec": 60
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Reverse Lunge",
+      "sets": 3,
+      "reps": "12/leg",
+      "restSec": 60
+    },
+    {
+      "id": "bird-dog",
+      "name": "Bird-dog",
+      "sets": 3,
+      "reps": "10/side",
+      "restSec": 60
     }
   ],
   "routines": [
     {
-      "name": "Push A: Boxing Stance & Straights",
+      "name": "Push A",
       "days": [
         "MON"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-jab-cross"
-        },
-        {
-          "id": "pad-jab-cross"
-        },
         {
           "id": "bench-press"
         },
@@ -316,10 +268,13 @@
           "id": "overhead-press"
         },
         {
-          "id": "push-up"
+          "id": "bench-fly"
         },
         {
           "id": "lateral-raise"
+        },
+        {
+          "id": "push-up"
         },
         {
           "id": "overhead-triceps-extension"
@@ -345,22 +300,19 @@
       ]
     },
     {
-      "name": "Pull A: Jab-Cross & Slips",
+      "name": "Pull A",
       "days": [
         "TUE"
       ],
       "exercises": [
         {
-          "id": "shadowboxing-slips"
-        },
-        {
-          "id": "pad-jab-cross"
-        },
-        {
           "id": "single-arm-row"
         },
         {
           "id": "romanian-deadlift"
+        },
+        {
+          "id": "dumbbell-pullover"
         },
         {
           "id": "reverse-fly"
@@ -392,19 +344,11 @@
       ]
     },
     {
-      "name": "Boxing Hooks & Conditioning",
+      "name": "Conditioning & Core",
       "days": [
         "WED"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-hooks",
-          "sets": 3
-        },
-        {
-          "id": "pad-hooks",
-          "sets": 3
-        },
         {
           "id": "burpee"
         },
@@ -418,7 +362,10 @@
           "id": "side-plank"
         },
         {
-          "id": "push-up"
+          "id": "ytw-raise"
+        },
+        {
+          "id": "bird-dog"
         },
         {
           "id": "dumbbell-pinch-hold"
@@ -441,17 +388,11 @@
       ]
     },
     {
-      "name": "Push B: 1-2-3 Combo",
+      "name": "Push B",
       "days": [
         "THU"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-combo"
-        },
-        {
-          "id": "pad-combo"
-        },
         {
           "id": "bench-press"
         },
@@ -459,13 +400,16 @@
           "id": "arnold-press"
         },
         {
-          "id": "bench-fly"
-        },
-        {
           "id": "pike-push-up"
         },
         {
+          "id": "lateral-raise"
+        },
+        {
           "id": "bench-dips"
+        },
+        {
+          "id": "close-grip-push-up"
         },
         {
           "id": "reverse-wrist-curl"
@@ -488,17 +432,11 @@
       ]
     },
     {
-      "name": "Pull B: Uppercuts",
+      "name": "Pull B",
       "days": [
         "FRI"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-uppercuts"
-        },
-        {
-          "id": "pad-uppercuts"
-        },
         {
           "id": "dumbbell-pullover"
         },
@@ -513,6 +451,9 @@
         },
         {
           "id": "biceps-curl"
+        },
+        {
+          "id": "hammer-curl"
         },
         {
           "id": "farmers-walk"
@@ -535,17 +476,11 @@
       ]
     },
     {
-      "name": "Legs: Combos & Slips",
+      "name": "Legs",
       "days": [
         "SAT"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-slips"
-        },
-        {
-          "id": "pad-combo"
-        },
         {
           "id": "goblet-squat"
         },
@@ -557,6 +492,9 @@
         },
         {
           "id": "hip-thrust"
+        },
+        {
+          "id": "reverse-lunge"
         },
         {
           "id": "single-leg-calf-raise"
@@ -582,19 +520,11 @@
       ]
     },
     {
-      "name": "Lighter Day: Free Combos",
+      "name": "Lighter Full Body (lighter weights)",
       "days": [
         "SUN"
       ],
       "exercises": [
-        {
-          "id": "shadowboxing-combo",
-          "sets": 3
-        },
-        {
-          "id": "pad-combo",
-          "sets": 3
-        },
         {
           "id": "push-up"
         },
@@ -609,6 +539,9 @@
         },
         {
           "id": "hammer-curl"
+        },
+        {
+          "id": "plank"
         },
         {
           "id": "farmers-walk"

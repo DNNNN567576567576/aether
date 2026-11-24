@@ -355,7 +355,7 @@ private val benchDips = run {
 }
 
 internal val FloorAnimations: Map<String, ExerciseAnimation> = mapOf(
-    "plank" to plank, "wide-push-up" to widePushUp, "diamond-push-up" to diamondPushUp, "feet-elevated-push-up" to feetElevatedPushUp,
+    "plank" to plank, "close-grip-push-up" to diamondPushUp, "wide-push-up" to widePushUp, "diamond-push-up" to diamondPushUp, "feet-elevated-push-up" to feetElevatedPushUp,
     "fingertip-wall-push-up" to fingertipWallPushUp, "behind-back-wrist-curl" to behindBackWristCurl, "reverse-wrist-curl" to reverseWristCurl,
     "finger-curl" to fingerCurl, "dumbbell-pinch-hold" to pinchHold, "neck-press-front" to neckFront, "neck-press-back" to neckBack,
     "neck-press-sides" to neckSides, "ring-chest-squeeze" to ringChestSqueeze, "ring-crunch" to ringCrunch,
