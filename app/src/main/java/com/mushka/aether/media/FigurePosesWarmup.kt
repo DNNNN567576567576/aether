@@ -45,35 +45,31 @@ private val warmTorsoTwist = run {
     // Arms straight out in a T, hips and legs square. The upper body turns: the arm coming toward the camera shortens
     // (Fore), the other stays long, swinging back; the shoulder line narrows and the chest and head follow a little.
     fun p(s: Float): Pose {
-        val a = kotlin.math.abs(s); val near = 0.6f * a; val farK = 0.08f * a // s > 0: the figure's right arm comes forward
+        val a = kotlin.math.abs(s); val near = 0.88f * a; val farK = 0f // s > 0: the figure's right arm comes forward
         val (r, l) = if (s >= 0f) near to farK else farK to near
         return pose(UPPER_ARM_R to -90f, FOREARM_R to -90f, HAND_R to -90f) + mapOf(
             Fore(UPPER_ARM_R) to r, Fore(FOREARM_R) to r, Fore(HAND_R) to r,
             Fore(UPPER_ARM_L) to l, Fore(FOREARM_L) to l, Fore(HAND_L) to l,
-            Fore(CLAVICLE_R) to 0.2f * a + 0.15f * s, Fore(CLAVICLE_L) to 0.2f * a - 0.15f * s,
-            SPINE to 180f + 2f * s, HEAD to 180f + 3f * s,
+            Fore(CLAVICLE_R) to 0.5f * (if (s > 0f) a else 0.15f * a), Fore(CLAVICLE_L) to 0.5f * (if (s < 0f) a else 0.15f * a),
+            SPINE to 180f + 3f * s, HEAD to 180f + 5f * s,
         )
     }
     val c = p(0f); val r = p(1f); val l = p(-1f)
     ExerciseAnimation(
         View.FRONT,
-        listOf(Key(0f, c), Key(0.9f, r, EaseOut, effort = 0.6f), Key(1.8f, c, EaseIn, effort = 0.3f), Key(2.7f, l, EaseOut, effort = 0.6f), Key(3.6f, c, EaseIn)),
+        listOf(Key(0f, c), Key(0.8f, r, EaseInOut, effort = 0.6f), Key(1.6f, c, EaseInOut, effort = 0.3f), Key(2.4f, l, EaseInOut, effort = 0.6f), Key(3.2f, c, EaseInOut)),
         glow = listOf(Glow(SPINE, 0.7f, 0.45f, 0.6f), Glow(SPINE, 0.7f, -0.45f, 0.6f)), zoom = 0.85f,
     )
 }
 
 private val warmLegSwings = run {
-    // Far leg planted, far hand out in front for balance; the near leg swings forward and back like a pendulum, knee straight.
-    fun p(a: Float) = planted(
-        sidePose() + mapOf(
-            THIGH_R to a, SHIN_R to a * 0.9f, FOOT_R to 82f + a * 0.4f,
-        ) + mapOf(UPPER_ARM_R to -15f, FOREARM_R to -5f, HAND_R to -5f, UPPER_ARM_L to 60f, FOREARM_L to 66f, HAND_L to 66f),
-    )
-    val front = p(50f); val back = p(-30f)
+    // Side view: far leg planted and straight, arms relaxed; the near leg swings like a pendulum, knee straight, from about hip height in front to well behind.
+    fun p(a: Float) = planted(sidePose(SPINE to 180f - a * 0.06f, HEAD to 180f) + mapOf(THIGH_R to a, SHIN_R to a, FOOT_R to 82f + a * 0.3f))
+    val front = p(82f); val back = p(-32f)
     ExerciseAnimation(
         View.SIDE,
         listOf(Key(0f, front), Key(1.5f, back, EaseInOut, effort = 0.5f), Key(3f, front, EaseInOut, effort = 0.5f)),
-        glow = Quads + Hamstrings,
+        glow = Quads + Hamstrings, zoom = 0.9f,
     )
 }
 

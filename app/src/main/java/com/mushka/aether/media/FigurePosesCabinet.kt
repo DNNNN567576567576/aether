@@ -87,28 +87,29 @@ private val hipThrust = run {
     )
 }
 
-/** Bent over from the hips: arms hang, then rise into a Y (overhead, in line with the torso), a T (out to the sides, toward us) and a W (elbows back, forearms up). */
+/**
+ * FRONT view of a figure hinged toward the camera (as in reverse-fly): arms hang, then rise into a Y (up and out overhead), a T
+ * (straight out to the sides) and a W (elbows bent and pulled back and down, hands by the shoulders), each held briefly.
+ */
 private val ytwRaise = run {
-    fun hinge(a: Pose) = planted(sidePose(SPINE to 120f, HEAD to 155f, THIGH_R to 25f, SHIN_R to -12f) + a) + (Root.X to -1f)
-    val hang = hinge(same(UPPER_ARM_R to 0f, FOREARM_R to 4f, HAND_R to 4f))
-    val y = hinge(same(UPPER_ARM_R to 140f, FOREARM_R to 144f, HAND_R to 144f))
-    val t = hinge(
-        same(UPPER_ARM_R to 90f, FOREARM_R to 90f, HAND_R to 90f) +
-            mapOf(Fore(UPPER_ARM_R) to 0.92f, Fore(UPPER_ARM_L) to 0.92f, Fore(FOREARM_R) to 0.92f, Fore(FOREARM_L) to 0.92f, Fore(HAND_R) to 0.92f, Fore(HAND_L) to 0.92f),
+    val bent = mapOf(Fore(SPINE) to 0.42f, Fore(HEAD) to 1.5f, Fore(THIGH_R) to 0.14f, Fore(THIGH_L) to 0.14f)
+    fun p(ua: Float, fa: Float, fore: Float = 0f) = planted(
+        pose(UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to fa) + bent +
+            mapOf(Fore(UPPER_ARM_R) to fore, Fore(UPPER_ARM_L) to fore, Fore(FOREARM_R) to fore, Fore(FOREARM_L) to fore), View.FRONT,
     )
-    val w = hinge(
-        same(UPPER_ARM_R to 60f, FOREARM_R to 150f, HAND_R to 150f) +
-            mapOf(Fore(UPPER_ARM_R) to 0.7f, Fore(UPPER_ARM_L) to 0.7f, Fore(FOREARM_R) to 0.15f, Fore(FOREARM_L) to 0.15f),
-    )
+    val hang = p(-4f, -2f)
+    val y = p(-152f, -158f, 0.2f)
+    val t = p(-90f, -90f)
+    val w = p(-35f, -150f)
     ExerciseAnimation(
-        View.SIDE,
+        View.FRONT,
         listOf(
             Key(0f, hang), Key(0.3f, hang),
-            Key(1.2f, y, EaseOut, effort = 1f), Key(1.8f, y, effort = 1f), Key(2.6f, hang, EaseInOut, effort = 0.2f), Key(2.9f, hang),
-            Key(3.8f, t, EaseOut, effort = 1f), Key(4.4f, t, effort = 1f), Key(5.2f, hang, EaseInOut, effort = 0.2f), Key(5.5f, hang),
-            Key(6.4f, w, EaseOut, effort = 1f), Key(7.0f, w, effort = 1f), Key(7.8f, hang, EaseInOut), Key(8.1f, hang),
+            Key(1.2f, y, EaseOut, effort = 1f), Key(1.9f, y, effort = 1f), Key(2.7f, hang, EaseInOut, effort = 0.2f), Key(3.0f, hang),
+            Key(3.9f, t, EaseOut, effort = 1f), Key(4.6f, t, effort = 1f), Key(5.4f, hang, EaseInOut, effort = 0.2f), Key(5.7f, hang),
+            Key(6.6f, w, EaseOut, effort = 1f), Key(7.3f, w, effort = 1f), Key(8.1f, hang, EaseInOut), Key(8.4f, hang),
         ),
-        glow = glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f) + Glow(SPINE, 1.5f, -0.3f, 0.8f) + UpperTraps, zoom = 0.9f,
+        glow = glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f) + Glow(SPINE, 2.1f, 0f, 0.75f) + UpperTraps, zoom = 0.85f, lift = -0.3f,
     )
 }
 

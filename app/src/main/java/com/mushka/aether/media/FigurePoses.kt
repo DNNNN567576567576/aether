@@ -1,6 +1,8 @@
 package com.mushka.aether.media
 
 import com.mushka.aether.media.Bone.*
+import kotlin.math.cos
+import kotlin.math.sin
 
 /*
  * Exercise demos as data. To add one: write its keys (and dumbbells/trail) below and register it by exercise id.
@@ -283,19 +285,36 @@ private fun hold(p: Pose, glow: List<Glow>, bells: List<Dumbbell>) = ExerciseAni
     View.FRONT, listOf(Key(0f, p, effort = 0.8f), Key(4f, p, effort = 0.8f)), dumbbells = bells, glow = glow, // equal keys: breathing only
 )
 private val farmersHold = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f, CLAVICLE_R to -86f), Forearms + UpperTraps, bells(-18f, 0.36f))
+private val farmersWalk = run {
+    // Side view, walking in place: legs swing in turn (planted() puts the lowest foot on the floor, which makes the bob),
+    // arms hang straight with a tiny counter-swing, the bells hang with the handle in the plane we see.
+    fun leg(s: String, th: Float, sh: Float, ft: Float) = mapOf(Bone.valueOf("THIGH_$s") to th, Bone.valueOf("SHIN_$s") to sh, Bone.valueOf("FOOT_$s") to ft)
+    fun arms(sw: Float) = mapOf(UPPER_ARM_R to -sw, FOREARM_R to -sw, HAND_R to -sw, UPPER_ARM_L to sw, FOREARM_L to sw, HAND_L to sw)
+    fun contact(front: String, back: String, sw: Float) = planted(sidePose(SPINE to 180f, HEAD to 180f) + leg(front, 24f, 20f, 95f) + leg(back, -22f, -30f, 30f) + arms(sw))
+    fun pass(swing: String, stance: String) = planted(sidePose(SPINE to 180f, HEAD to 180f) + leg(stance, 0f, 0f, 82f) + leg(swing, 22f, -35f, 60f) + arms(0f))
+    val a = contact("R", "L", 7f); val b = pass("L", "R"); val c = contact("L", "R", -7f); val d = pass("R", "L")
+    val lin = { x: Float -> 0.6f * x + 0.4f * EaseInOut(x) } // near-linear (a steady stride) but flat enough at the loop seam
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(Key(0f, a, lin, effort = 0.8f), Key(0.4f, b, lin, effort = 0.8f), Key(0.8f, c, lin, effort = 0.8f), Key(1.2f, d, lin, effort = 0.8f), Key(1.6f, a, lin, effort = 0.8f)),
+        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true), Dumbbell(HAND_L, 90f, 0.6f, relative = true)), glow = Forearms + UpperTraps,
+    )
+}
 private val suitcaseCarry = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f), Forearms.take(1) + ObliqueL, listOf(Dumbbell(HAND_R, -18f, 0.36f)))
 
 private val armCircles = run {
-    // Arms out at shoulder height; each hand traces a small circle (front view: up/down swing plus a little reach in and out).
+    // Arms out at shoulder height; each hand traces a circle: up/down is the shoulder elevation, and the arm shortens (Fore)
+    // as it swings toward or away from the camera, so the forward and back parts of the circle show.
     fun at(i: Int): Pose {
-        val f = Math.toRadians((i % 8) * 45.0)
-        val ua = -90f + 10f * kotlin.math.sin(f).toFloat()
-        val fa = ua + 8f * kotlin.math.cos(f).toFloat()
-        return pose(UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to fa)
+        val f = Math.toRadians((i % 16) * 22.5)
+        val ua = -90f + 18f * sin(f).toFloat()
+        val k = 0.32f * cos(f).toFloat().let { it * it }
+        val fore = mapOf(Fore(UPPER_ARM_R) to k, Fore(UPPER_ARM_L) to k, Fore(FOREARM_R) to k, Fore(FOREARM_L) to k, Fore(HAND_R) to k, Fore(HAND_L) to k)
+        return pose(UPPER_ARM_R to ua, FOREARM_R to ua, HAND_R to ua) + fore
     }
     ExerciseAnimation(
-        View.FRONT, List(9) { Key(it * 0.3f, at(it), { x -> x }, effort = 0.6f) },
-        trail = both, glow = SideDelts,
+        View.FRONT, List(17) { Key(it * 0.25f, at(it), { x -> x }, effort = 0.6f) },
+        trail = both, glow = SideDelts, zoom = 0.85f,
     )
 }
 
@@ -311,7 +330,7 @@ val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "dumbbell-side-bend" to sideBend,
     "wide-upright-row" to wideUprightRow,
     "calf-raise" to calfRaise,
-    "farmers-walk" to farmersHold,
+    "farmers-walk" to farmersWalk,
     "suitcase-carry" to suitcaseCarry,
     "arm-circles" to armCircles,
 ) + UpperAnimations + LowerAnimations + FloorAnimations + BoxingAnimations + WarmupAnimations + CabinetAnimations

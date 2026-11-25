@@ -22,24 +22,27 @@ import com.mushka.aether.media.ExerciseAnimations
 import com.mushka.aether.media.FigureDemo
 import kotlinx.coroutines.delay
 
-private class WarmupMove(val id: String, val name: String, val cue: String)
+private class WarmupMove(val id: String, val name: String, val gear: String, val cue: String)
 
 private const val MOVE_MS = 30_000L
 
+private const val BW = "Bodyweight"
+private const val LIGHT = "Light dumbbells"
+
 private val WarmupMoves = listOf(
-    WarmupMove("march-in-place", "March in place", "Lift your knees gently and swing your arms. Breathe easily."),
-    WarmupMove("arm-circles", "Arm circles", "Small slow circles, growing bigger. Stay relaxed."),
-    WarmupMove("shoulder-rolls", "Shoulder rolls", "Roll back slowly and fully. Keep your neck loose."),
-    WarmupMove("torso-twist", "Torso twists", "Turn from the waist, hips facing forward. Easy range."),
-    WarmupMove("standing-hip-circles", "Hip circles", "Slow, controlled circles. Switch direction halfway."),
-    WarmupMove("leg-swings", "Leg swings", "Swing forward and back, controlled. Switch legs halfway."),
-    WarmupMove("bodyweight-squat", "Bodyweight squats", "Sit back and down, chest up. Slow and easy range."),
-    WarmupMove("bodyweight-reverse-lunge", "Reverse lunges", "Step back softly, alternate legs. Stay controlled."),
-    WarmupMove("cat-cow", "Cat-cow", "Arch and round your spine slowly. Breathe with the motion."),
-    WarmupMove("arm-swings", "Open-arm swings", "Swing arms wide open, then hug across. Loose and easy."),
+    WarmupMove("arm-circles", "Arm circles", BW, "Arms straight out. Small circles growing bigger, reverse halfway."),
+    WarmupMove("leg-swings", "Leg swings", BW, "Tall and braced. Swing forward and back, switch legs halfway."),
+    WarmupMove("bodyweight-squat", "Bodyweight squats", BW, "Full depth, chest up, knees track the toes. Steady tempo."),
+    WarmupMove("push-up", "Push-ups", BW, "Easy reps, body in one line. Stop well before it gets hard."),
+    WarmupMove("shrugs", "Shrugs", LIGHT, "Lift straight up, pause one second at the top, lower slowly."),
+    WarmupMove("wide-upright-row", "Wide upright rows", LIGHT, "Lead with the elbows to chest height. Smooth and controlled."),
+    WarmupMove("hammer-curl", "Hammer curls", LIGHT, "Elbows pinned, palms facing in. Wake up the arms and grip."),
+    WarmupMove("goblet-squat", "Goblet squats", LIGHT, "One bell at the chest. Sit deep, drive up through the heels."),
+    WarmupMove("romanian-deadlift", "Romanian deadlifts", LIGHT, "Hips back, flat back, bells close to the legs. Feel the hamstrings."),
+    WarmupMove("overhead-press", "Overhead press", LIGHT, "Brace the core, press to lockout. Last move, you're ready."),
 )
 
-/** Guided 5-minute warm-up before the workout (10 moves x 30 s). Not stored; killing the app mid-way resumes at the workout. */
+/** Guided 5-minute warm-up before the workout (10 moves x 30 s): mobility, bodyweight, then light dumbbells to wake the muscles. Not stored; killing the app mid-way resumes at the workout. */
 @Composable
 fun WarmupScreen(nav: NavHostController) {
     val haptics = LocalHapticFeedback.current
@@ -92,6 +95,8 @@ fun WarmupScreen(nav: NavHostController) {
                         ?: Spacer(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                 }
                 Spacer(Modifier.height(20.dp))
+                Text(move.gear.uppercase(), fontSize = 13.sp, letterSpacing = 2.sp, color = Palette.Accent)
+                Spacer(Modifier.height(6.dp))
                 Text(
                     move.name.uppercase(), style = MaterialTheme.typography.headlineMedium, fontSize = 28.sp, fontWeight = FontWeight.Bold,
                     letterSpacing = 2.sp, textAlign = TextAlign.Center, color = Palette.Text,

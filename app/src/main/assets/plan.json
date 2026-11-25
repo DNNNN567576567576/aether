@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "exercises": [
     {
       "id": "bench-press",
@@ -262,40 +262,64 @@
       ],
       "exercises": [
         {
-          "id": "bench-press"
+          "id": "bench-press",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "overhead-press"
+          "id": "overhead-press",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "bench-fly"
+          "id": "lateral-raise",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "lateral-raise"
+          "id": "overhead-triceps-extension",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "push-up"
+          "id": "wrist-curl",
+          "sets": 2,
+          "reps": "20",
+          "restSec": 60
         },
         {
-          "id": "overhead-triceps-extension"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "wrist-curl"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
@@ -306,40 +330,64 @@
       ],
       "exercises": [
         {
-          "id": "single-arm-row"
+          "id": "single-arm-row",
+          "sets": 3,
+          "reps": "12/side",
+          "restSec": 60
         },
         {
-          "id": "romanian-deadlift"
+          "id": "romanian-deadlift",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "dumbbell-pullover"
+          "id": "reverse-fly",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "reverse-fly"
+          "id": "biceps-curl",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "biceps-curl"
+          "id": "farmers-walk",
+          "sets": 2,
+          "reps": "60 s",
+          "restSec": 60
         },
         {
-          "id": "hammer-curl"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "farmers-walk"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
@@ -350,40 +398,64 @@
       ],
       "exercises": [
         {
-          "id": "burpee"
+          "id": "burpee",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 45
         },
         {
-          "id": "mountain-climber"
+          "id": "mountain-climber",
+          "sets": 3,
+          "reps": "30",
+          "restSec": 45
         },
         {
-          "id": "plank"
+          "id": "push-up",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 45
         },
         {
-          "id": "side-plank"
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 45
         },
         {
-          "id": "ytw-raise"
+          "id": "dumbbell-pinch-hold",
+          "sets": 2,
+          "reps": "30 s",
+          "restSec": 45
         },
         {
-          "id": "bird-dog"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "dumbbell-pinch-hold"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
@@ -394,40 +466,64 @@
       ],
       "exercises": [
         {
-          "id": "bench-press"
+          "id": "bench-press",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "arnold-press"
+          "id": "arnold-press",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "pike-push-up"
+          "id": "pike-push-up",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "lateral-raise"
+          "id": "bench-dips",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "bench-dips"
+          "id": "reverse-wrist-curl",
+          "sets": 2,
+          "reps": "20",
+          "restSec": 60
         },
         {
-          "id": "close-grip-push-up"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "reverse-wrist-curl"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
@@ -438,40 +534,64 @@
       ],
       "exercises": [
         {
-          "id": "dumbbell-pullover"
+          "id": "dumbbell-pullover",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "single-arm-row"
+          "id": "single-arm-row",
+          "sets": 3,
+          "reps": "12/side",
+          "restSec": 60
         },
         {
-          "id": "reverse-fly"
+          "id": "ytw-raise",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "ytw-raise"
+          "id": "hammer-curl",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
         },
         {
-          "id": "biceps-curl"
+          "id": "farmers-walk",
+          "sets": 2,
+          "reps": "60 s",
+          "restSec": 60
         },
         {
-          "id": "hammer-curl"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "farmers-walk"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
@@ -482,84 +602,132 @@
       ],
       "exercises": [
         {
-          "id": "goblet-squat"
+          "id": "goblet-squat",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "bulgarian-split-squat"
+          "id": "bulgarian-split-squat",
+          "sets": 3,
+          "reps": "10/leg",
+          "restSec": 60
         },
         {
-          "id": "romanian-deadlift"
+          "id": "romanian-deadlift",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "hip-thrust"
+          "id": "hip-thrust",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "reverse-lunge"
+          "id": "single-leg-calf-raise",
+          "sets": 2,
+          "reps": "15/leg",
+          "restSec": 60
         },
         {
-          "id": "single-leg-calf-raise"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "dumbbell-pinch-hold"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     },
     {
-      "name": "Light Full Body",
+      "name": "Full Body",
       "days": [
         "SUN"
       ],
       "exercises": [
         {
-          "id": "push-up"
+          "id": "push-up",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "single-arm-row"
+          "id": "single-arm-row",
+          "sets": 3,
+          "reps": "12/side",
+          "restSec": 60
         },
         {
-          "id": "overhead-press"
+          "id": "goblet-squat",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
         },
         {
-          "id": "ytw-raise"
+          "id": "overhead-press",
+          "sets": 3,
+          "reps": "10",
+          "restSec": 60
         },
         {
-          "id": "hammer-curl"
+          "id": "plank",
+          "sets": 2,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
-          "id": "plank"
+          "id": "neck-press-front",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "farmers-walk"
+          "id": "neck-press-back",
+          "sets": 1,
+          "reps": "20 s",
+          "restSec": 15
         },
         {
-          "id": "neck-press-front"
+          "id": "neck-press-sides",
+          "sets": 1,
+          "reps": "20 s/side",
+          "restSec": 15
         },
         {
-          "id": "neck-press-back"
+          "id": "chin-tuck",
+          "sets": 1,
+          "reps": "15",
+          "restSec": 15
         },
         {
-          "id": "neck-press-sides"
-        },
-        {
-          "id": "chin-tuck"
-        },
-        {
-          "id": "tongue-posture-hold"
+          "id": "tongue-posture-hold",
+          "sets": 1,
+          "reps": "30 s",
+          "restSec": 15
         }
       ]
     }

@@ -149,9 +149,9 @@ private val singleLegRdl = side(loop(singleRdl(0f), singleRdl(0.5f), singleRdl(1
 
 private val singleLegCalfRaise = run {
     // The far foot hangs just off the floor (knee bent back); the near heel rises, planted() lifts the body.
-    val free = mapOf(THIGH_L to 0f, SHIN_L to -55f, FOOT_L to 25f)
+    val free = mapOf(THIGH_L to -8f, SHIN_L to -95f, FOOT_L to 30f)
     val down = planted(sidePose(FOOT_R to 82f) + free)
-    val up = planted(sidePose(FOOT_R to 18f) + free)
+    val up = planted(sidePose(FOOT_R to 0f) + free + mapOf(Fore(FOOT_R) to -0.7f))
     ExerciseAnimation(
         View.SIDE,
         listOf(Key(0f, down), Key(0.3f, down), Key(1.3f, up, EaseOut, effort = 1f), Key(2.1f, up, effort = 1f), Key(4.0f, down, EaseInOut), Key(4.3f, down)),

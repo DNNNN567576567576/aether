@@ -19,9 +19,9 @@ class PlanFileTest {
         plan.exercises.forEach { assertTrue(it.id, it.id in com.mushka.aether.media.ExerciseAnimations) }
     }
 
-    @Test fun restIsSixtySecondsEverywhere() {
+    @Test fun restIsOneOfKnownValues() {
         assertTrue(plan.exercises.all { it.restSec == 60 })
-        assertTrue(plan.routines.all { r -> r.items.all { (it.restSec ?: 60) == 60 } })
+        assertTrue(plan.routines.all { r -> r.items.all { (it.restSec ?: 60) in setOf(15, 45, 60) } })
     }
 
     @Test fun noMoreThanThreeSets() {

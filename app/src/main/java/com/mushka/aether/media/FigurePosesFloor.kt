@@ -325,17 +325,17 @@ private val burpee = run {
     )
     val hand = solve(plank0, View.SIDE).getValue(Joint.HAND_R)
     val plank = plank0 + (Root.X to grip.x - hand.x + 0.15f)
-    val air = planted(sidePose(UPPER_ARM_R to 175f, FOREARM_R to 178f, HAND_R to 178f, THIGH_R to 6f, SHIN_R to -12f, FOOT_R to 40f)) + (Root.Y to -0.9f)
+    val air = planted(sidePose(UPPER_ARM_R to 175f, FOREARM_R to 178f, HAND_R to 178f, THIGH_R to 6f, SHIN_R to -12f, FOOT_R to 40f)) + (Root.Y to -0.6f)
     val land = planted(sidePose(SPINE to 170f, HEAD to 172f, THIGH_R to 40f, SHIN_R to -18f, FOOT_R to 82f, UPPER_ARM_R to 60f, FOREARM_R to 70f, HAND_R to 70f))
     ExerciseAnimation(
         View.SIDE,
         listOf(
-            Key(0f, stand), Key(0.3f, stand),
-            Key(1.0f, squat, EaseInOut, effort = 0.5f), Key(1.6f, plank, EaseOut, effort = 0.8f), Key(2.2f, plank, effort = 0.8f),
-            Key(2.8f, squat, EaseOut, effort = 0.8f), Key(3.3f, air, EaseOut, effort = 1f), Key(3.5f, air, effort = 1f),
-            Key(4.0f, land, EaseIn, effort = 0.6f), Key(4.6f, stand, EaseInOut), Key(5.0f, stand),
+            Key(0f, stand), Key(0.2f, stand),
+            Key(0.9f, squat, EaseInOut, effort = 0.5f), Key(1.1f, squat, effort = 0.5f), Key(1.6f, plank, EaseOut, effort = 0.8f), Key(2.3f, plank, effort = 0.8f),
+            Key(2.8f, squat, EaseOut, effort = 0.8f), Key(3.1f, squat, effort = 0.8f), Key(3.7f, air, EaseOut, effort = 1f), Key(4.2f, air, effort = 1f),
+            Key(4.55f, land, EaseIn, effort = 0.6f), Key(4.85f, stand, EaseInOut), Key(5.0f, stand),
         ),
-        glow = Quads + Glutes + PushChest + FrontDelts, zoom = 0.78f, lift = 0.3f,
+        glow = Quads + Glutes + PushChest + FrontDelts, zoom = 0.7f, lift = 0.55f,
     )
 }
 
@@ -344,7 +344,7 @@ private val benchDips = run {
     val boxTop = 3.65f - 1.6f; val boxEdge = -0.6f
     val grip = Offset(boxEdge - 0.1f, boxTop - 0.15f)
     fun at(t: Float): Pose {
-        val leg = lerp(58f, 76f, t)
+        val leg = lerp(54f, 65f, t)
         val b = planted(sidePose(SPINE to 176f, HEAD to 178f, THIGH_R to leg, SHIN_R to leg, FOOT_R to 82f))
         return b.armsTo(grip, 90f) { it.x }
     }
