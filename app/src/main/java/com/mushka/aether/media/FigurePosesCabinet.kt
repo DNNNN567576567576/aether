@@ -45,7 +45,7 @@ private val benchPress = run {
             Key(1.2f, mid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f), Key(2.7f, top, effort = 1f),
             Key(4.0f, mid, EaseIn, effort = 0.4f), Key(5.4f, bottom, EaseOut),
         ),
-        dumbbells = acrossBells, trail = listOf(HAND_R), glow = ChestG + FrontDelts + Triceps, props = listOf(cabinetBox()), zoom = 0.85f, lift = -1.0f,
+        dumbbells = acrossBells, trail = listOf(HAND_R), glow = ChestG + FrontDelts + Triceps, props = listOf(cabinetBox()),
     )
 }
 
@@ -64,7 +64,7 @@ private val benchFly = run {
             Key(1.5f, mid, EaseIn, effort = 0.4f), Key(2.7f, bottom, EaseOut, effort = 0.5f), Key(3.0f, bottom, effort = 0.5f),
             Key(4.0f, mid, EaseIn, effort = 0.8f), Key(5.0f, top, EaseOut, effort = 1f), Key(5.6f, top, effort = 1f), Key(6.0f, top),
         ),
-        dumbbells = acrossBells, trail = listOf(HAND_R), glow = ChestG + FrontDelts, props = listOf(cabinetBox()), zoom = 0.85f, lift = -1.0f,
+        dumbbells = acrossBells, trail = listOf(HAND_R), glow = ChestG + FrontDelts, props = listOf(cabinetBox()),
     )
 }
 
@@ -83,7 +83,7 @@ private val hipThrust = run {
             Key(1.3f, mid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f), Key(3.0f, top, effort = 1f),
             Key(4.2f, mid, EaseIn, effort = 0.4f), Key(5.4f, low, EaseOut), Key(5.8f, low),
         ),
-        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f)), glow = Glutes + Hamstrings, props = listOf(cabinetBox()), zoom = 0.85f, lift = -1.0f,
+        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f)), glow = Glutes + Hamstrings, props = listOf(cabinetBox()),
     )
 }
 
@@ -109,7 +109,7 @@ private val ytwRaise = run {
             Key(3.9f, t, EaseOut, effort = 1f), Key(4.6f, t, effort = 1f), Key(5.4f, hang, EaseInOut, effort = 0.2f), Key(5.7f, hang),
             Key(6.6f, w, EaseOut, effort = 1f), Key(7.3f, w, effort = 1f), Key(8.1f, hang, EaseInOut), Key(8.4f, hang),
         ),
-        glow = glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f) + Glow(SPINE, 2.1f, 0f, 0.75f) + UpperTraps, zoom = 0.85f, lift = -0.3f,
+        glow = glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f) + Glow(SPINE, 2.1f, 0f, 0.75f) + UpperTraps,
     )
 }
 
@@ -148,7 +148,7 @@ private val singleArmRow = run {
         ),
         dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true)), trail = listOf(HAND_R),
         glow = listOf(Glow(SPINE, 1.2f, -0.3f, 0.8f), Glow(SPINE, 1.9f, -0.3f, 0.7f)) + glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f).take(1) + Biceps.take(1),
-        props = listOf(Box(hand.x - BOX_H / 2, BOX_TOP, BOX_H, BOX_H)), zoom = 0.85f, lift = 0.1f,
+        props = listOf(Box(hand.x - BOX_H / 2, BOX_TOP, BOX_H, BOX_H)),
     )
 }
 

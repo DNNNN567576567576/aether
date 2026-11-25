@@ -23,6 +23,14 @@ fun repUnit(target: String): String = when {
 /** "10/arm" -> "arm": the set counts once both sides are done. */
 fun perSide(target: String): String? = Regex("""/\s*(arm|side|hand|leg|direction)""").find(target)?.groupValues?.get(1)
 
+/** The big number shown for a target: "30 s/side" -> "30", "45 s" -> "45", "10/arm" -> "10", "30-60s" -> "30-60". */
+fun bigTarget(target: String): String =
+    target.substringBefore('/').trim().let { if (repUnit(target) == "reps") it else it.replace(Regex("""\s*(s|min)$"""), "") }
+
+/** Word under the big number: "seconds", "minutes" or "reps", plus " per side" when [perSide] applies. */
+fun targetLabel(target: String): String =
+    when (repUnit(target)) { "s" -> "seconds"; "min" -> "minutes"; else -> "reps" } + (perSide(target)?.let { " per $it" } ?: "")
+
 /** Active workout time: wall time minus paused time, frozen while paused. */
 fun Session.elapsed(now: Long): Long = ((pausedAt ?: now) - startedAt - pausedMs).coerceAtLeast(0)
 

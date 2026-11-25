@@ -9,7 +9,7 @@ no permissions.
 app/src/main/java/com/mushka/aether/
   App.kt                 Room setup, plan.json seeding (`seed()`), start/finish workout
   MainActivity.kt        navigation (home, workout, warm-up), resume unfinished workout on launch
-  data/Data.kt           entities + DAO (schema v2, AutoMigration from v1)
+  data/Data.kt           entities + DAO (schema v3, AutoMigrations 1 → 2 → 3)
   data/Logic.kt          pure logic (rep/target parsing, `parsePlan`), unit-tested
   media/FigureAnimation.kt  code-drawn figure engine (gold statue-like figure, halo, muscle glow)
   media/FigurePoses*.kt  exercise demos, registry `ExerciseAnimations` keyed by exercise id
@@ -52,7 +52,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 
 ## Warm-up
 
-A 5-minute guided warm-up (`ui/Warmup.kt`: 10 bodyweight moves x 30 s) is shown when you press Begin on a workout, not on
+A 5-minute guided warm-up (`ui/Warmup.kt`: 10 moves x 30 s: 4 bodyweight, then 6 with light dumbbells) is shown when you press Begin on a workout, not on
 Resume. It can be skipped and is not logged.
 
 ## Sounds

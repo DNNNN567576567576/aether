@@ -124,7 +124,6 @@ private fun WorkoutPlayer(nav: NavHostController, session: Session) {
         Sfx.done()
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
     }
-    /** Undo: reopens the set that was done last, on its own exercise. */
 
     // The exercise's last set is done: go straight to the next exercise that still has sets.
     LaunchedEffect(index, current == null) { if (current == null && nextIndex != null) go(nextIndex) }
@@ -269,7 +268,7 @@ internal fun ToneDownedMedia(content: @Composable () -> Unit) {
 private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
     val unit = repUnit(set.targetReps)
     val side = perSide(set.targetReps)
-    val word = Regex("""^\s*\d+\s+([A-Za-z]+)\s*$""").find(set.targetReps)?.groupValues?.get(1) // "20 steps": big 20, label steps
+    val word = Regex("""^\s*\d+\s+([A-Za-z]+)\s*$""").find(set.targetReps)?.groupValues?.get(1)?.takeIf { unit == "reps" } // "20 steps": big 20, label steps
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(14.dp))
         if (ex != null) ToneDownedMedia {
@@ -283,18 +282,17 @@ private fun SetView(set: SetLog, ex: Exercise?, setCount: Int) {
         Spacer(Modifier.height(12.dp))
         GoldLine(40.dp)
         Text(
-            when { word != null -> set.targetReps.trim().substringBefore(' '); side != null -> set.targetReps.substringBefore('/').trim(); else -> set.targetReps },
+            when { word != null -> set.targetReps.trim().substringBefore(' '); else -> bigTarget(set.targetReps) },
             style = MaterialTheme.typography.displayLarge, fontSize = 112.sp, fontWeight = FontWeight.SemiBold, color = Palette.Text, maxLines = 1,
         )
         Text(
             when {
                 word != null -> word.lowercase()
-                side != null -> "reps per $side"
-                else -> when (unit) { "s" -> "seconds"; "min" -> "minutes"; else -> "reps" }
+                else -> targetLabel(set.targetReps)
             } + " · set ${set.setNumber} of $setCount",
             fontSize = 16.sp, color = Palette.Secondary,
         )
-        if (side != null) Text("Both ${side}s, then tap Done", fontSize = 14.sp, color = Palette.Accent, modifier = Modifier.padding(top = 6.dp))
+        if (side != null) Text(if (unit != "reps") "Each $side" else "Both ${side}s, then tap Done", fontSize = 14.sp, color = Palette.Accent, modifier = Modifier.padding(top = 6.dp))
     }
 }
 

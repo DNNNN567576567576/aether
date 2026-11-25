@@ -35,7 +35,7 @@ private fun rounds(punches: List<Pose>, pad: Boolean): ExerciseAnimation {
     }
     val fist = solve(punches.first(), View.SIDE).getValue(Joint.HAND_L)
     return ExerciseAnimation(
-        View.SIDE, keys, glow = Punchers, props = if (pad) listOf(WallPad(fist.x + 0.3f, fist.y)) else emptyList(), zoom = 0.9f,
+        View.SIDE, keys, glow = Punchers, props = if (pad) listOf(WallPad(fist.x + 0.3f, fist.y)) else emptyList(),
     )
 }
 
@@ -61,7 +61,7 @@ private fun uppercutRounds(pad: Boolean): ExerciseAnimation {
     }
     val fist = solve(upperLead, View.SIDE).getValue(Joint.HAND_L)
     return ExerciseAnimation(
-        View.SIDE, keys, glow = Punchers, props = if (pad) listOf(WallPad(fist.x + 0.3f, fist.y)) else emptyList(), zoom = 0.9f,
+        View.SIDE, keys, glow = Punchers, props = if (pad) listOf(WallPad(fist.x + 0.3f, fist.y)) else emptyList(),
     )
 }
 private val shadowUppercuts = uppercutRounds(pad = false)
@@ -81,7 +81,7 @@ private fun hooks(pad: Boolean): ExerciseAnimation {
     )
     val l = solve(hookL, View.FRONT).getValue(Joint.ELBOW_L); val r = solve(hookR, View.FRONT).getValue(Joint.ELBOW_R) // the elbow is what lands on the pad
     return ExerciseAnimation(
-        View.FRONT, keys, glow = Punchers, props = if (pad) listOf(WallPad(l.x + 0.3f, l.y), WallPad(r.x - 0.3f, r.y)) else emptyList(), zoom = 0.8f,
+        View.FRONT, keys, glow = Punchers, props = if (pad) listOf(WallPad(l.x + 0.3f, l.y), WallPad(r.x - 0.3f, r.y)) else emptyList(),
     )
 }
 
@@ -95,7 +95,7 @@ private val slips = run {
     ExerciseAnimation(
         View.FRONT,
         listOf(Key(0f, mid), Key(0.6f, right, EaseInOut, effort = 0.6f), Key(1.2f, mid), Key(1.8f, left, EaseInOut, effort = 0.6f), Key(2.4f, mid)),
-        glow = glow2(SPINE, 1.0f, 0.3f, 0.6f), zoom = 0.9f,
+        glow = glow2(SPINE, 1.0f, 0.3f, 0.6f),
     )
 }
 

@@ -43,7 +43,7 @@ import kotlin.math.sin
  *   arms to the floor = 0, legs back toward screen left = -90 (feet: FOOT_R to 0f, toes on the floor).
  *   Feet on the floor (glute bridge): planted(...). Body resting on the floor without feet down (dead bug, plank on
  *   forearms): set Root.Y so the back/elbows touch: the floor is 3.65 below the standing pelvis, the torso is ~0.5 thick.
- *   A lying body is 7.5 heads wide: add Root.X ~ +1 (head left) or -1 (head right) and zoom = 0.85f, lift = -1.2f so it
+ *   A lying body is 7.5 heads wide: add Root.X ~ +1 (head left) or -1 (head right) so it
  *   fits the frame and sits low. The floor line and shadow stretch under it by themselves.
  *   Hip lift (bridge): SPINE -90 -> -68 with planted(...) keeps the feet down while the hips rise.
  *
@@ -143,7 +143,7 @@ private val overheadPress = run {
             Key(2.7f, top, effort = 1f),
             Key(4.2f, mid, EaseIn, effort = 0.4f), Key(5.6f, bottom, EaseOut), // ~2.9 s lower
         ),
-        dumbbells = bells(-90f, 0.5f), trail = both, glow = FrontDelts + SideDelts + Triceps, zoom = 0.8f, lift = 0.9f,
+        dumbbells = bells(-90f, 0.5f), trail = both, glow = FrontDelts + SideDelts + Triceps,
     )
 }
 
@@ -165,7 +165,7 @@ private val arnoldPress = run {
         dumbbells = listOf(
             Dumbbell(HAND_R, -90f, 0.5f), Dumbbell(HAND_L, 90f, 0.5f),
         ),
-        trail = both, glow = FrontDelts + SideDelts, zoom = 0.8f, lift = 0.9f,
+        trail = both, glow = FrontDelts + SideDelts,
     )
 }
 
@@ -284,7 +284,7 @@ private val calfRaise = run {
 private fun hold(p: Pose, glow: List<Glow>, bells: List<Dumbbell>) = ExerciseAnimation(
     View.FRONT, listOf(Key(0f, p, effort = 0.8f), Key(4f, p, effort = 0.8f)), dumbbells = bells, glow = glow, // equal keys: breathing only
 )
-private val farmersHold = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f, CLAVICLE_R to -86f), Forearms + UpperTraps, bells(-18f, 0.36f))
+internal val farmersHold = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f, CLAVICLE_R to -86f), Forearms + UpperTraps, bells(-18f, 0.36f))
 private val farmersWalk = run {
     // Side view, walking in place: legs swing in turn (planted() puts the lowest foot on the floor, which makes the bob),
     // arms hang straight with a tiny counter-swing, the bells hang with the handle in the plane we see.
@@ -314,7 +314,7 @@ private val armCircles = run {
     }
     ExerciseAnimation(
         View.FRONT, List(17) { Key(it * 0.25f, at(it), { x -> x }, effort = 0.6f) },
-        trail = both, glow = SideDelts, zoom = 0.85f,
+        trail = both, glow = SideDelts,
     )
 }
 

@@ -58,7 +58,7 @@ private val warmTorsoTwist = run {
     ExerciseAnimation(
         View.FRONT,
         listOf(Key(0f, c), Key(0.8f, r, EaseInOut, effort = 0.6f), Key(1.6f, c, EaseInOut, effort = 0.3f), Key(2.4f, l, EaseInOut, effort = 0.6f), Key(3.2f, c, EaseInOut)),
-        glow = listOf(Glow(SPINE, 0.7f, 0.45f, 0.6f), Glow(SPINE, 0.7f, -0.45f, 0.6f)), zoom = 0.85f,
+        glow = listOf(Glow(SPINE, 0.7f, 0.45f, 0.6f), Glow(SPINE, 0.7f, -0.45f, 0.6f)),
     )
 }
 
@@ -69,21 +69,21 @@ private val warmLegSwings = run {
     ExerciseAnimation(
         View.SIDE,
         listOf(Key(0f, front), Key(1.5f, back, EaseInOut, effort = 0.5f), Key(3f, front, EaseInOut, effort = 0.5f)),
-        glow = Quads + Hamstrings, zoom = 0.9f,
+        glow = Quads + Hamstrings,
     )
 }
 
 private val warmSquat = run {
     // The dumbbell-squat poses, hands free: arms reach forward as the hips sink, for balance.
     fun p(t: Float) = squat(t, armsSame(mix(0f, 68f, t), mix(0f, 70f, t)))
-    ExerciseAnimation(View.SIDE, loop(p(0f), p(0.5f), p(1f), 1.4f, 0.3f, 1.0f), glow = Quads + Glutes, zoom = 0.8f)
+    ExerciseAnimation(View.SIDE, loop(p(0f), p(0.5f), p(1f), 1.4f, 0.3f, 1.0f), glow = Quads + Glutes)
 }
 
 private val warmReverseLunge = run {
     // The reverse-lunge poses, hands free (arms hang at the sides).
     ExerciseAnimation(
         View.SIDE, loop(reverseLunge(0f), reverseLunge(0.5f), reverseLunge(1f), 1.2f, 0.2f, 1.0f),
-        glow = Quads + Glutes, zoom = 0.9f, lift = 0.17f,
+        glow = Quads + Glutes,
     )
 }
 
@@ -96,7 +96,7 @@ private val warmCatCow = run {
     ExerciseAnimation(
         View.SIDE,
         listOf(Key(0f, cat, effort = 0.5f), Key(2.25f, cow, EaseInOut, effort = 0.5f), Key(4.5f, cat, EaseInOut, effort = 0.5f)),
-        glow = CoreFront(), zoom = 0.75f, lift = 0.5f,
+        glow = CoreFront(),
     )
 }
 
@@ -110,7 +110,7 @@ private val warmArmSwings = run {
     ExerciseAnimation(
         View.FRONT,
         listOf(Key(0f, open), Key(0.75f, mid, EaseIn, effort = 0.4f), Key(1.5f, cross, EaseOut, effort = 0.6f), Key(2.25f, mid, EaseIn, effort = 0.4f), Key(3f, open, EaseOut)),
-        glow = FrontDelts, zoom = 0.8f,
+        glow = FrontDelts,
     )
 }
 

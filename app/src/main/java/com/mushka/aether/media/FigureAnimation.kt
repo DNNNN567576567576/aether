@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -146,9 +147,6 @@ class ExerciseAnimation(
     val props: List<Prop> = emptyList(),
     /** Limbs drawn as far (behind, darker); defaults to what [view] implies. */
     val far: Set<Bone> = view.far,
-    /** Framing for poses that leave the usual 7.5-head box (overhead work): [zoom] < 1 shrinks, [lift] shifts the figure down. */
-    val zoom: Float = 1f,
-    val lift: Float = 0.17f,
 ) {
     val duration = keys.last().at
 
@@ -352,6 +350,41 @@ fun FigureDemo(anim: ExerciseAnimation, modifier: Modifier = Modifier) {
     Canvas(modifier) { drawFigure(anim, t, trails) } // t is read while drawing: frames redraw, no recomposition
 }
 
+private val frames = java.util.WeakHashMap<ExerciseAnimation, Rect>()
+
+/**
+ * Everything drawn (body, halo, dumbbells, props, floor) over the whole loop, as a box in figure units. Cached per animation:
+ * the painter fits this one box to the canvas, so the camera never moves and any aspect ratio frames the demo well.
+ */
+internal fun frameOf(anim: ExerciseAnimation): Rect = synchronized(frames) { frames.getOrPut(anim) { computeFrame(anim) } }
+
+private fun computeFrame(anim: ExerciseAnimation): Rect {
+    var l = Float.MAX_VALUE; var t = Float.MAX_VALUE; var r = -Float.MAX_VALUE; var b = -Float.MAX_VALUE
+    fun add(p: Offset, m: Float) { l = minOf(l, p.x - m); r = maxOf(r, p.x + m); t = minOf(t, p.y - m); b = maxOf(b, p.y + m) }
+    val closeup = anim.view == View.HAND_CLOSEUP
+    val gripBone = anim.dumbbells.firstOrNull()?.bone ?: Bone.HAND_R
+    val sfx = gripBone.name.takeLast(1)
+    for (i in 0 until 32) {
+        val pose = anim.poseAt(anim.duration * i / 32); val j = solve(pose, anim.view)
+        for ((joint, p) in j) when {
+            closeup -> if (joint.name.endsWith("_$sfx") && joint.ordinal in Joint.SHOULDER_R.ordinal..Joint.HAND_L.ordinal && joint.name.let { !it.startsWith("SHOULDER") }) add(p, 0.4f)
+            joint == Joint.HEAD -> add(p, 0.6f)
+            joint.name.startsWith("SHOULDER") -> add(p, 0.55f)
+            else -> add(p, 0.45f)
+        }
+        for (d in anim.dumbbells.let { if (closeup) it.take(1) else it }) bell(d, j, 1f, pose).let { add(it.grip + it.axis, 0.32f); add(it.grip - it.axis, 0.32f) }
+        if (closeup) continue
+        val up = dir(pose[Bone.HEAD] ?: 0f); add(j.getValue(Joint.HEAD) + up * 0.82f, 0.7f) // halo
+        add(Offset(j.getValue(Joint.PELVIS).x, FLOOR), 0.3f)
+        for (prop in anim.props) when (prop) {
+            is WallPad -> { add(Offset(prop.x - prop.w, prop.y - prop.h / 2), 0.05f); add(Offset(prop.x, prop.y + prop.h / 2), 0.05f); add(Offset(prop.x, FLOOR), 0.05f) }
+            is Box -> { add(Offset(prop.x, prop.y), 0.05f); add(Offset(prop.x + prop.w, prop.y + prop.h), 0.05f) }
+            is PilatesRing -> { val a = (j.getValue(prop.a.from) + j.getValue(prop.a.to)) / 2f; val c = (a + (j.getValue(prop.b.from) + j.getValue(prop.b.to)) / 2f) / 2f; add(c, (c - a).getDistance() + 0.15f) }
+        }
+    }
+    return Rect(l, t, r, b)
+}
+
 internal fun trailsOf(anim: ExerciseAnimation) =
     anim.trail.map { bone -> List(121) { i -> solve(anim.poseAt(anim.duration * i / 120), anim.view).let { (it.getValue(bone.from) + it.getValue(bone.to)) / 2f } } }
 
@@ -361,12 +394,10 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
     val solved = solve(pose, anim.view)
     val closeup = anim.view == View.HAND_CLOSEUP
     val side = anim.view == View.SIDE
-    val s = size.height * 0.8f * anim.zoom / (if (closeup) 1.5f else 7.5f) // px per head: the figure is 80% of the frame height
-    val origin = if (closeup) {
-        val b = anim.dumbbells.firstOrNull()?.bone ?: Bone.HAND_R
-        val a = solved.getValue(b.from) // the closed fist's centre, so an opening hand moves on screen
-        center - (a + (solved.getValue(b.to) - a).unit() * (b.length / 2)) * s
-    } else Offset(size.width / 2, size.height / 2 + anim.lift * s) // pelvis, so head top..floor is centred
+    val frame = frameOf(anim)
+    val s = minOf(size.width * 0.84f / frame.width, size.height * 0.84f / frame.height) // px per head: the loop's box fits the canvas with 8% padding
+    val origin = center - frame.center * s // the same transform every frame: no zoom jitter
+    val gripSide = (anim.dumbbells.firstOrNull()?.bone ?: Bone.HAND_R).name.takeLast(1)
     fun px(p: Offset) = origin + p * s
     val breath = anim.breathAt(time)
     val effort = anim.effortAt(time)
@@ -376,9 +407,12 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
         px(p + Offset(if (side) 0f else 0.012f * k, -0.025f * kotlin.math.abs(k)) * breath)
     }
     val floorY = origin.y + FLOOR * s
+    val topY = if (closeup) origin.y + frame.top * s else j.getValue(Joint.NECK).y
+    val botY = if (closeup) origin.y + frame.bottom * s else floorY
 
     // Glow, floor and its shadow; both stretch under the body's length, so a lying figure gets a long floor.
-    drawCircle(Brush.radialGradient(listOf(Palette.Violet.copy(alpha = 0.55f), Color.Transparent), px(Offset(0f, -1f)), 4.6f * s), 4.6f * s, px(Offset(0f, -1f)))
+    val glowAt = if (closeup) center else px(Offset(0f, -1f))
+    drawCircle(Brush.radialGradient(listOf(Palette.Violet.copy(alpha = 0.55f), Color.Transparent), glowAt, 4.6f * s), 4.6f * s, glowAt)
     if (!closeup) {
         val xs = listOf(Joint.PELVIS, Joint.NECK, Joint.HEAD, Joint.ANKLE_R, Joint.ANKLE_L).map { solved.getValue(it).x }
         val cx = origin.x + (xs.min() + xs.max()) / 2 * s; val half = maxOf(1.6f, (xs.max() - xs.min()) / 2 + 0.6f) * s
@@ -400,21 +434,25 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
     val headUp = dir(pose[Bone.HEAD] ?: 0f) // from the angle, not the joints: a foreshortened (bowed) head stays upright
     val head = if (side) sideHeadPath(j.getValue(Joint.HEAD), headUp, s) else headPath(j.getValue(Joint.HEAD), headUp, s)
     val bend = pose[Bend(Bone.SPINE)] ?: 0f
-    val core = mutableListOf(if (side) sideTorsoPath(j, s, breath, bend, pose[BellyIn] ?: 0f) else torsoPath(j, s, breath, bend))
+    // The close-up shows the gripping arm only: no torso, head or legs bleed in from the edges.
+    val core = mutableListOf<Path>()
+    if (!closeup) core += if (side) sideTorsoPath(j, s, breath, bend, pose[BellyIn] ?: 0f) else torsoPath(j, s, breath, bend)
     // A head hanging toward us (Fore > 1, below the shoulders) is its own outlined piece in front of the chest, with no neck.
     val bowed = (pose[Fore(Bone.HEAD)] ?: 0f) > 1f
-    if (!bowed) core += listOf(head, limbPath(j.getValue(Joint.NECK) - headUp * (0.15f * s), j.getValue(Joint.NECK) + headUp * (0.42f * s), neckProf, headUp.normal(), s))
+    if (!bowed && !closeup) core += listOf(head, limbPath(j.getValue(Joint.NECK) - headUp * (0.15f * s), j.getValue(Joint.NECK) + headUp * (0.42f * s), neckProf, headUp.normal(), s))
     val chains = mutableListOf<Pair<Boolean, MutableList<Path>>>() // (far, paths); the core is chains[0]
-    chains += false to core
-    if (bowed) chains += false to mutableListOf(head)
+    if (core.isNotEmpty()) chains += false to core
+    if (bowed && !closeup) chains += false to mutableListOf(head)
     for (side in listOf("R", "L")) {
+        if (closeup && side != gripSide) continue
         val legs = listOf("THIGH_", "SHIN_", "FOOT_").map { Bone.valueOf(it + side) }
         val arms = listOf("UPPER_ARM_", "FOREARM_", "HAND_").map { Bone.valueOf(it + side) }
-        if (legs.first() in anim.far) chains += true to legs.map(::bonePath).toMutableList() else core += legs.map(::bonePath)
-        chains += (arms.first() in anim.far) to arms.map(::bonePath).toMutableList()
+        if (closeup) Unit else if (legs.first() in anim.far) chains += true to legs.map(::bonePath).toMutableList() else core += legs.map(::bonePath)
+        chains += (arms.first() in anim.far) to arms.let { if (closeup) it.drop(1) else it }.map(::bonePath).toMutableList() // close-up: forearm and hand only
     }
-    val grad = Brush.linearGradient(listOf(GoldHi, GoldMid, GoldLo), px(Offset(-2.6f, -4.4f)), px(Offset(2.6f, 3.8f)))
-    val gradFar = Brush.linearGradient(listOf(GoldHi.dim(0.7f), GoldMid.dim(0.7f), GoldLo.dim(0.7f)), px(Offset(-2.6f, -4.4f)), px(Offset(2.6f, 3.8f)))
+    val gradA = if (closeup) px(frame.topLeft) else px(Offset(-2.6f, -4.4f)); val gradB = if (closeup) px(frame.bottomRight) else px(Offset(2.6f, 3.8f))
+    val grad = Brush.linearGradient(listOf(GoldHi, GoldMid, GoldLo), gradA, gradB)
+    val gradFar = Brush.linearGradient(listOf(GoldHi.dim(0.7f), GoldMid.dim(0.7f), GoldLo.dim(0.7f)), gradA, gradB)
     val shoulders = Path().apply {
         for (sh in listOf(Joint.SHOULDER_R, Joint.SHOULDER_L)) j.getValue(sh).let { addOval(androidx.compose.ui.geometry.Rect(it, 0.5f * s)) }
     }
@@ -423,7 +461,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
         val layer = chains.filter { it.first == far }.map { union(it.second) }
         if (layer.isEmpty()) continue
         val sil = union(layer)
-        val bells = anim.dumbbells.filter { (it.bone in anim.far) == far }
+        val bells = anim.dumbbells.let { if (closeup) it.take(1) else it }.filter { (it.bone in anim.far) == far }
         for (d in bells) dumbbellBack(d, j, s, pose)
         drawPath(sil, if (far) gradFar else grad)
         clipPath(sil) {
@@ -434,7 +472,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
             clipPath(shade) { hatch(sil, s, if (far) 0.5f else 1f) }
             // Rim light on the lit upper-left edges, strongest at the shoulders.
             val rim = union(layer.map { minus(it, it.shifted(Offset(0.035f * s, 0.045f * s))) })
-            drawPath(rim, Brush.verticalGradient(listOf(Ivory.copy(alpha = 0.75f), Ivory.copy(alpha = 0.3f), Ivory.copy(alpha = 0.12f)), j.getValue(Joint.NECK).y, floorY))
+            drawPath(rim, Brush.verticalGradient(listOf(Ivory.copy(alpha = 0.75f), Ivory.copy(alpha = 0.3f), Ivory.copy(alpha = 0.12f)), topY, botY))
             // The torso lines are front-view anatomy (sternum, pecs, abs); a profile, or a torso hinged toward us (the chest
             // faces the floor), keeps only the limb lines.
             val chest = !side && foreK(j, Bone.SPINE, s) > 0.8f
@@ -450,7 +488,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
         for (d in bells) dumbbellFront(d, j, s, pose)
         if (!far) for (prop in anim.props) if (prop is PilatesRing) pilatesRing(prop, j, s)
     }
-    halo(j.getValue(Joint.HEAD), headUp, s)
+    if (!closeup) halo(j.getValue(Joint.HEAD), headUp, s)
 }
 
 private fun DrawScope.glow(g: Glow, j: Map<Joint, Offset>, s: Float, effort: Float, side: Boolean, bloom: Float = 1f, bend: Float = 0f) {
@@ -474,7 +512,7 @@ private fun DrawScope.contour(c: Contour, j: Map<Joint, Offset>, s: Float, side:
     val a = j.getValue(c.bone.from); val u = (j.getValue(c.bone.to) - a).unit(); val n = lateral(c.bone, u, side); val fk = foreK(j, c.bone, s)
     fun p(q: Pair<Float, Float>) = (a + u * (q.first * s * fk) + n * (q.second * s)).let { if (c.bone == Bone.SPINE) bow(j, bend, it) else it }
     val p0 = p(c.p0); val k = p(c.c); val p1 = p(c.p1)
-    drawPath(Path().apply { moveTo(p0.x, p0.y); quadraticBezierTo(k.x, k.y, p1.x, p1.y) }, BronzeLine.copy(alpha = 0.8f),
+    drawPath(Path().apply { moveTo(p0.x, p0.y); quadraticTo(k.x, k.y, p1.x, p1.y) }, BronzeLine.copy(alpha = 0.8f),
         style = Stroke(0.014f * s, cap = StrokeCap.Round))
 }
 

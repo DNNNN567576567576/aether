@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
-        app = this
         db = Room.databaseBuilder(this, AppDb::class.java, "aether.db").build()
         dao = db.dao()
         prefs = getSharedPreferences("app", MODE_PRIVATE)
@@ -57,7 +56,6 @@ class App : Application() {
     }
 
     companion object {
-        lateinit var app: App
         lateinit var db: AppDb
         lateinit var dao: WorkoutDao
         lateinit var prefs: SharedPreferences

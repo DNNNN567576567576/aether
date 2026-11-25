@@ -73,24 +73,20 @@ data class SetLog(
 interface WorkoutDao {
     @Query("SELECT * FROM Exercise ORDER BY name COLLATE NOCASE") fun exercises(): Flow<List<Exercise>>
     @Query("SELECT * FROM Exercise") suspend fun exercisesNow(): List<Exercise>
-    @Query("SELECT * FROM Exercise WHERE id = :id") fun exercise(id: String): Flow<Exercise?>
     @Upsert suspend fun upsert(e: Exercise)
     @Delete suspend fun delete(e: Exercise)
     @Query("SELECT * FROM Routine ORDER BY id") fun routines(): Flow<List<Routine>>
     @Query("SELECT * FROM Routine") suspend fun routinesNow(): List<Routine>
-    @Query("SELECT * FROM Routine WHERE id = :id") fun routine(id: Long): Flow<Routine?>
     @Insert suspend fun insert(r: Routine): Long
     @Delete suspend fun delete(r: Routine)
 
     @Query("SELECT * FROM RoutineItem ORDER BY routineId, position") fun allItems(): Flow<List<RoutineItem>>
-    @Query("SELECT * FROM RoutineItem WHERE routineId = :id ORDER BY position") fun items(id: Long): Flow<List<RoutineItem>>
     @Query("SELECT * FROM RoutineItem WHERE routineId = :id ORDER BY position") suspend fun itemsNow(id: Long): List<RoutineItem>
     @Insert suspend fun insert(i: RoutineItem): Long
     @Delete suspend fun delete(i: RoutineItem)
 
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") fun activeSession(): Flow<Session?>
     @Query("SELECT * FROM Session WHERE finishedAt IS NULL LIMIT 1") suspend fun activeSessionNow(): Session?
-    @Query("SELECT * FROM Session WHERE id = :id") fun session(id: Long): Flow<Session?>
     @Insert suspend fun insert(s: Session): Long
     @Delete suspend fun delete(s: Session)
     @Query("UPDATE Session SET currentIndex = :index WHERE id = :id") suspend fun setIndex(id: Long, index: Int)
@@ -106,7 +102,6 @@ interface WorkoutDao {
 
     @Query("SELECT * FROM SetLog WHERE sessionId = :id ORDER BY exerciseIndex, setNumber") fun sets(id: Long): Flow<List<SetLog>>
     @Insert suspend fun insertSets(sets: List<SetLog>)
-    @Delete suspend fun delete(s: SetLog)
     @Query("UPDATE SetLog SET reps = :reps WHERE id = :id") suspend fun setReps(id: Long, reps: Int?)
     @Query("UPDATE SetLog SET done = :done WHERE id = :id") suspend fun setDone(id: Long, done: Boolean)
 }

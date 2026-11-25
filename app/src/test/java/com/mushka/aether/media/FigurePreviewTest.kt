@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Renders every demo (plus the engine samples below) to build/figure-previews/<id>.png: 5 frames side by side, evenly
+ * Renders every demo (plus the engine samples below) to build/figure-previews/<id>.png: 5 frames (480x270, the phone card) side by side, evenly
  * spaced over the loop, drawn by the app's own drawFigure on real Skia. No device needed:
  *   gradlew.bat testDebugUnitTest --tests "*FigurePreviewTest*"
  */
@@ -28,7 +28,8 @@ import java.io.File
 class FigurePreviewTest {
     @Test fun renderContactSheets() {
         val out = File("build/figure-previews").apply { mkdirs() }
-        val w = 300; val h = 400; val top = 34; val n = 5
+        val w = 480; val h = 270 // the phone card is 16:9
+        val top = 34; val n = 5
         val label = Paint().apply { color = android.graphics.Color.WHITE; textSize = 18f; isAntiAlias = true }
         for ((id, anim) in ExerciseAnimations + samples) {
             val bmp = Bitmap.createBitmap(w * n, h + top, Bitmap.Config.ARGB_8888)
@@ -70,8 +71,8 @@ class FigurePreviewTest {
             "sample-wallpad" to ExerciseAnimation(View.SIDE, listOf(Key(0f, wallKeys[0]), Key(1.5f, wallKeys[1], effort = 1f), Key(3f, wallKeys[2])),
                 props = listOf(WallPad(hand.x, hand.y))),
             "sample-lying" to ExerciseAnimation(View.SIDE, listOf(Key(0f, lying), Key(1.5f, bridge, effort = 1f), Key(3f, lying)),
-                glow = listOf(Glow(SPINE, -0.1f, -0.5f, 0.6f)), zoom = 0.85f, lift = -1.2f),
-            "sample-plank" to ExerciseAnimation(View.SIDE, listOf(Key(0f, plank, effort = 0.8f), Key(3f, plank, effort = 0.8f)), zoom = 0.85f, lift = -0.6f),
+                glow = listOf(Glow(SPINE, -0.1f, -0.5f, 0.6f))),
+            "sample-plank" to ExerciseAnimation(View.SIDE, listOf(Key(0f, plank, effort = 0.8f), Key(3f, plank, effort = 0.8f))),
         )
     }
 }

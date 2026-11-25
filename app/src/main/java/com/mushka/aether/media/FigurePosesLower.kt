@@ -33,8 +33,8 @@ internal fun loop(a: Pose, m: Pose, b: Pose, down: Float, hold: Float, up: Float
     )
 }
 
-private fun side(keys: List<Key>, glow: List<Glow>, bells: List<Dumbbell> = emptyList(), zoom: Float = 1f, lift: Float = 0.17f, props: List<Prop> = emptyList()) =
-    ExerciseAnimation(View.SIDE, keys, dumbbells = bells, glow = glow, zoom = zoom, lift = lift, props = props)
+private fun side(keys: List<Key>, glow: List<Glow>, bells: List<Dumbbell> = emptyList(), props: List<Prop> = emptyList()) =
+    ExerciseAnimation(View.SIDE, keys, dumbbells = bells, glow = glow, props = props)
 
 // --- Squats ---------------------------------------------------------------------------------------------------------
 
@@ -63,7 +63,7 @@ private fun sumo(t: Float) = planted(
     View.FRONT,
 )
 private val sumoGobletSquat = ExerciseAnimation(
-    View.FRONT, squatKeys(::sumo), dumbbells = listOf(Dumbbell(HAND_R, 180f, 0.5f)), glow = Quads + Inner + GluteSide, zoom = 0.9f,
+    View.FRONT, squatKeys(::sumo), dumbbells = listOf(Dumbbell(HAND_R, 180f, 0.5f)), glow = Quads + Inner + GluteSide,
 )
 
 // --- Lunges and step-up ---------------------------------------------------------------------------------------------
@@ -77,7 +77,7 @@ private fun bulgarian(t: Float) = planted(
         THIGH_L to lerp(-15f, -30f, t), SHIN_L to lerp(-86f, -128f, t), FOOT_L to -95f,
     ),
 ) + (Root.X to 0.6f)
-private val bulgarianSplitSquat = side(loop(bulgarian(0f), bulgarian(0.5f), bulgarian(1f), 2.0f, 0.4f, 1.4f), Quads + Glutes, bells, zoom = 0.9f,
+private val bulgarianSplitSquat = side(loop(bulgarian(0f), bulgarian(0.5f), bulgarian(1f), 2.0f, 0.4f, 1.4f), Quads + Glutes, bells,
     props = listOf(Box(-3.4f, 2.2f, 2.1f, 1.45f))) // the bench: the rear foot rests on top, the shin leaves over its front edge
 
 /** Near leg is the front leg, planted; the far leg steps straight back to the toes. The front ankle stays at one place. */
@@ -88,7 +88,7 @@ internal fun reverseLunge(t: Float): Pose {
             mapOf(THIGH_L to lerp(0f, -22f, t), SHIN_L to lerp(0f, -102f, t), FOOT_L to lerp(82f, 20f, t)),
     ) + (Root.X to 1.0f - (1.75f * sin(rad(th)) + 1.55f * sin(rad(sh))))
 }
-private val reverseLungeAnim = side(loop(reverseLunge(0f), reverseLunge(0.5f), reverseLunge(1f), 1.6f, 0.4f, 1.2f), Quads + Glutes + Hamstrings, bells, zoom = 0.9f)
+private val reverseLungeAnim = side(loop(reverseLunge(0f), reverseLunge(0.5f), reverseLunge(1f), 1.6f, 0.4f, 1.2f), Quads + Glutes + Hamstrings, bells)
 
 /** FRONT view: the near-the-screen-left leg steps out and bends, the other stays straight and planted; the hips shift over. */
 private fun lateralLunge(t: Float) = planted(
@@ -100,7 +100,7 @@ private fun lateralLunge(t: Float) = planted(
 )
 private val lateralLungeAnim = ExerciseAnimation(
     View.FRONT, loop(lateralLunge(0f), lateralLunge(0.5f), lateralLunge(1f), 1.6f, 0.4f, 1.2f),
-    dumbbells = listOf(Dumbbell(HAND_R, 180f, 0.5f)), glow = Quads + Inner + GluteSide, zoom = 0.8f,
+    dumbbells = listOf(Dumbbell(HAND_R, 180f, 0.5f)), glow = Quads + Inner + GluteSide,
 )
 
 /** The near foot goes onto a Box [BOX] high; the far foot follows. Root.Y lifts the body by the box height. */
@@ -122,7 +122,7 @@ private val stepUp = run {
             Key(3.9f, drive, EaseIn, effort = 0.6f), Key(4.6f, foot, EaseInOut, effort = 0.3f), Key(5.1f, floor, EaseOut),
             Key(5.5f, floor),
         ),
-        dumbbells = bells, glow = Quads + Glutes, zoom = 0.85f, lift = 0.5f,
+        dumbbells = bells, glow = Quads + Glutes,
         props = listOf(Box(0.7f, 3.65f - BOX, 2.0f, BOX)),
     )
 }
@@ -135,7 +135,7 @@ private fun rdl(t: Float): Pose {
     return planted(sidePose(SPINE to lerp(178f, 100f, t), HEAD to lerp(180f, 135f, t), THIGH_R to th, SHIN_R to sh) + arm(0f, 0f)) +
         (Root.X to -(1.75f * sin(rad(th)) + 1.55f * sin(rad(sh))) + 0.2f)
 }
-private val romanianDeadlift = side(loop(rdl(0f), rdl(0.5f), rdl(1f), 2.5f, 0.5f, 1.8f), Hamstrings + Glutes, bells, zoom = 0.8f)
+private val romanianDeadlift = side(loop(rdl(0f), rdl(0.5f), rdl(1f), 2.5f, 0.5f, 1.8f), Hamstrings + Glutes, bells)
 
 /** Near leg stands, far leg lifts straight back in line with the torso. */
 private fun singleRdl(t: Float): Pose {
@@ -145,7 +145,7 @@ private fun singleRdl(t: Float): Pose {
             mapOf(THIGH_L to lerp(0f, -82f, t), SHIN_L to lerp(0f, -84f, t), FOOT_L to lerp(82f, -5f, t)),
     ) + (Root.X to -(1.75f * sin(rad(th)) + 1.55f * sin(rad(sh))) + 0.2f)
 }
-private val singleLegRdl = side(loop(singleRdl(0f), singleRdl(0.5f), singleRdl(1f), 2.5f, 0.6f, 1.8f), Hamstrings + Glutes + CoreFront, bells, zoom = 0.8f)
+private val singleLegRdl = side(loop(singleRdl(0f), singleRdl(0.5f), singleRdl(1f), 2.5f, 0.6f, 1.8f), Hamstrings + Glutes + CoreFront, bells)
 
 private val singleLegCalfRaise = run {
     // The far foot hangs just off the floor (knee bent back); the near heel rises, planted() lifts the body.
@@ -199,7 +199,7 @@ private val glueBridge = run {
             Key(0f, p(0f)), Key(0.4f, p(0f)), Key(1.3f, p(0.5f), EaseIn, effort = 0.6f), Key(2.0f, p(1f), EaseOut, effort = 1f),
             Key(3.0f, p(1f), effort = 1f), Key(4.4f, p(0.5f), EaseIn, effort = 0.4f), Key(5.8f, p(0f), EaseOut), Key(6.2f, p(0f)),
         ),
-        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f)), glow = Glutes + Hamstrings, zoom = 0.85f, lift = -1.2f,
+        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f)), glow = Glutes + Hamstrings,
     )
 }
 
@@ -239,7 +239,7 @@ private val birdDog = run {
             Key(7.8f, halfTwo, EaseIn, effort = 0.5f), Key(8.8f, two, EaseOut, effort = 1f), Key(10.8f, two, effort = 1f),
             Key(11.8f, halfTwo, EaseIn, effort = 0.5f), Key(12.8f, a, EaseOut), Key(13.2f, a),
         ),
-        glow = CoreFront + Glutes, zoom = 0.75f, lift = 0.5f,
+        glow = CoreFront + Glutes,
     )
 }
 
@@ -267,7 +267,7 @@ private val deadBug = run {
             Key(9.0f, m2, EaseIn, effort = 0.7f), Key(10.5f, two, EaseOut, effort = 1f), Key(11.0f, two, effort = 1f),
             Key(12.5f, m2, EaseIn, effort = 0.7f), Key(14.0f, a, EaseOut), Key(14.5f, a),
         ),
-        glow = CoreFront, zoom = 0.7f, lift = -1.0f,
+        glow = CoreFront,
     )
 }
 
@@ -282,7 +282,7 @@ private val lyingLegRaise = run {
             Key(1.2f, mid, EaseIn, effort = 0.7f), Key(2.0f, top, EaseOut, effort = 1f), Key(2.5f, top, effort = 1f),
             Key(4.0f, mid, EaseIn, effort = 0.8f), Key(5.5f, low, EaseOut), Key(5.9f, low),
         ),
-        glow = CoreFront + glow2(THIGH_R, 0.3f, 0.2f, 0.5f), zoom = 0.72f, lift = -1.0f,
+        glow = CoreFront + glow2(THIGH_R, 0.3f, 0.2f, 0.5f),
     )
 }
 
@@ -310,7 +310,7 @@ private val hipFlexorStretch = run {
     ExerciseAnimation(
         View.SIDE,
         listOf(Key(0f, a), Key(0.5f, a), Key(2.5f, b, EaseInOut, effort = 1f), Key(5.5f, b, effort = 1f), Key(7f, c, EaseInOut, effort = 0.6f), Key(8.5f, a, EaseInOut)),
-        glow = listOf(Glow(SPINE, 0.05f, -0.3f, 0.55f)) + Glutes, lift = 0.5f, zoom = 0.9f,
+        glow = listOf(Glow(SPINE, 0.05f, -0.3f, 0.55f)) + Glutes,
     )
 }
 

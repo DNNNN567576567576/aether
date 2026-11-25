@@ -28,8 +28,8 @@ private fun rep(bottom: Pose, mid: Pose, top: Pose) = listOf(
     Key(4.0f, mid, EaseIn, effort = 0.4f), Key(5.4f, bottom, EaseOut),
 )
 
-private fun sideDemo(bottom: Pose, mid: Pose, top: Pose, bells: List<Dumbbell>, glow: List<Glow>, zoom: Float = 1f, lift: Float = 0.17f) =
-    ExerciseAnimation(View.SIDE, rep(bottom, mid, top), dumbbells = bells, trail = listOf(HAND_R), glow = glow, zoom = zoom, lift = lift)
+private fun sideDemo(bottom: Pose, mid: Pose, top: Pose, bells: List<Dumbbell>, glow: List<Glow>) =
+    ExerciseAnimation(View.SIDE, rep(bottom, mid, top), dumbbells = bells, trail = listOf(HAND_R), glow = glow)
 
 private val concentrationCurl = run {
     // Hinged forward, working upper arm hangs still; far hand braces on the knee.
@@ -70,7 +70,7 @@ private val kickback = run {
 
 private fun overhead(oneArm: Boolean): ExerciseAnimation {
     fun p(fa: Float) = sp(arm(176f, fa)).let { if (oneArm) it + armOne("L", 0f, 6f) else it }
-    return sideDemo(p(-38f), p(-100f), p(176f), listOf(Dumbbell(HAND_R, 0f, 0.62f, relative = true)), if (oneArm) Triceps.take(1) else Triceps, zoom = 0.8f, lift = 0.9f)
+    return sideDemo(p(-38f), p(-100f), p(176f), listOf(Dumbbell(HAND_R, 0f, 0.62f, relative = true)), if (oneArm) Triceps.take(1) else Triceps)
 }
 
 /**
@@ -84,7 +84,7 @@ private fun backSweep(ua: FloatArray, fa: FloatArray, bells: List<Dumbbell>): Ex
     val bent = mapOf(Fore(SPINE) to 0.42f, Fore(HEAD) to 1.5f, Fore(THIGH_R) to 0.14f, Fore(THIGH_L) to 0.14f)
     fun p(i: Int) = planted(pose(UPPER_ARM_R to ua[i], FOREARM_R to fa[i], HAND_R to fa[i]) + bent, View.FRONT)
     return ExerciseAnimation(View.FRONT, rep(p(0), p(1), p(2)), dumbbells = bells, trail = listOf(HAND_R, HAND_L),
-        glow = RearDelts.take(2) + Glow(SPINE, 2.1f, 0f, 0.75f), zoom = 0.85f, lift = -0.3f)
+        glow = RearDelts.take(2) + Glow(SPINE, 2.1f, 0f, 0.75f))
 }
 // Palms facing each other (handle toward the viewer), arms nearly straight in a wide arc to shoulder height.
 private val reverseFly = backSweep(floatArrayOf(-4f, -48f, -88f), floatArrayOf(-2f, -40f, -80f), listOf(Dumbbell(HAND_R, -18f, 0.3f), Dumbbell(HAND_L, 18f, 0.3f)))
@@ -103,13 +103,13 @@ private fun lying(a: Pose) =
 private val pullover = run {
     // Arms straight over the chest, lowered in an arc to behind the head and pulled back.
     fun p(ua: Float) = lying(arm(ua, ua))
-    sideDemo(p(180f), p(205f), p(240f), listOf(Dumbbell(HAND_R, 30f, 0.22f)), Lats + Chest, zoom = 0.78f, lift = -1.2f)
+    sideDemo(p(180f), p(205f), p(240f), listOf(Dumbbell(HAND_R, 30f, 0.22f)), Lats + Chest)
 }
 
 private val floorPress = run {
     // Upper arms rest on the floor at the bottom (elbows just under shoulder level), forearms vertical.
     fun p(ua: Float) = lying(arm(ua, 180f))
-    sideDemo(p(70f), p(125f), p(180f), acrossBell, Chest + FrontDelts + Triceps, zoom = 0.85f, lift = -1.2f)
+    sideDemo(p(70f), p(125f), p(180f), acrossBell, Chest + FrontDelts + Triceps)
 }
 
 // Bells pressed together at the chest, pushed straight out at chest height, squeezing the whole way.
@@ -129,7 +129,7 @@ private val woodchop = run {
             Key(2.6f, low, effort = 1f),
             Key(3.8f, mid, EaseIn, effort = 0.4f), Key(5.0f, high, EaseOut),
         ),
-        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.5f)), trail = listOf(HAND_R), glow = Core + FrontDelts, zoom = 0.85f, lift = 0.6f,
+        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.5f)), trail = listOf(HAND_R), glow = Core + FrontDelts,
     )
 }
 

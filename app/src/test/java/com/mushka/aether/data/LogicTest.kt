@@ -20,6 +20,15 @@ class LogicTest {
         assertEquals(30, firstRep("30–60s"))
     }
 
+    @Test fun setLabels() {
+        for ((t, big, label) in listOf(
+            Triple("45 s", "45", "seconds"), Triple("20 s", "20", "seconds"), Triple("30 s/side", "30", "seconds per side"),
+            Triple("20 s/side", "20", "seconds per side"), Triple("10/side", "10", "reps per side"), Triple("15/leg", "15", "reps per leg"),
+            Triple("15", "15", "reps"), Triple("1 min", "1", "minutes"),
+        )) { assertEquals(t, big, bigTarget(t)); assertEquals(t, label, targetLabel(t)) }
+        assertEquals("s", repUnit("30 s/side")); assertEquals(30, firstRep("30 s/side")); assertEquals("side", perSide("30 s/side"))
+    }
+
     @Test fun parsesPlan() {
         val plan = parsePlan(
             """{"version":2,"exercises":[{"id":"squat","name":"Back Squat","sets":5,"reps":"5","restSec":180,"summary":"ignored"}],
