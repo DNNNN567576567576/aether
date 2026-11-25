@@ -75,6 +75,9 @@ data class Twist(val bone: Bone) : PoseKey
  */
 data class Bend(val bone: Bone) : PoseKey
 
+/** Side view only: how far the belly is drawn in toward the spine (0 = relaxed, 1 = stomach vacuum). Moves the torso's front edge at the abdomen. */
+data object BellyIn : PoseKey
+
 /** Bones in parent-first order. R = the figure's right (screen left in FRONT view). */
 enum class Bone(val from: Joint, val to: Joint, val length: Float) : PoseKey {
     SPINE(Joint.PELVIS, Joint.NECK, 2.55f), // drawn as the torso shape
@@ -252,14 +255,15 @@ private fun torsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Floa
 }
 
 /** Torso in profile, chest toward +normal of the spine (screen right when upright): (along, front, back) half-depths. */
-private fun sideTorsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Float): Path {
+private fun sideTorsoPath(j: Map<Joint, Offset>, s: Float, breath: Float, bend: Float, belly: Float = 0f): Path {
     val pel = j.getValue(Joint.PELVIS); val up = (j.getValue(Joint.NECK) - pel).unit(); val n = up.normal(); val k = foreK(j, Bone.SPINE, s)
     fun p(along: Float, across: Float) = (pel + up * (along * s * k) + n * (across * s * if (along > 1.3f && across > 0f) 1f + 0.03f * breath else 1f)).let { bow(j, bend, it) }
     val prof = listOf( // neck, traps, upper chest / shoulder blades, pec / lats, ribs, abs / lumbar curve, flat belly, gentle glutes
         f(2.74f, 0.18f, 0.2f), f(2.5f, 0.3f, 0.4f), f(2.15f, 0.5f, 0.48f), f(1.7f, 0.54f, 0.42f), f(1.25f, 0.46f, 0.37f),
         f(0.8f, 0.38f, 0.31f), f(0.35f, 0.36f, 0.31f), f(0f, 0.34f, 0.33f), f(-0.35f, 0.24f, 0.27f),
     )
-    return smoothClosed(prof.map { p(it[0], it[1]) } + listOf(p(-0.55f, -0.05f)) + prof.reversed().map { p(it[0], -it[2]) })
+    val pull = floatArrayOf(0f, 0f, 0f, 0.03f, 0.12f, 0.28f, 0.3f, 0.14f, 0f) // belly draw-in per row, front edge only
+    return smoothClosed(prof.mapIndexed { i, r -> p(r[0], r[1] - belly * pull[i]) } + listOf(p(-0.55f, -0.05f)) + prof.reversed().map { p(it[0], -it[2]) })
 }
 
 /** Head with cranium, cheekbones, jaw angle and chin, tilted with the neck. */
@@ -396,7 +400,7 @@ internal fun DrawScope.drawFigure(anim: ExerciseAnimation, time: Float, trails: 
     val headUp = dir(pose[Bone.HEAD] ?: 0f) // from the angle, not the joints: a foreshortened (bowed) head stays upright
     val head = if (side) sideHeadPath(j.getValue(Joint.HEAD), headUp, s) else headPath(j.getValue(Joint.HEAD), headUp, s)
     val bend = pose[Bend(Bone.SPINE)] ?: 0f
-    val core = mutableListOf(if (side) sideTorsoPath(j, s, breath, bend) else torsoPath(j, s, breath, bend))
+    val core = mutableListOf(if (side) sideTorsoPath(j, s, breath, bend, pose[BellyIn] ?: 0f) else torsoPath(j, s, breath, bend))
     // A head hanging toward us (Fore > 1, below the shoulders) is its own outlined piece in front of the chest, with no neck.
     val bowed = (pose[Fore(Bone.HEAD)] ?: 0f) > 1f
     if (!bowed) core += listOf(head, limbPath(j.getValue(Joint.NECK) - headUp * (0.15f * s), j.getValue(Joint.NECK) + headUp * (0.42f * s), neckProf, headUp.normal(), s))

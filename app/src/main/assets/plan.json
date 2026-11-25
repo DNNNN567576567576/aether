@@ -1,5 +1,5 @@
 {
-  "version": 15,
+  "version": 16,
   "exercises": [
     {
       "id": "bench-press",
@@ -252,6 +252,34 @@
       "sets": 3,
       "reps": "10/side",
       "restSec": 60
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead bug",
+      "sets": 2,
+      "reps": "10/side",
+      "restSec": 60
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute bridge",
+      "sets": 2,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
+      "id": "stomach-vacuum",
+      "name": "Stomach vacuum",
+      "sets": 2,
+      "reps": "20 s",
+      "restSec": 60
+    },
+    {
+      "id": "hip-flexor-stretch",
+      "name": "Hip flexor stretch",
+      "sets": 1,
+      "reps": "30 s/side",
+      "restSec": 60
     }
   ],
   "routines": [
@@ -290,6 +318,30 @@
           "sets": 2,
           "reps": "20",
           "restSec": 60
+        },
+        {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -360,6 +412,30 @@
           "restSec": 60
         },
         {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
+        },
+        {
           "id": "neck-press-front",
           "sets": 1,
           "reps": "20 s",
@@ -426,6 +502,30 @@
           "sets": 2,
           "reps": "30 s",
           "restSec": 45
+        },
+        {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -496,6 +596,30 @@
           "restSec": 60
         },
         {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
+        },
+        {
           "id": "neck-press-front",
           "sets": 1,
           "reps": "20 s",
@@ -562,6 +686,30 @@
           "sets": 2,
           "reps": "60 s",
           "restSec": 60
+        },
+        {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -632,6 +780,30 @@
           "restSec": 60
         },
         {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
+        },
+        {
           "id": "neck-press-front",
           "sets": 1,
           "reps": "20 s",
@@ -698,6 +870,30 @@
           "sets": 2,
           "reps": "45 s",
           "restSec": 60
+        },
+        {
+          "id": "dead-bug",
+          "sets": 2,
+          "reps": "10/side",
+          "restSec": 45
+        },
+        {
+          "id": "glute-bridge",
+          "sets": 2,
+          "reps": "15",
+          "restSec": 45
+        },
+        {
+          "id": "stomach-vacuum",
+          "sets": 2,
+          "reps": "20 s",
+          "restSec": 45
+        },
+        {
+          "id": "hip-flexor-stretch",
+          "sets": 1,
+          "reps": "30 s/side",
+          "restSec": 15
         },
         {
           "id": "neck-press-front",

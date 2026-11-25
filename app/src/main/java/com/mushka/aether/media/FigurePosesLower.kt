@@ -286,10 +286,39 @@ private val lyingLegRaise = run {
     )
 }
 
+/** Standing tall in profile: breathe out, draw the belly in hard toward the spine (BellyIn channel), hold, release. */
+private val stomachVacuum = run {
+    val rest = sidePose(SPINE to 180f, HEAD to 180f)
+    val vac = rest + (BellyIn to 1f) + same(SPINE to 181f, UPPER_ARM_R to -12f)
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(Key(0f, rest), Key(1.5f, vac, EaseInOut, effort = 1f), Key(4.5f, vac, effort = 1f), Key(6f, rest, EaseInOut)),
+        glow = listOf(Glow(SPINE, 0.55f, -0.1f, 0.7f)),
+    )
+}
+
+/** Half-kneeling: near leg forward, foot flat, shin ~vertical; far knee on the floor. The hips glide forward over the planted foot (t 0..1). */
+private fun halfKneel(t: Float): Pose {
+    val th = lerp(88f, 78f, t); val x = lerp(0f, 0.3f, t)
+    val sh = Math.toDegrees(kotlin.math.asin(((1.75f - x - 1.75f * sin(rad(th))) / 1.55f).toDouble())).toFloat() // the ankle stays put as the pelvis moves
+    val front = planted(sidePose(SPINE to 180f, HEAD to 180f, THIGH_R to th, SHIN_R to sh) + arm(8f, 14f) + (Root.X to x))
+    val back = lerp(-14f, -24f, t) // the far knee stays on the floor, so the thigh opens up as the hips advance
+    return front + mapOf(THIGH_L to back, SHIN_L to -90f, FOOT_L to -90f)
+}
+private val hipFlexorStretch = run {
+    val a = halfKneel(0f); val b = halfKneel(1f); val c = halfKneel(0.65f)
+    ExerciseAnimation(
+        View.SIDE,
+        listOf(Key(0f, a), Key(0.5f, a), Key(2.5f, b, EaseInOut, effort = 1f), Key(5.5f, b, effort = 1f), Key(7f, c, EaseInOut, effort = 0.6f), Key(8.5f, a, EaseInOut)),
+        glow = listOf(Glow(SPINE, 0.05f, -0.3f, 0.55f)) + Glutes, lift = 0.5f, zoom = 0.9f,
+    )
+}
+
 internal val LowerAnimations: Map<String, ExerciseAnimation> = mapOf(
     "dumbbell-squat" to dumbbellSquat, "goblet-squat" to gobletSquat, "sumo-goblet-squat" to sumoGobletSquat,
     "bulgarian-split-squat" to bulgarianSplitSquat, "reverse-lunge" to reverseLungeAnim, "lateral-lunge" to lateralLungeAnim,
     "step-up" to stepUp, "romanian-deadlift" to romanianDeadlift, "single-leg-rdl" to singleLegRdl,
     "single-leg-calf-raise" to singleLegCalfRaise, "standing-hip-circles" to standingHipCircles, "glute-bridge" to glueBridge,
     "bird-dog" to birdDog, "dead-bug" to deadBug, "lying-leg-raise" to lyingLegRaise,
+    "stomach-vacuum" to stomachVacuum, "hip-flexor-stretch" to hipFlexorStretch,
 )
