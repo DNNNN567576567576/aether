@@ -66,6 +66,7 @@ private fun AppNav() {
         composable("home") { HomeScreen(nav) }
         composable("workout") { WorkoutScreen(nav) }
         composable("warmup") { WarmupScreen(nav) }
+        composable("exercises") { ExercisesScreen(nav) }
     }
 }
 

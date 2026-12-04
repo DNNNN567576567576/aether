@@ -1,11 +1,11 @@
 {
-  "version": 16,
+  "version": 17,
   "exercises": [
     {
       "id": "bench-press",
       "name": "Dumbbell Bench Press (cabinet)",
       "sets": 3,
-      "reps": "10",
+      "reps": "12",
       "restSec": 60
     },
     {
@@ -16,17 +16,10 @@
       "restSec": 60
     },
     {
-      "id": "push-up",
-      "name": "Push-up",
-      "sets": 3,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
       "id": "lateral-raise",
       "name": "Lateral Raise",
       "sets": 3,
-      "reps": "15",
+      "reps": "12",
       "restSec": 60
     },
     {
@@ -37,10 +30,59 @@
       "restSec": 60
     },
     {
+      "id": "ring-chest-squeeze",
+      "name": "Ring Chest Squeeze",
+      "sets": 3,
+      "reps": "15",
+      "restSec": 60
+    },
+    {
       "id": "wrist-curl",
       "name": "Wrist Curl",
-      "sets": 3,
+      "sets": 2,
       "reps": "20",
+      "restSec": 60
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "sets": 3,
+      "reps": "45 s",
+      "restSec": 60
+    },
+    {
+      "id": "stomach-vacuum",
+      "name": "Stomach vacuum",
+      "sets": 2,
+      "reps": "20 s",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-front",
+      "name": "Neck Press into Wall Pad - Front",
+      "sets": 1,
+      "reps": "20 s",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-back",
+      "name": "Neck Press into Wall Pad - Back",
+      "sets": 1,
+      "reps": "20 s",
+      "restSec": 60
+    },
+    {
+      "id": "neck-press-sides",
+      "name": "Neck Press into Wall Pad - Sides",
+      "sets": 1,
+      "reps": "20 s/side",
+      "restSec": 60
+    },
+    {
+      "id": "tongue-posture-hold",
+      "name": "Tongue-to-Roof Hold",
+      "sets": 1,
+      "reps": "30 s",
       "restSec": 60
     },
     {
@@ -61,7 +103,7 @@
       "id": "reverse-fly",
       "name": "Bent-over Reverse Fly",
       "sets": 3,
-      "reps": "15",
+      "reps": "12",
       "restSec": 60
     },
     {
@@ -72,101 +114,10 @@
       "restSec": 60
     },
     {
-      "id": "hammer-curl",
-      "name": "Hammer Curl",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "farmers-walk",
-      "name": "Farmer's Hold",
-      "sets": 3,
-      "reps": "45 s",
-      "restSec": 60
-    },
-    {
-      "id": "burpee",
-      "name": "Burpee",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "mountain-climber",
-      "name": "Mountain Climber",
-      "sets": 3,
-      "reps": "30",
-      "restSec": 60
-    },
-    {
-      "id": "plank",
-      "name": "Plank",
-      "sets": 3,
-      "reps": "45 s",
-      "restSec": 60
-    },
-    {
-      "id": "side-plank",
-      "name": "Side Plank",
-      "sets": 3,
-      "reps": "30 s/side",
-      "restSec": 60
-    },
-    {
-      "id": "dumbbell-pinch-hold",
-      "name": "Plate Pinch",
-      "sets": 3,
-      "reps": "30 s",
-      "restSec": 60
-    },
-    {
-      "id": "arnold-press",
-      "name": "Arnold Press",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "bench-fly",
-      "name": "Dumbbell Bench Fly (cabinet)",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "pike-push-up",
-      "name": "Pike Push-up",
-      "sets": 3,
-      "reps": "10",
-      "restSec": 60
-    },
-    {
-      "id": "bench-dips",
-      "name": "Bench Dip (cabinet)",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
       "id": "reverse-wrist-curl",
       "name": "Reverse Wrist Curl",
-      "sets": 3,
+      "sets": 2,
       "reps": "20",
-      "restSec": 60
-    },
-    {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover (cabinet)",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "ytw-raise",
-      "name": "Y-T-W Raise",
-      "sets": 3,
-      "reps": "10",
       "restSec": 60
     },
     {
@@ -194,28 +145,21 @@
       "id": "single-leg-calf-raise",
       "name": "Single-leg Calf Raise",
       "sets": 3,
-      "reps": "20/leg",
+      "reps": "15/leg",
       "restSec": 60
     },
     {
-      "id": "neck-press-front",
-      "name": "Neck Press into Wall Pad - Front",
+      "id": "hammer-curl",
+      "name": "Hammer Curl",
       "sets": 3,
-      "reps": "15 s",
+      "reps": "12",
       "restSec": 60
     },
     {
-      "id": "neck-press-back",
-      "name": "Neck Press into Wall Pad - Back",
+      "id": "push-up",
+      "name": "Push-up",
       "sets": 3,
-      "reps": "15 s",
-      "restSec": 60
-    },
-    {
-      "id": "neck-press-sides",
-      "name": "Neck Press into Wall Pad - Sides",
-      "sets": 3,
-      "reps": "15 s/side",
+      "reps": "15",
       "restSec": 60
     },
     {
@@ -223,62 +167,6 @@
       "name": "Chin Tuck",
       "sets": 3,
       "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "tongue-posture-hold",
-      "name": "Tongue-to-Roof Hold",
-      "sets": 3,
-      "reps": "30 s",
-      "restSec": 60
-    },
-    {
-      "id": "close-grip-push-up",
-      "name": "Close-grip Push-up",
-      "sets": 3,
-      "reps": "12",
-      "restSec": 60
-    },
-    {
-      "id": "reverse-lunge",
-      "name": "Reverse Lunge",
-      "sets": 3,
-      "reps": "12/leg",
-      "restSec": 60
-    },
-    {
-      "id": "bird-dog",
-      "name": "Bird-dog",
-      "sets": 3,
-      "reps": "10/side",
-      "restSec": 60
-    },
-    {
-      "id": "dead-bug",
-      "name": "Dead bug",
-      "sets": 2,
-      "reps": "10/side",
-      "restSec": 60
-    },
-    {
-      "id": "glute-bridge",
-      "name": "Glute bridge",
-      "sets": 2,
-      "reps": "15",
-      "restSec": 60
-    },
-    {
-      "id": "stomach-vacuum",
-      "name": "Stomach vacuum",
-      "sets": 2,
-      "reps": "20 s",
-      "restSec": 60
-    },
-    {
-      "id": "hip-flexor-stretch",
-      "name": "Hip flexor stretch",
-      "sets": 1,
-      "reps": "30 s/side",
       "restSec": 60
     }
   ],
@@ -314,34 +202,28 @@
           "restSec": 60
         },
         {
+          "id": "ring-chest-squeeze",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
+        },
+        {
           "id": "wrist-curl",
           "sets": 2,
           "reps": "20",
           "restSec": 60
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -390,7 +272,7 @@
         {
           "id": "romanian-deadlift",
           "sets": 3,
-          "reps": "15",
+          "reps": "12",
           "restSec": 60
         },
         {
@@ -402,38 +284,26 @@
         {
           "id": "biceps-curl",
           "sets": 3,
-          "reps": "10",
+          "reps": "12",
           "restSec": 60
         },
         {
-          "id": "farmers-walk",
+          "id": "reverse-wrist-curl",
           "sets": 2,
-          "reps": "60 s",
+          "reps": "20",
           "restSec": 60
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -468,64 +338,46 @@
       ]
     },
     {
-      "name": "Conditioning & Core",
+      "name": "Legs A",
       "days": [
         "WED"
       ],
       "exercises": [
         {
-          "id": "burpee",
-          "sets": 3,
-          "reps": "10",
-          "restSec": 45
-        },
-        {
-          "id": "mountain-climber",
-          "sets": 3,
-          "reps": "30",
-          "restSec": 45
-        },
-        {
-          "id": "push-up",
+          "id": "goblet-squat",
           "sets": 3,
           "reps": "15",
-          "restSec": 45
+          "restSec": 60
+        },
+        {
+          "id": "bulgarian-split-squat",
+          "sets": 3,
+          "reps": "10/leg",
+          "restSec": 60
+        },
+        {
+          "id": "hip-thrust",
+          "sets": 3,
+          "reps": "15",
+          "restSec": 60
+        },
+        {
+          "id": "single-leg-calf-raise",
+          "sets": 3,
+          "reps": "15/leg",
+          "restSec": 60
         },
         {
           "id": "plank",
           "sets": 3,
           "reps": "45 s",
-          "restSec": 45
-        },
-        {
-          "id": "dumbbell-pinch-hold",
-          "sets": 2,
-          "reps": "30 s",
-          "restSec": 45
-        },
-        {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -572,52 +424,46 @@
           "restSec": 60
         },
         {
-          "id": "arnold-press",
+          "id": "overhead-press",
           "sets": 3,
           "reps": "10",
           "restSec": 60
         },
         {
-          "id": "pike-push-up",
+          "id": "lateral-raise",
           "sets": 3,
-          "reps": "10",
+          "reps": "12",
           "restSec": 60
         },
         {
-          "id": "bench-dips",
+          "id": "overhead-triceps-extension",
+          "sets": 3,
+          "reps": "12",
+          "restSec": 60
+        },
+        {
+          "id": "ring-chest-squeeze",
           "sets": 3,
           "reps": "15",
           "restSec": 60
         },
         {
-          "id": "reverse-wrist-curl",
+          "id": "wrist-curl",
           "sets": 2,
           "reps": "20",
           "restSec": 60
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -658,21 +504,21 @@
       ],
       "exercises": [
         {
-          "id": "dumbbell-pullover",
-          "sets": 3,
-          "reps": "12",
-          "restSec": 60
-        },
-        {
           "id": "single-arm-row",
           "sets": 3,
           "reps": "12/side",
           "restSec": 60
         },
         {
-          "id": "ytw-raise",
+          "id": "romanian-deadlift",
           "sets": 3,
-          "reps": "10",
+          "reps": "12",
+          "restSec": 60
+        },
+        {
+          "id": "reverse-fly",
+          "sets": 3,
+          "reps": "12",
           "restSec": 60
         },
         {
@@ -682,34 +528,22 @@
           "restSec": 60
         },
         {
-          "id": "farmers-walk",
+          "id": "reverse-wrist-curl",
           "sets": 2,
-          "reps": "60 s",
+          "reps": "20",
           "restSec": 60
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -744,7 +578,7 @@
       ]
     },
     {
-      "name": "Legs",
+      "name": "Legs B",
       "days": [
         "SAT"
       ],
@@ -762,12 +596,6 @@
           "restSec": 60
         },
         {
-          "id": "romanian-deadlift",
-          "sets": 3,
-          "reps": "15",
-          "restSec": 60
-        },
-        {
           "id": "hip-thrust",
           "sets": 3,
           "reps": "15",
@@ -775,33 +603,21 @@
         },
         {
           "id": "single-leg-calf-raise",
-          "sets": 2,
+          "sets": 3,
           "reps": "15/leg",
           "restSec": 60
         },
         {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
+          "id": "plank",
+          "sets": 3,
+          "reps": "45 s",
+          "restSec": 60
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",
@@ -860,40 +676,16 @@
           "restSec": 60
         },
         {
-          "id": "overhead-press",
-          "sets": 3,
-          "reps": "10",
-          "restSec": 60
-        },
-        {
           "id": "plank",
-          "sets": 2,
+          "sets": 3,
           "reps": "45 s",
           "restSec": 60
-        },
-        {
-          "id": "dead-bug",
-          "sets": 2,
-          "reps": "10/side",
-          "restSec": 45
-        },
-        {
-          "id": "glute-bridge",
-          "sets": 2,
-          "reps": "15",
-          "restSec": 45
         },
         {
           "id": "stomach-vacuum",
           "sets": 2,
           "reps": "20 s",
           "restSec": 45
-        },
-        {
-          "id": "hip-flexor-stretch",
-          "sets": 1,
-          "reps": "30 s/side",
-          "restSec": 15
         },
         {
           "id": "neck-press-front",

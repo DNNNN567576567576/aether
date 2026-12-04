@@ -35,7 +35,7 @@ for headings and buttons, and [EB Garamond](https://github.com/octaviopardo/EBGa
 - The app stores only the plan and the in-progress workout; finished workouts are deleted. Your routines and exercises live in Room. `plan.json` seeds it; exercises show animated figure demos only (no written instructions).
 - Schema changes: bump `@Database(version)` and add an `AutoMigration` (or a manual `Migration`). Schemas are exported to
   `app/schemas/`; v1 → v2 only added nullable/defaulted columns.
-- `plan.json` (7-day dumbbell programme, 60 s rests, 45 s on Conditioning & Core) is re-imported when its `version` rises: exercises are upserted by id, routines
+- `plan.json` (7-day dumbbell programme: Push A/Pull A/Legs A, Push B/Pull B/Legs B, Full Body; 60 s rests; plank, stomach vacuum, neck presses and tongue hold appended daily) is re-imported when its `version` rises: exercises are upserted by id, routines
   matched by name and rebuilt (target weights kept), and exercises/routines no longer in the plan are deleted. Edit plan.json directly.
 - Every set, the current exercise, the rest end time, the stopwatch start and pause state are written immediately, so
   closing the app or restarting the phone resumes on the same exercise and set.

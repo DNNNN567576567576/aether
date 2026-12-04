@@ -151,6 +151,8 @@ fun HomeScreen(nav: NavHostController) {
                         onClick = { if (active != null) nav.navigate("workout") else scope.launch { App.startSession(selected); nav.navigate("warmup") } },
                         enabled = active != null || hasItems,
                     ) { BtnText(if (active != null) "Resume" else "Begin") }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedPrimaryButton({ nav.navigate("exercises") }, Modifier.fillMaxWidth()) { BtnText("Exercises") }
                 }
             }
         }

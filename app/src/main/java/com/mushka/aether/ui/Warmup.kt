@@ -17,34 +17,59 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.mushka.aether.App
 import com.mushka.aether.Sfx
 import com.mushka.aether.media.ExerciseAnimations
 import com.mushka.aether.media.FigureDemo
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
+import java.util.Optional
 
-private class WarmupMove(val id: String, val name: String, val gear: String, val cue: String)
+internal class WarmupMove(val id: String, val name: String, val dose: String, val cue: String)
 
 private const val MOVE_MS = 30_000L
 
-private const val BW = "Bodyweight"
-private const val LIGHT = "Light dumbbells"
+private val ArmCircles = WarmupMove("arm-circles", "Arm circles", "30 seconds", "Arms straight out. Small circles growing bigger, reverse halfway.")
+private val Squats = WarmupMove("bodyweight-squat", "Bodyweight squats", "10 reps", "Full depth, chest up, knees track the toes. Steady tempo.")
 
-private val WarmupMoves = listOf(
-    WarmupMove("arm-circles", "Arm circles", BW, "Arms straight out. Small circles growing bigger, reverse halfway."),
-    WarmupMove("leg-swings", "Leg swings", BW, "Tall and braced. Swing forward and back, switch legs halfway."),
-    WarmupMove("bodyweight-squat", "Bodyweight squats", BW, "Full depth, chest up, knees track the toes. Steady tempo."),
-    WarmupMove("push-up", "Push-ups", BW, "Easy reps, body in one line. Stop well before it gets hard."),
-    WarmupMove("shrugs", "Shrugs", LIGHT, "Lift straight up, pause one second at the top, lower slowly."),
-    WarmupMove("wide-upright-row", "Wide upright rows", LIGHT, "Lead with the elbows to chest height. Smooth and controlled."),
-    WarmupMove("hammer-curl", "Hammer curls", LIGHT, "Elbows pinned, palms facing in. Wake up the arms and grip."),
-    WarmupMove("goblet-squat", "Goblet squats", LIGHT, "One bell at the chest. Sit deep, drive up through the heels."),
-    WarmupMove("romanian-deadlift", "Romanian deadlifts", LIGHT, "Hips back, flat back, bells close to the legs. Feel the hamstrings."),
-    WarmupMove("overhead-press", "Overhead press", LIGHT, "Brace the core, press to lockout. Last move, you're ready."),
+private val PushWarmup = listOf(
+    ArmCircles,
+    WarmupMove("arm-swings", "Arm swings", "30 seconds", "Swing the arms wide, then hug across the chest. Loose and easy."),
+    WarmupMove("push-up", "Push-ups", "10 reps", "Easy reps, body in one line. Stop well before it gets hard."),
+)
+private val PullWarmup = listOf(
+    WarmupMove("shoulder-rolls", "Shoulder rolls", "30 seconds", "Big slow circles, roll back, then forward."),
+    WarmupMove("cat-cow", "Cat-cow", "10 reps", "Round the back, then arch. Move with the breath."),
+    WarmupMove("torso-twist", "Torso twists", "10 per side", "Hips square, rotate through the upper back."),
+)
+private val LegsWarmup = listOf(
+    WarmupMove("leg-swings", "Leg swings", "10 per side", "Tall and braced. Swing forward and back, then switch legs."),
+    Squats,
+    WarmupMove("bodyweight-reverse-lunge", "Reverse lunges", "10 per side", "Step back, drop the knee, drive up through the front heel."),
+)
+private val FullBodyWarmup = listOf(
+    WarmupMove("march-in-place", "March in place", "30 seconds", "Knees high, swing the arms. Get the heart rate up."),
+    ArmCircles,
+    Squats,
 )
 
-/** Guided 5-minute warm-up before the workout (10 moves x 30 s): mobility, bodyweight, then light dumbbells to wake the muscles. Not stored; killing the app mid-way resumes at the workout. */
+/** Three bodyweight moves for the muscles of the routine being started, matched by name prefix. */
+internal fun warmupFor(routineName: String): List<WarmupMove> = when {
+    routineName.startsWith("Push") -> PushWarmup
+    routineName.startsWith("Pull") -> PullWarmup
+    routineName.startsWith("Legs") -> LegsWarmup
+    else -> FullBodyWarmup
+}
+
+/** Guided 90-second bodyweight warm-up before the workout (3 moves x 30 s) for that day's muscles. Not stored; killing the app mid-way resumes at the workout. */
 @Composable
 fun WarmupScreen(nav: NavHostController) {
+    val loaded = rememberFlow(Unit, null) { App.dao.activeSession().map { Optional.ofNullable(it) } } ?: return
+    WarmupPlayer(nav, warmupFor(loaded.map { it.name }.orElse("")))
+}
+
+@Composable
+private fun WarmupPlayer(nav: NavHostController, WarmupMoves: List<WarmupMove>) {
     val haptics = LocalHapticFeedback.current
     val view = LocalView.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
@@ -95,7 +120,7 @@ fun WarmupScreen(nav: NavHostController) {
                         ?: Spacer(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                 }
                 Spacer(Modifier.height(20.dp))
-                Text(move.gear.uppercase(), fontSize = 13.sp, letterSpacing = 2.sp, color = Palette.Accent)
+                Text(move.dose.uppercase(), fontSize = 13.sp, letterSpacing = 2.sp, color = Palette.Accent)
                 Spacer(Modifier.height(6.dp))
                 Text(
                     move.name.uppercase(), style = MaterialTheme.typography.headlineMedium, fontSize = 28.sp, fontWeight = FontWeight.Bold,
