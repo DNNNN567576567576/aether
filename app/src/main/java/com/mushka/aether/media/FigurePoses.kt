@@ -27,13 +27,13 @@ import kotlin.math.sin
  *   hinges, lunges, push-ups, floor work). Start from sidePose(...) / SideStanding and set limbs with same(...) semantics:
  *   _R and _L get the SAME angle. 0 = down, 90 = forward (screen right), 180 = up, -90 = backward. _R limbs are near
  *   (bright, in front), _L limbs far (darker, behind). To move one side only, override that side's bones in a map:
- *   `down + mapOf(UPPER_ARM_L to 90f, FOREARM_L to 95f, HAND_L to 95f)` (see frontRaise). Keep FOOT ~82 when flat.
+ *   `down + mapOf(UPPER_ARM_L to 90f, FOREARM_L to 95f, HAND_L to 95f)` (see lateralRaise). Keep FOOT ~82 when flat.
  *   CLAVICLE_* and PELVIS_* point into the screen in SIDE: leave them at the Standing values (a shrug still works).
  *   Dumbbells: handle across the body (palms down/up) = toward the viewer: Dumbbell(HAND_R, 30f, 0.22f).
  *   Handle in the plane we see (neutral grip): Dumbbell(HAND_R, 90f, 0.6f, relative = true) turns with the hand.
  *
  * WHOLE-BODY MOTION: a pose may carry Root.X / Root.Y (pelvis offset in head units; Y + = down). The floor stays put.
- *   - planted(p) sets Root.Y so the lowest ankle/toe stands on the floor: squats sink, calf raises rise (calfRaise).
+ *   - planted(p) sets Root.Y so the lowest ankle/toe stands on the floor: squats sink, calf raises rise (singleLegCalfRaise).
  *     Write the leg angles, wrap the pose in planted(...), never guess Root.Y by hand when the feet are on the floor.
  *   - Torso tilt is just SPINE (and HEAD) angles: they are absolute like every bone. Bent-over row: SPINE to 120f.
  *
@@ -60,8 +60,8 @@ import kotlin.math.sin
  *   hands moving together; in FRONT, bring the hands in front of the chest ~1.0 apart.
  *
  * DEPTH CHANNELS (pose keys like Root): Fore(bone) foreshortens a bone pointing at the camera (0.42 on SPINE = a torso
- *   hinged toward us, see backSweep; > 1 on HEAD = head hanging below the shoulders; < 0 on HAND = fingers opened, the bell
- *   rolls to the tips, see fingerCurl). Twist(HAND_R) turns a dumbbell's grip (0 -> 180 = palms up -> down, see zottmanCurl).
+ *   hinged toward us (reverseFly); > 1 on HEAD = head hanging below the shoulders; < 0 on HAND = fingers opened, the bell
+ *   rolls to the tips, wristCurl). Twist(HAND_R) turns a dumbbell's grip (0 -> 180 = palms up -> down).
  *
  * Every loop's first and last key must be the same pose (tests check), and each frame should be eyeballed in the PNGs.
  */
@@ -147,68 +147,6 @@ private val overheadPress = run {
     )
 }
 
-private val arnoldPress = run {
-    // Start: elbows in front (arms close to the body), forearms up and slightly in, palms to me (handle across).
-    val bottom = pose(UPPER_ARM_R to -10f, FOREARM_R to -200f, HAND_R to -200f)
-    // Mid: elbows swept out wide, palms facing each other (handle toward the viewer).
-    val mid = pose(UPPER_ARM_R to -75f, FOREARM_R to -182f, HAND_R to -182f)
-    val top = pose(UPPER_ARM_R to -166f, FOREARM_R to -174f, HAND_R to -174f)
-    ExerciseAnimation(
-        View.FRONT,
-        listOf(
-            Key(0f, bottom), Key(0.4f, bottom),
-            Key(1.3f, mid, EaseIn, effort = 0.6f), Key(2.2f, top, EaseOut, effort = 1f),
-            Key(2.8f, top, effort = 1f),
-            Key(4.3f, mid, EaseIn, effort = 0.4f), Key(5.8f, bottom, EaseOut),
-        ),
-        // Static handle (the engine cannot animate the grip); the elbow sweep carries the rotation cue.
-        dumbbells = listOf(
-            Dumbbell(HAND_R, -90f, 0.5f), Dumbbell(HAND_L, 90f, 0.5f),
-        ),
-        trail = both, glow = FrontDelts + SideDelts,
-    )
-}
-
-private val frontRaise = run {
-    // Side view, alternating arms: near (right) arm first, then the far one. Straight arms, soft elbow, up to shoulder height.
-    val down = sidePose(UPPER_ARM_R to 0f, FOREARM_R to 4f, HAND_R to 4f)
-    fun arm(side: String, ua: Float, fa: Float) = down + mapOf(Bone.valueOf("UPPER_ARM_$side") to ua, Bone.valueOf("FOREARM_$side") to fa, Bone.valueOf("HAND_$side") to fa)
-    val midR = arm("R", 45f, 52f); val up = arm("R", 90f, 96f)
-    val midL = arm("L", 45f, 52f); val upL = arm("L", 90f, 96f)
-    ExerciseAnimation(
-        View.SIDE,
-        listOf(
-            Key(0f, down), Key(0.3f, down),
-            Key(1.2f, midR, EaseIn, effort = 0.5f), Key(2.0f, up, EaseOut, effort = 1f),
-            Key(2.6f, up, effort = 1f),
-            Key(3.9f, midR, EaseIn, effort = 0.35f), Key(5.0f, down, EaseOut),
-            Key(5.2f, down),
-            Key(6.1f, midL, EaseIn, effort = 0.5f), Key(6.9f, upL, EaseOut, effort = 1f),
-            Key(7.5f, upL, effort = 1f),
-            Key(8.8f, midL, EaseIn, effort = 0.35f), Key(9.9f, down, EaseOut),
-            Key(10.1f, down),
-        ),
-        // Palms down: the handle runs across the body, i.e. toward the viewer, so the plates show nearly round.
-        dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f), Dumbbell(HAND_L, 30f, 0.22f)), trail = both, glow = FrontDelts,
-    )
-}
-
-private val shrugs = run {
-    // Arms stay straight and hang from the shoulders; only the clavicles lift (-84 -> -112 is toward the ears).
-    val down = pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
-    val up = pose(CLAVICLE_R to -112f, UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f)
-    ExerciseAnimation(
-        View.FRONT,
-        listOf(
-            Key(0f, down), Key(0.5f, down),
-            Key(2.0f, up, EaseOut, effort = 1f), // ~1.5 s up
-            Key(3.0f, up, effort = 1f), // 1 s squeeze
-            Key(5.5f, down, EaseInOut), // ~2.5 s down
-        ),
-        dumbbells = bells(-18f, 0.36f), trail = both, glow = UpperTraps,
-    )
-}
-
 private fun curl(bells: List<Dumbbell>, glow: List<Glow>) = run {
     // Side view: elbows pinned at the ribs, only the forearms swing up in front, hands to the front of the shoulders.
     val bottom = sidePose(UPPER_ARM_R to -2f, FOREARM_R to 4f, HAND_R to 4f)
@@ -232,76 +170,10 @@ private val hammerCurl = curl(listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true
 
 val Calves = glow2(SHIN_R, 0.5f, -0.16f, 0.45f) // SIDE view: across < 0 is behind the shin
 val Forearms = glow2(FOREARM_R, 0.5f, 0f, 0.55f)
-val ObliqueL = listOf(Glow(SPINE, 1.0f, 0.55f, 0.6f))
-
-private val sideBend = run {
-    // Lean right (the figure's right = screen left): +15 on spine, head and clavicles; the right arm hangs, the left hand rests on the hip.
-    fun lean(a: Float) = pose(SPINE to 180f + a, HEAD to 180f + a, CLAVICLE_R to -84f + a, UPPER_ARM_R to -4f, FOREARM_R to -2f, HAND_R to -2f) +
-        mapOf(CLAVICLE_L to 84f + a, UPPER_ARM_L to 40f, FOREARM_L to -50f, HAND_L to -50f)
-    val up = lean(0f); val bent = lean(20f); val past = lean(-4f)
-    ExerciseAnimation(
-        View.FRONT,
-        listOf(
-            Key(0f, up), Key(0.3f, up),
-            Key(2.3f, bent, EaseInOut, effort = 1f), Key(2.8f, bent, effort = 1f), // 2 s down the thigh, brief pause
-            Key(4.8f, past, EaseInOut, effort = 0.5f), Key(5.8f, up, EaseOut), // back up, slightly past centre
-        ),
-        dumbbells = listOf(Dumbbell(HAND_R, -8f, 0.36f)), trail = listOf(HAND_R), glow = ObliqueL,
-    )
-}
-
-private val wideUprightRow = run {
-    val bottom = pose(UPPER_ARM_R to -10f, FOREARM_R to -4f, HAND_R to -4f)
-    val mid = pose(UPPER_ARM_R to -50f, FOREARM_R to 15f, HAND_R to 15f)
-    val top = pose(UPPER_ARM_R to -82f, FOREARM_R to 40f, HAND_R to 40f) // elbows lead to shoulder height, hands at lower chest
-    ExerciseAnimation(
-        View.FRONT,
-        listOf(
-            Key(0f, bottom), Key(0.3f, bottom),
-            Key(1.2f, mid, EaseIn, effort = 0.6f), Key(2.0f, top, EaseOut, effort = 1f),
-            Key(2.6f, top, effort = 1f),
-            Key(4.0f, mid, EaseIn, effort = 0.4f), Key(5.4f, bottom, EaseOut),
-        ),
-        dumbbells = bells(-90f, 0.5f), trail = both, glow = SideDelts + UpperTraps,
-    )
-}
-
-private val calfRaise = run {
-    // Side view: the feet point (toes stay on the floor) and planted() lifts the whole body by the heel rise.
-    val down = planted(SideStanding)
-    val up = planted(sidePose(FOOT_R to 18f))
-    ExerciseAnimation(
-        View.SIDE,
-        listOf(
-            Key(0f, down), Key(0.3f, down),
-            Key(1.5f, up, EaseOut, effort = 1f), Key(2.5f, up, effort = 1f), // 1 s hold
-            Key(5.5f, down, EaseInOut), // slow 3 s lower
-        ),
-        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true), Dumbbell(HAND_L, 90f, 0.6f, relative = true)), glow = Calves,
-    )
-}
 
 private fun hold(p: Pose, glow: List<Glow>, bells: List<Dumbbell>) = ExerciseAnimation(
     View.FRONT, listOf(Key(0f, p, effort = 0.8f), Key(4f, p, effort = 0.8f)), dumbbells = bells, glow = glow, // equal keys: breathing only
 )
-internal val farmersHold = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f, CLAVICLE_R to -86f), Forearms + UpperTraps, bells(-18f, 0.36f))
-private val farmersWalk = run {
-    // Side view, walking in place: legs swing in turn (planted() puts the lowest foot on the floor, which makes the bob),
-    // arms hang straight with a tiny counter-swing, the bells hang with the handle in the plane we see.
-    fun leg(s: String, th: Float, sh: Float, ft: Float) = mapOf(Bone.valueOf("THIGH_$s") to th, Bone.valueOf("SHIN_$s") to sh, Bone.valueOf("FOOT_$s") to ft)
-    fun arms(sw: Float) = mapOf(UPPER_ARM_R to -sw, FOREARM_R to -sw, HAND_R to -sw, UPPER_ARM_L to sw, FOREARM_L to sw, HAND_L to sw)
-    fun contact(front: String, back: String, sw: Float) = planted(sidePose(SPINE to 180f, HEAD to 180f) + leg(front, 24f, 20f, 95f) + leg(back, -22f, -30f, 30f) + arms(sw))
-    fun pass(swing: String, stance: String) = planted(sidePose(SPINE to 180f, HEAD to 180f) + leg(stance, 0f, 0f, 82f) + leg(swing, 22f, -35f, 60f) + arms(0f))
-    val a = contact("R", "L", 7f); val b = pass("L", "R"); val c = contact("L", "R", -7f); val d = pass("R", "L")
-    val lin = { x: Float -> 0.6f * x + 0.4f * EaseInOut(x) } // near-linear (a steady stride) but flat enough at the loop seam
-    ExerciseAnimation(
-        View.SIDE,
-        listOf(Key(0f, a, lin, effort = 0.8f), Key(0.4f, b, lin, effort = 0.8f), Key(0.8f, c, lin, effort = 0.8f), Key(1.2f, d, lin, effort = 0.8f), Key(1.6f, a, lin, effort = 0.8f)),
-        dumbbells = listOf(Dumbbell(HAND_R, 90f, 0.6f, relative = true), Dumbbell(HAND_L, 90f, 0.6f, relative = true)), glow = Forearms + UpperTraps,
-    )
-}
-private val suitcaseCarry = hold(pose(UPPER_ARM_R to -8f, FOREARM_R to -3f, HAND_R to -3f), Forearms.take(1) + ObliqueL, listOf(Dumbbell(HAND_R, -18f, 0.36f)))
-
 private val armCircles = run {
     // Arms out at shoulder height; each hand traces a circle: up/down is the shoulder elevation, and the arm shortens (Fore)
     // as it swings toward or away from the camera, so the forward and back parts of the circle show.
@@ -318,19 +190,11 @@ private val armCircles = run {
     )
 }
 
-/** Exercise id -> demo. Exercises not listed here fall back to their media file. */
+/** Exercise id -> demo. An id not listed here shows no media (ExerciseMediaView draws nothing). */
 val ExerciseAnimations: Map<String, ExerciseAnimation> = mapOf(
     "lateral-raise" to lateralRaise,
     "overhead-press" to overheadPress,
-    "arnold-press" to arnoldPress,
-    "front-raise" to frontRaise,
-    "shrugs" to shrugs,
     "biceps-curl" to bicepsCurl,
     "hammer-curl" to hammerCurl,
-    "dumbbell-side-bend" to sideBend,
-    "wide-upright-row" to wideUprightRow,
-    "calf-raise" to calfRaise,
-    "farmers-walk" to farmersWalk,
-    "suitcase-carry" to suitcaseCarry,
     "arm-circles" to armCircles,
 ) + UpperAnimations + LowerAnimations + FloorAnimations + BoxingAnimations + WarmupAnimations + CabinetAnimations

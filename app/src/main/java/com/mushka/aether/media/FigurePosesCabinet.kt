@@ -49,25 +49,6 @@ private val benchPress = run {
     )
 }
 
-/** Arms nearly straight, a soft elbow: the bells open out to the sides (toward us, so the arms shorten) and sweep back over the chest. */
-private val benchFly = run {
-    fun p(f: Float) = onBox(
-        1f,
-        same(UPPER_ARM_R to lerp(176f, 112f, f), FOREARM_R to lerp(176f, 122f, f), HAND_R to lerp(176f, 122f, f)) +
-            mapOf(Fore(UPPER_ARM_R) to 0.7f * f, Fore(UPPER_ARM_L) to 0.7f * f, Fore(FOREARM_R) to 0.6f * f, Fore(FOREARM_L) to 0.6f * f),
-    )
-    val top = p(0f); val mid = p(0.5f); val bottom = p(1f)
-    ExerciseAnimation(
-        View.SIDE,
-        listOf(
-            Key(0f, top), Key(0.3f, top),
-            Key(1.5f, mid, EaseIn, effort = 0.4f), Key(2.7f, bottom, EaseOut, effort = 0.5f), Key(3.0f, bottom, effort = 0.5f),
-            Key(4.0f, mid, EaseIn, effort = 0.8f), Key(5.0f, top, EaseOut, effort = 1f), Key(5.6f, top, effort = 1f), Key(6.0f, top),
-        ),
-        dumbbells = acrossBells, trail = listOf(HAND_R), glow = ChestG + FrontDelts, props = listOf(cabinetBox()),
-    )
-}
-
 /** Drive the hips up until the torso is level: one dumbbell rests across the hip crease, held by both hands. */
 private val hipThrust = run {
     fun p(t: Float): Pose {
@@ -84,32 +65,6 @@ private val hipThrust = run {
             Key(4.2f, mid, EaseIn, effort = 0.4f), Key(5.4f, low, EaseOut), Key(5.8f, low),
         ),
         dumbbells = listOf(Dumbbell(HAND_R, 30f, 0.22f)), glow = Glutes + Hamstrings, props = listOf(cabinetBox()),
-    )
-}
-
-/**
- * FRONT view of a figure hinged toward the camera (as in reverse-fly): arms hang, then rise into a Y (up and out overhead), a T
- * (straight out to the sides) and a W (elbows bent and pulled back and down, hands by the shoulders), each held briefly.
- */
-private val ytwRaise = run {
-    val bent = mapOf(Fore(SPINE) to 0.42f, Fore(HEAD) to 1.5f, Fore(THIGH_R) to 0.14f, Fore(THIGH_L) to 0.14f)
-    fun p(ua: Float, fa: Float, fore: Float = 0f) = planted(
-        pose(UPPER_ARM_R to ua, FOREARM_R to fa, HAND_R to fa) + bent +
-            mapOf(Fore(UPPER_ARM_R) to fore, Fore(UPPER_ARM_L) to fore, Fore(FOREARM_R) to fore, Fore(FOREARM_L) to fore), View.FRONT,
-    )
-    val hang = p(-4f, -2f)
-    val y = p(-152f, -158f, 0.2f)
-    val t = p(-90f, -90f)
-    val w = p(-35f, -150f)
-    ExerciseAnimation(
-        View.FRONT,
-        listOf(
-            Key(0f, hang), Key(0.3f, hang),
-            Key(1.2f, y, EaseOut, effort = 1f), Key(1.9f, y, effort = 1f), Key(2.7f, hang, EaseInOut, effort = 0.2f), Key(3.0f, hang),
-            Key(3.9f, t, EaseOut, effort = 1f), Key(4.6f, t, effort = 1f), Key(5.4f, hang, EaseInOut, effort = 0.2f), Key(5.7f, hang),
-            Key(6.6f, w, EaseOut, effort = 1f), Key(7.3f, w, effort = 1f), Key(8.1f, hang, EaseInOut), Key(8.4f, hang),
-        ),
-        glow = glow2(UPPER_ARM_R, 0.2f, -0.1f, 0.5f) + Glow(SPINE, 2.1f, 0f, 0.75f) + UpperTraps,
     )
 }
 
@@ -153,5 +108,5 @@ private val singleArmRow = run {
 }
 
 internal val CabinetAnimations: Map<String, ExerciseAnimation> = mapOf(
-    "bench-press" to benchPress, "bench-fly" to benchFly, "hip-thrust" to hipThrust, "ytw-raise" to ytwRaise, "single-arm-row" to singleArmRow,
+    "bench-press" to benchPress, "hip-thrust" to hipThrust, "single-arm-row" to singleArmRow,
 )

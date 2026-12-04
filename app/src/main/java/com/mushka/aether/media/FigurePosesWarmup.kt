@@ -87,21 +87,6 @@ private val warmReverseLunge = run {
     )
 }
 
-private val warmCatCow = run {
-    // Hands and knees (bird-dog start), hands and knees planted; the spine bows (Bend) between pelvis and shoulders.
-    // Cat: back rounds up, head tucks, tailbone tucks under; cow: belly drops, head and tailbone lift.
-    val flat = table(0f, 0f, 0f, 0f)
-    fun p(k: Float) = flat + mapOf(Bend(SPINE) to 24f * k, HEAD to tableSpine + 12f - (if (k > 0f) 70f else 45f) * k)
-    val cat = p(1f); val cow = p(-1f)
-    ExerciseAnimation(
-        View.SIDE,
-        listOf(Key(0f, cat, effort = 0.5f), Key(2.25f, cow, EaseInOut, effort = 0.5f), Key(4.5f, cat, EaseInOut, effort = 0.5f)),
-        glow = CoreFront(),
-    )
-}
-
-private fun CoreFront() = listOf(Glow(SPINE, 1.0f, -0.25f, 0.8f))
-
 private val warmArmSwings = run {
     // Open hugs: arms wide at shoulder height, then swing in (toward the camera, so short) to cross in front of the chest.
     val open = pose(UPPER_ARM_R to -95f, FOREARM_R to -95f, HAND_R to -95f) + mapOf(Fore(UPPER_ARM_R) to 0.15f, Fore(FOREARM_R) to 0.15f, Fore(UPPER_ARM_L) to 0.15f, Fore(FOREARM_L) to 0.15f)
@@ -117,5 +102,5 @@ private val warmArmSwings = run {
 internal val WarmupAnimations: Map<String, ExerciseAnimation> = mapOf(
     "march-in-place" to warmMarch, "shoulder-rolls" to warmShoulderRolls, "torso-twist" to warmTorsoTwist,
     "leg-swings" to warmLegSwings, "bodyweight-squat" to warmSquat, "bodyweight-reverse-lunge" to warmReverseLunge,
-    "cat-cow" to warmCatCow, "arm-swings" to warmArmSwings,
+    "arm-swings" to warmArmSwings,
 )

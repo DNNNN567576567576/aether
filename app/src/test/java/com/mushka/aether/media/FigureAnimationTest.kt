@@ -15,7 +15,7 @@ class FigureAnimationTest {
     }
 
     @Test fun calfRaiseLiftsTheBodyOnPlantedToes() {
-        val anim = ExerciseAnimations.getValue("calf-raise")
+        val anim = ExerciseAnimations.getValue("single-leg-calf-raise")
         val down = solve(anim.poseAt(0f), anim.view); val up = solve(anim.poseAt(2f), anim.view)
         assertTrue("pelvis must rise", down.getValue(Joint.PELVIS).y - up.getValue(Joint.PELVIS).y > 0.25f)
         assertEquals(down.getValue(Joint.TOE_R).y, up.getValue(Joint.TOE_R).y, 1e-3f)
