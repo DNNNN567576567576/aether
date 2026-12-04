@@ -11,6 +11,7 @@ class WarmupTest {
             val moves = warmupFor(name)
             assertEquals(name, 3, moves.size)
             moves.forEach { assertTrue("$name: ${it.id}", it.id in ExerciseAnimations) }
+            assertTrue(name, moves.none { it.id == "cat-cow" })
         }
     }
 }
